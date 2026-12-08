@@ -1,9 +1,11 @@
 ﻿using UnityEngine;
+using VContainer;
 
 public class Tester : MonoBehaviour {
     private ITestExcute _testExcute = default;
     private PlayerInputReader _inputReader = default;
 
+    [Inject]
     public void Construct(ITestExcute testExcute, PlayerInputReader inputReader) {
         _testExcute = testExcute;
         _inputReader = inputReader;
