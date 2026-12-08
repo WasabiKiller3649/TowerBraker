@@ -1,27 +1,46 @@
+using System;
 using UnityEngine;
 
 /// <summary>
-/// <para>プレイヤーのパラメーターと入力を参照してプレイヤーを制御します。</para>
-/// <para>移動処理は未実装で、現時点では参照の保持のみを行います。</para>
+/// <para>プレイヤーの移動を統括します。</para>
 /// </summary>
-public class PlayerController : MonoBehaviour
+public sealed class PlayerController : MonoBehaviour
 {
-    [SerializeField]
-    [Tooltip("プレイヤーのパラメーター")]
-    private PlayerParams _params;
+    [Header("Reference")]
+    [SerializeField] private Transform _cameraTransform = default;
+    [SerializeField] private MainSceneInputReceiver _inputReceiver = default;
 
-    [SerializeField]
-    [Tooltip("移動入力を読み取るコンポーネント")]
-    private PlayerInputReader _inputReader;
-
-    private MoveValueAccumulator _moveValueAccumulator;
+    private MoveContext _moveContext = default;
+    private PlayerMovemet _movement = default;
+    private IMoveApply _moveApply = default;
 
     /// <summary>
-    /// <para>初期化します。現時点では処理を行わず、自身を返します。</para>
+    /// <para>移動に必要な依存関係を指定して初期化します。</para>
     /// </summary>
-    /// <returns>自身。</returns>
-    public PlayerController Initialize()
+    /// <param name="moveContext">移動量の累積先。</param>
+    /// <param name="movemet">移動量の算出。</param>
+    /// <param name="moveApply">移動量の適用先。</param>
+    /// <returns>初期化した自身。</returns>
+    /// <exception cref="ArgumentNullException">引数が null の場合。</exception>
+    public PlayerController Initialize(MoveContext moveContext, PlayerMovemet movemet, IMoveApply moveApply)
     {
+        _moveContext = moveContext ?? throw new ArgumentNullException(nameof(moveContext));
+        _movement = movemet ?? throw new ArgumentNullException(nameof(movemet));
+        _moveApply = moveApply ?? throw new ArgumentNullException(nameof(moveApply));
+
         return this;
+    }
+
+    private void Update()
+    {
+        if (_moveContext == null || _movement == null || _moveApply == null)
+        {
+            return;
+        }
+
+        _moveContext.AddMoveValue(_movement.GetMoveValue(Time.deltaTime));
+
+        Vector3 moveValue = _moveContext.ConsumeMoveValue();
+        _moveApply.Move(moveValue);
     }
 }

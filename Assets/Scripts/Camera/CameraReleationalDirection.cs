@@ -34,7 +34,10 @@ public sealed class CameraReleationalDirection
     /// <exception cref="InvalidOperationException">カメラのTransformが破棄されている場合。</exception>
     public Vector3 GetCameraReleationalDirection(Vector3 direction)
     {
-        MoveValueValidator.EnsureFinite(direction, nameof(direction));
+        if (!IsFinite(direction.x) || !IsFinite(direction.y) || !IsFinite(direction.z))
+        {
+            throw new ArgumentException("方向には有限値を指定してください。", nameof(direction));
+        }
 
         if (_cameraTransform == null)
         {
@@ -51,5 +54,10 @@ public sealed class CameraReleationalDirection
         cameraDirection.y = direction.y;
 
         return cameraDirection.normalized;
+    }
+
+    private static bool IsFinite(float value)
+    {
+        return !float.IsNaN(value) && !float.IsInfinity(value);
     }
 }
