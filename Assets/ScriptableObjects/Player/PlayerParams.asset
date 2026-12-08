@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c9a5369742ee3941b3e7f589fa7612f, type: 3}
   m_Name: PlayerParams
   m_EditorClassIdentifier: Assembly-CSharp::PlayerParams
-  _moveSpeed: 0.5
+  _moveSpeed: 0.3
