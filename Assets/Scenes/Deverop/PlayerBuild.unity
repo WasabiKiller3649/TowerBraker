@@ -590,7 +590,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   _cameraTransform: {fileID: 330585546}
   _inputReceiver: {fileID: 501356222}
-  _params: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
 --- !u!1 &724190209
 GameObject:
   m_ObjectHideFlags: 0
@@ -1008,6 +1007,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1818050630
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1818050632}
+  - component: {fileID: 1818050631}
+  m_Layer: 0
+  m_Name: SceneManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1818050631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818050630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59e8e91d985c8974bb000fbffd4a5cab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainGameSceneManager
+  _playerController: {fileID: 501356223}
+  _inputReceiver: {fileID: 501356222}
+  _playerTransform: {fileID: 501356221}
+  _cameraTransform: {fileID: 330585546}
+  _playerParams: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
+--- !u!4 &1818050632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818050630}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.74256, y: -1.89, z: -3.41284}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1828980711
 GameObject:
   m_ObjectHideFlags: 0
@@ -1128,3 +1176,4 @@ SceneRoots:
   - {fileID: 1403384827}
   - {fileID: 1000275008}
   - {fileID: 501356221}
+  - {fileID: 1818050632}
