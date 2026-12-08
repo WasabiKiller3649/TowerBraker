@@ -6,13 +6,9 @@ using UnityEngine;
 /// </summary>
 public sealed class PlayerController : MonoBehaviour
 {
-    [Header("Reference")]
-    [SerializeField] private Transform _cameraTransform = default;
-    [SerializeField] private MainSceneInputReceiver _inputReceiver = default;
-
-    private MoveContext _moveContext = default;
-    private PlayerMovement _movement = default;
-    private IMoveApply _moveApply = default;
+    private MoveContext _moveContext;
+    private PlayerMovement _movement;
+    private IMoveApply _moveApply;
 
     /// <summary>
     /// <para>移動に必要な依存関係を指定して初期化します。</para>
@@ -31,6 +27,9 @@ public sealed class PlayerController : MonoBehaviour
         return this;
     }
 
+    /// <summary>
+    /// <para>移動量を算出して適用します。</para>
+    /// </summary>
     private void Update()
     {
         if (_moveContext == null || _movement == null || _moveApply == null)

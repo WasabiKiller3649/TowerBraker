@@ -5,12 +5,15 @@ using UnityEngine;
 /// </summary>
 public sealed class MainGameSceneManager : MonoBehaviour
 {
-    [SerializeField] private PlayerController _playerController = default;
-    [SerializeField] private MainSceneInputReceiver _inputReceiver = default;
-    [SerializeField] private Transform _playerTransform = default;
-    [SerializeField] private Transform _cameraTransform = default;
-    [SerializeField] private PlayerParams _playerParams = default;
+    [SerializeField] private PlayerController _playerController;
+    [SerializeField] private MainSceneInputReceiver _inputReceiver;
+    [SerializeField] private Transform _playerTransform;
+    [SerializeField] private Transform _cameraTransform;
+    [SerializeField] private PlayerParams _playerParams;
 
+    /// <summary>
+    /// <para>依存関係を組み立て、プレイヤーを初期化します。</para>
+    /// </summary>
     private void Awake()
     {
         if (_playerController == null || _inputReceiver == null || _playerTransform == null

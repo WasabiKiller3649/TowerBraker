@@ -6,7 +6,7 @@ using UnityEngine;
 /// </summary>
 public sealed class MoveContext
 {
-    private Vector3 _moveValue = default;
+    private Vector3 _moveValue;
 
     /// <summary>
     /// <para>移動量を累積します。</para>
@@ -37,6 +37,11 @@ public sealed class MoveContext
         return moveValue;
     }
 
+    /// <summary>
+    /// <para>値が有限値かどうかを取得します。</para>
+    /// </summary>
+    /// <param name="value">判定する値。</param>
+    /// <returns>有限値の場合は true。</returns>
     private static bool IsFinite(float value)
     {
         return !float.IsNaN(value) && !float.IsInfinity(value);

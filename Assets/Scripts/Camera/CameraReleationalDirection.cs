@@ -56,6 +56,11 @@ public sealed class CameraReleationalDirection
         return cameraDirection.normalized;
     }
 
+    /// <summary>
+    /// <para>値が有限値かどうかを取得します。</para>
+    /// </summary>
+    /// <param name="value">判定する値。</param>
+    /// <returns>有限値の場合は true。</returns>
     private static bool IsFinite(float value)
     {
         return !float.IsNaN(value) && !float.IsInfinity(value);

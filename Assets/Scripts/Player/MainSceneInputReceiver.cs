@@ -6,9 +6,10 @@ using UnityEngine.InputSystem;
 /// </summary>
 public sealed class MainSceneInputReceiver : MonoBehaviour
 {
-    [SerializeField] private InputActionReference _moveInput = default;
+    [SerializeField] private InputActionReference _moveInput;
 
-    private InputAction _moveAction = default;
+    private InputAction _moveAction;
+    private bool _isMoveActionEnabledByThis;
 
     /// <summary>
     /// <para>現在の移動入力を取得します。未設定・無効時はゼロです。</para>
@@ -17,6 +18,9 @@ public sealed class MainSceneInputReceiver : MonoBehaviour
         ? _moveAction.ReadValue<Vector2>()
         : Vector2.zero;
 
+    /// <summary>
+    /// <para>移動入力のアクションを有効化します。</para>
+    /// </summary>
     private void OnEnable()
     {
         if (_moveInput == null || _moveInput.action == null)
@@ -26,14 +30,20 @@ public sealed class MainSceneInputReceiver : MonoBehaviour
         }
 
         _moveAction = _moveInput.action;
+        _isMoveActionEnabledByThis = !_moveAction.enabled;
         _moveAction.Enable();
     }
 
+    /// <summary>
+    /// <para>自身が有効化した移動入力のアクションを無効化します。</para>
+    /// </summary>
     private void OnDisable()
     {
-        if (_moveAction != null)
+        if (_moveAction != null && _isMoveActionEnabledByThis)
         {
             _moveAction.Disable();
         }
+
+        _isMoveActionEnabledByThis = false;
     }
 }

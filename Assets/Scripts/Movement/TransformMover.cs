@@ -44,6 +44,11 @@ public sealed class TransformMover : IMoveApply
         _transform.position += moveValue;
     }
 
+    /// <summary>
+    /// <para>値が有限値かどうかを取得します。</para>
+    /// </summary>
+    /// <param name="value">判定する値。</param>
+    /// <returns>有限値の場合は true。</returns>
     private static bool IsFinite(float value)
     {
         return !float.IsNaN(value) && !float.IsInfinity(value);

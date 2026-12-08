@@ -16,6 +16,11 @@ public sealed class PlayerParams : ScriptableObject
     /// </summary>
     public float MoveSpeed => SanitizeNonNegative(_moveSpeed);
 
+    /// <summary>
+    /// <para>負の値、NaN、無限大を0に補正します。</para>
+    /// </summary>
+    /// <param name="value">補正する値。</param>
+    /// <returns>0以上の有限値。</returns>
     private static float SanitizeNonNegative(float value)
     {
         if (float.IsNaN(value) || float.IsInfinity(value))
