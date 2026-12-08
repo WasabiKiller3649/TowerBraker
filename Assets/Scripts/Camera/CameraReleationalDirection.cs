@@ -1,7 +1,13 @@
 ﻿using UnityEngine;
+using VContainer;
 
 public class CameraReleationalDirection {
     private readonly Transform _cameraTransform = default;
+
+    [Inject]
+    public CameraReleationalDirection(Transform cameraTransform) {
+        _cameraTransform = cameraTransform;
+    }
 
     public Vector3 GetCameraReleationalDirection(Vector3 direction) {
         Vector3 right = _cameraTransform.right;
