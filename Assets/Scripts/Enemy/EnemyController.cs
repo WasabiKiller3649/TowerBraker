@@ -84,7 +84,10 @@ public sealed class EnemyController : MonoBehaviour, IDamageable, IAttackTarget
     /// </summary>
     public bool IsAlive => _health != null && _health.IsAlive;
 
-    public Vector3 Position => throw new NotImplementedException();
+    /// <summary>
+    /// <para>敵のワールド座標を取得します。</para>
+    /// </summary>
+    public Vector3 Position => transform.position;
 
     #endregion
 
