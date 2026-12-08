@@ -7,6 +7,7 @@ using VContainer;
 /// <para>入力の取得は <see cref="IPlayerMoveInput"/> に分離し、移動は <see cref="MoveValueAccumulator"/> を通じて行います。</para>
 /// <para>入力のXはワールド空間のX、入力のYはワールド空間のZに対応します。</para>
 /// <para>VContainerから注入する場合は <see cref="Construct"/> が呼ばれ、注入されない場合はStartでInspectorの設定から初期化します。</para>
+/// <para>入力コンポーネントが破棄された場合は、移動を停止して自身を無効化します。</para>
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class PlayerController : MonoBehaviour
@@ -85,6 +86,12 @@ public sealed class PlayerController : MonoBehaviour
             return;
         }
 
+        if (_moveInput is UnityEngine.Object moveInputObject && moveInputObject == null)
+        {
+            enabled = false;
+            return;
+        }
+
         float deltaTime = Time.deltaTime;
 
         if (deltaTime <= 0f)
@@ -115,11 +122,12 @@ public sealed class PlayerController : MonoBehaviour
     /// </summary>
     /// <param name="moveInput">移動入力。</param>
     /// <param name="moveTarget">移動量の適用先。省略した場合は自身のTransformへ適用します。</param>
-    /// <exception cref="ArgumentNullException"><paramref name="moveInput"/> が null の場合。</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="moveInput"/> が null または破棄済みオブジェクトの場合、あるいは <paramref name="moveTarget"/> が破棄済みオブジェクトの場合。</exception>
     /// <exception cref="InvalidOperationException">既に初期化が完了している場合。</exception>
     public void Initialize(IPlayerMoveInput moveInput, IMoveTarget moveTarget = null)
     {
-        if (moveInput == null)
+        if (moveInput == null
+            || (moveInput is UnityEngine.Object moveInputObject && moveInputObject == null))
         {
             throw new ArgumentNullException(nameof(moveInput));
         }
