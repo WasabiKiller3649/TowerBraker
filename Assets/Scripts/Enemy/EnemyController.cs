@@ -11,7 +11,7 @@ using VContainer;
 /// <para>VContainerから注入する場合は <see cref="Construct"/> が呼ばれ、注入されない場合はStartでInspectorの設定から初期化します。</para>
 /// </summary>
 [DisallowMultipleComponent]
-public sealed class EnemyController : MonoBehaviour, IDamageable
+public sealed class EnemyController : MonoBehaviour, IDamageable, IAttackTarget
 {
     #region Constants
 
@@ -83,6 +83,8 @@ public sealed class EnemyController : MonoBehaviour, IDamageable
     /// <para>初期化済みで、生存しているかどうかを取得します。</para>
     /// </summary>
     public bool IsAlive => _health != null && _health.IsAlive;
+
+    public Vector3 Position => throw new NotImplementedException();
 
     #endregion
 
