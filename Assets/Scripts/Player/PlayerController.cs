@@ -11,21 +11,21 @@ public sealed class PlayerController : MonoBehaviour
     [SerializeField] private MainSceneInputReceiver _inputReceiver = default;
 
     private MoveContext _moveContext = default;
-    private PlayerMovemet _movement = default;
+    private PlayerMovement _movement = default;
     private IMoveApply _moveApply = default;
 
     /// <summary>
     /// <para>移動に必要な依存関係を指定して初期化します。</para>
     /// </summary>
     /// <param name="moveContext">移動量の累積先。</param>
-    /// <param name="movemet">移動量の算出。</param>
+    /// <param name="movement">移動量の算出。</param>
     /// <param name="moveApply">移動量の適用先。</param>
     /// <returns>初期化した自身。</returns>
     /// <exception cref="ArgumentNullException">引数が null の場合。</exception>
-    public PlayerController Initialize(MoveContext moveContext, PlayerMovemet movemet, IMoveApply moveApply)
+    public PlayerController Initialize(MoveContext moveContext, PlayerMovement movement, IMoveApply moveApply)
     {
         _moveContext = moveContext ?? throw new ArgumentNullException(nameof(moveContext));
-        _movement = movemet ?? throw new ArgumentNullException(nameof(movemet));
+        _movement = movement ?? throw new ArgumentNullException(nameof(movement));
         _moveApply = moveApply ?? throw new ArgumentNullException(nameof(moveApply));
 
         return this;
