@@ -134,7 +134,7 @@ public sealed class OldPlayerController : MonoBehaviour
 
         if (IsInitialized)
         {
-            throw new InvalidOperationException("PlayerController は既に初期化されています。");
+            throw new InvalidOperationException("OldPlayerController は既に初期化されています。");
         }
 
         MoveValueAccumulator moveValueAccumulator = new MoveValueAccumulator(
