@@ -28,7 +28,6 @@ public sealed class TransformAttackTarget : IAttackTarget
     /// <summary>
     /// <para>対象のワールド座標を取得します。</para>
     /// </summary>
-    /// </summary>
     /// <exception cref="InvalidOperationException">Transform が破棄されている場合。</exception>
     public Vector3 Position
     {

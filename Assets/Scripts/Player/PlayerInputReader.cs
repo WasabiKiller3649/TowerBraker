@@ -88,7 +88,7 @@ public sealed class PlayerInputReader : MonoBehaviour, IPlayerMoveInput
 
     private void OnDestroy()
     {
-        if (_isOwnMoveAction)
+        if (_isOwnMoveAction && _moveAction != null)
         {
             _moveAction.Dispose();
         }

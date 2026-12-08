@@ -1,10 +1,12 @@
 using System;
 using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// <para>移動入力に応じてプレイヤーを水平面上で移動させ、進行方向へ回転させます。</para>
 /// <para>入力の取得は <see cref="IPlayerMoveInput"/> に分離し、移動は <see cref="MoveValueAccumulator"/> を通じて行います。</para>
 /// <para>入力のXはワールド空間のX、入力のYはワールド空間のZに対応します。</para>
+/// <para>VContainerから注入する場合は <see cref="Construct"/> が呼ばれ、注入されない場合はStartでInspectorの設定から初期化します。</para>
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class PlayerController : MonoBehaviour
@@ -127,9 +129,21 @@ public sealed class PlayerController : MonoBehaviour
             throw new InvalidOperationException("PlayerController は既に初期化されています。");
         }
 
-        _moveInput = moveInput;
-        _moveValueAccumulator = new MoveValueAccumulator(
+        MoveValueAccumulator moveValueAccumulator = new MoveValueAccumulator(
             moveTarget ?? new TransformMoveTarget(transform));
+        _moveInput = moveInput;
+        _moveValueAccumulator = moveValueAccumulator;
+    }
+
+    /// <summary>
+    /// <para>VContainerから移動入力を受け取って初期化します。</para>
+    /// <para>LifetimeScopeへ <see cref="IPlayerMoveInput"/> の登録が必要です。移動先は自身のTransformを使用します。</para>
+    /// </summary>
+    /// <param name="moveInput">移動入力。</param>
+    [Inject]
+    public void Construct(IPlayerMoveInput moveInput)
+    {
+        Initialize(moveInput);
     }
 
     #endregion

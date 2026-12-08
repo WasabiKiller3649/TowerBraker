@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// <para>敵の体力、プレイヤーの追跡、攻撃を統括します。</para>
@@ -7,6 +8,7 @@ using UnityEngine;
 /// <para>発見と攻撃の判定には3D距離を使い、移動と回転は水平面上で行います。</para>
 /// <para>移動は <see cref="MoveValueAccumulator"/> を通じて行います。</para>
 /// <para>死亡時は行動だけを停止します。GameObjectやColliderの無効化・破棄は <see cref="Died"/> の購読側で行います。</para>
+/// <para>VContainerから注入する場合は <see cref="Construct"/> が呼ばれ、注入されない場合はStartでInspectorの設定から初期化します。</para>
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class EnemyController : MonoBehaviour, IDamageable
@@ -86,14 +88,14 @@ public sealed class EnemyController : MonoBehaviour, IDamageable
 
     #region Unity Events
 
-    private void Awake()
+    private void Start()
     {
         if (IsInitialized)
         {
             return;
         }
 
-        if (!TryInitialize(_data, null, null, null))
+        if (!TryInitialize(_data, null, null))
         {
             _currentState = EnemyState.Uninitialized;
             enabled = false;
@@ -194,7 +196,7 @@ public sealed class EnemyController : MonoBehaviour, IDamageable
     #region Public Methods
 
     /// <summary>
-    /// <para>敵を明示的に初期化します。Awakeより前に呼ぶ場合や、初期化失敗後に再試行する場合に使用します。</para>
+    /// <para>敵を明示的に初期化します。Startより前に呼ぶ場合や、初期化失敗後に再試行する場合に使用します。</para>
     /// <para>攻撃方法と移動先を省略した場合は、近接攻撃とTransform移動を使用します。</para>
     /// </summary>
     /// <param name="data">シーンに依存しない敵のパラメーター。</param>
@@ -224,9 +226,7 @@ public sealed class EnemyController : MonoBehaviour, IDamageable
             SetPlayerTarget(playerTarget);
         }
 
-        _data = data;
-
-        if (!TryInitialize(data, attack, moveTarget, playerTarget))
+        if (!TryInitialize(data, attack, moveTarget))
         {
             _currentState = EnemyState.Uninitialized;
             enabled = false;
@@ -234,6 +234,19 @@ public sealed class EnemyController : MonoBehaviour, IDamageable
         }
 
         enabled = IsAlive;
+    }
+
+    /// <summary>
+    /// <para>VContainerから依存関係を受け取って初期化します。</para>
+    /// <para>LifetimeScopeへ <see cref="EnemyData"/> と <see cref="IAttackTarget"/> の登録が必要です。</para>
+    /// <para>攻撃方法と移動先は敵ごとに状態を持つため、既定の近接攻撃と自身のTransformへの移動を使用します。差し替える場合は <see cref="Initialize"/> を使用してください。</para>
+    /// </summary>
+    /// <param name="data">シーンに依存しない敵のパラメーター。</param>
+    /// <param name="playerTarget">追跡・攻撃対象。</param>
+    [Inject]
+    public void Construct(EnemyData data, IAttackTarget playerTarget)
+    {
+        Initialize(data, playerTarget);
     }
 
     /// <summary>
@@ -341,8 +354,7 @@ public sealed class EnemyController : MonoBehaviour, IDamageable
     private bool TryInitialize(
         EnemyData data,
         IEnemyAttack attack,
-        IMoveTarget moveTarget,
-        IAttackTarget playerTarget)
+        IMoveTarget moveTarget)
     {
         if (data == null)
         {
@@ -350,24 +362,22 @@ public sealed class EnemyController : MonoBehaviour, IDamageable
             return false;
         }
 
+        // 依存関係の生成がすべて終わってからフィールドへ反映し、失敗時に中途半端な初期化状態を残さない
+        EnemyHealth health = new EnemyHealth(data.MaxHealth);
+        MoveValueAccumulator moveValueAccumulator = new MoveValueAccumulator(
+            moveTarget ?? new TransformMoveTarget(transform));
+        IEnemyAttack resolvedAttack = attack ?? new EnemyMeleeAttack(data);
+        IAttackTarget playerTarget = _hasInjectedPlayerTarget
+            ? _playerTarget
+            : ResolvePlayerTarget();
+
         _data = data;
-        _health = new EnemyHealth(data.MaxHealth);
+        _health = health;
         _health.HealthChanged += HandleHealthChanged;
         _health.Died += HandleDied;
-        _moveValueAccumulator = new MoveValueAccumulator(
-            moveTarget ?? new TransformMoveTarget(transform));
-        _attack = attack ?? new EnemyMeleeAttack(data);
-
-        if (playerTarget != null)
-        {
-            _playerTarget = playerTarget;
-            _hasInjectedPlayerTarget = true;
-        }
-        else if (!_hasInjectedPlayerTarget)
-        {
-            _playerTarget = ResolvePlayerTarget();
-        }
-
+        _moveValueAccumulator = moveValueAccumulator;
+        _attack = resolvedAttack;
+        _playerTarget = playerTarget;
         _currentState = IsAlive ? EnemyState.Idle : EnemyState.Dead;
         return true;
     }
