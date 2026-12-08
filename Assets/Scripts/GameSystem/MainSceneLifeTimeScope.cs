@@ -1,34 +1,19 @@
-using UnityEngine;
-using VContainer;
+﻿using VContainer;
 using VContainer.Unity;
+using UnityEngine;
 
-/// <summary>
-/// <para>メインシーンで使用する依存関係を登録します。</para>
-/// </summary>
-public sealed class MainSceneLifeTimeScope : LifetimeScope
-{
-    #region Fields
-
+public class MainSceneLifeTimeScope : LifetimeScope {
+    [Header("Player")]
     [SerializeField] private PlayerInputReader _inputReader = default;
-
-    #endregion
-
-    #region Protected Methods
-
-    /// <summary>
-    /// <para>プレイヤー入力の読み取りを <see cref="IPlayerMoveInput"/> として登録します。</para>
-    /// </summary>
-    /// <param name="builder">依存関係を登録するビルダー。</param>
-    protected override void Configure(IContainerBuilder builder)
-    {
-        if (_inputReader == null)
-        {
-            Debug.LogError("PlayerInputReaderが設定されていないため、IPlayerMoveInputを登録できませんでした。", this);
-            return;
-        }
-
+    [SerializeField] private Transform _playerTransform = default;
+    [SerializeField] private Transform _cameraTransform = default;
+    protected override void Configure(IContainerBuilder builder) {
         builder.RegisterInstance<IPlayerMoveInput>(_inputReader);
-    }
 
-    #endregion
+        CameraReleationalDirection cameraReleational = 
+            new CameraReleationalDirection(_cameraTransform);
+
+        builder.RegisterInstance(cameraReleational);
+
+    }
 }
