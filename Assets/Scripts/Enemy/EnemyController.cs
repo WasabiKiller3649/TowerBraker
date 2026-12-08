@@ -205,7 +205,7 @@ public sealed class EnemyController : MonoBehaviour, IDamageable, IAttackTarget
     /// <param name="playerTarget">追跡・攻撃対象。省略した場合はInspectorの設定から解決します。</param>
     /// <param name="attack">攻撃方法。省略した場合は近接攻撃を使用します。</param>
     /// <param name="moveTarget">移動量の適用先。省略した場合は自身のTransformへ適用します。</param>
-    /// <exception cref="ArgumentNullException"><paramref name="data"/> が null の場合。</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="data"/> が null の場合、または <paramref name="attack"/> / <paramref name="moveTarget"/> が破棄済みオブジェクトの場合。</exception>
     /// <exception cref="InvalidOperationException">既に初期化が完了している場合。</exception>
     public void Initialize(
         EnemyData data,
@@ -221,6 +221,16 @@ public sealed class EnemyController : MonoBehaviour, IDamageable, IAttackTarget
         if (IsInitialized)
         {
             throw new InvalidOperationException("EnemyController は既に初期化されています。");
+        }
+
+        if (attack is UnityEngine.Object attackObject && attackObject == null)
+        {
+            throw new ArgumentNullException(nameof(attack));
+        }
+
+        if (moveTarget is UnityEngine.Object moveTargetObject && moveTargetObject == null)
+        {
+            throw new ArgumentNullException(nameof(moveTarget));
         }
 
         if (playerTarget != null)

@@ -30,10 +30,16 @@ public sealed class MoveValueAccumulator
     /// <para>移動量の適用先を指定して初期化します。</para>
     /// </summary>
     /// <param name="moveTarget">移動量の適用先。</param>
-    /// <exception cref="ArgumentNullException"><paramref name="moveTarget"/> が null の場合。</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="moveTarget"/> が null または破棄済みオブジェクトの場合。</exception>
     public MoveValueAccumulator(IMoveTarget moveTarget)
     {
-        _moveTarget = moveTarget ?? throw new ArgumentNullException(nameof(moveTarget));
+        if (moveTarget == null
+            || (moveTarget is UnityEngine.Object moveTargetObject && moveTargetObject == null))
+        {
+            throw new ArgumentNullException(nameof(moveTarget));
+        }
+
+        _moveTarget = moveTarget;
     }
 
     #endregion

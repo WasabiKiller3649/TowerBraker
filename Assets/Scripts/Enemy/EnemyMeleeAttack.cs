@@ -19,10 +19,16 @@ public sealed class EnemyMeleeAttack : IEnemyAttack
     /// <para>攻撃パラメーターを指定して初期化します。</para>
     /// </summary>
     /// <param name="settings">攻撃パラメーター。</param>
-    /// <exception cref="ArgumentNullException"><paramref name="settings"/> が null の場合。</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="settings"/> が null または破棄済みオブジェクトの場合。</exception>
     public EnemyMeleeAttack(IEnemyAttackSettings settings)
     {
-        _settings = settings ?? throw new ArgumentNullException(nameof(settings));
+        if (settings == null
+            || (settings is UnityEngine.Object settingsObject && settingsObject == null))
+        {
+            throw new ArgumentNullException(nameof(settings));
+        }
+
+        _settings = settings;
     }
 
     #endregion
