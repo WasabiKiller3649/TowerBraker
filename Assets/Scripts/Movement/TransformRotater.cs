@@ -8,6 +8,12 @@ public class TransformRotater : IRotateApply {
     }
 
     public void ApplyRotation(Quaternion rotate) {
+        Debug.Log(rotate);
+
+        if(rotate == Quaternion.identity) {
+            return;
+        }
+
         _transform.rotation = rotate;
     }
 }

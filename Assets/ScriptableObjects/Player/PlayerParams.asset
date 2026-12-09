@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: PlayerParams
   m_EditorClassIdentifier: Assembly-CSharp::PlayerParams
   _moveSpeed: 10
-  _rotateDamp: 0.589
+  _rotateDamp: 0.014

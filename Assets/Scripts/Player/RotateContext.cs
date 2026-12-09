@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 public class RotateContext {
-    private Quaternion _rotation = default;
+    private Quaternion _rotation = Quaternion.identity;
 
     public void AddRotation(Quaternion rotate) {
         _rotation *= rotate;
@@ -9,7 +9,7 @@ public class RotateContext {
 
     public Quaternion ConsumeRotation() {
         Quaternion rotation = _rotation;
-        _rotation = default;
+        _rotation = Quaternion.identity;
 
         return rotation;
     }

@@ -206,8 +206,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.14199373, y: 9.616782e-10, z: -1.3795005e-10, w: 0.98986757}
-  m_LocalPosition: {x: 1.06066, y: 1.63, z: -2.93934}
+  m_LocalRotation: {x: 0.095054165, y: 9.671239e-10, z: -9.23473e-11, w: 0.99547213}
+  m_LocalPosition: {x: 1.06066, y: 3.220329, z: -6.139903}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -760,22 +760,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineOrbitalFollow
   TargetOffset: {x: 0, y: 0, z: 0}
   TrackerSettings:
-    BindingMode: 3
-    PositionDamping: {x: 1, y: 1, z: 1}
+    BindingMode: 4
+    PositionDamping: {x: 1, y: 1, z: 0.42}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  OrbitStyle: 1
-  Radius: 5
+  OrbitStyle: 0
+  Radius: 7.55
   Orbits:
     Top:
-      Radius: 2
+      Radius: 3.76
       Height: 5
     Center:
-      Radius: 4
+      Radius: 5.78
       Height: 2.25
     Bottom:
-      Radius: 2.5
+      Radius: 4.07
       Height: 0.1
     SplineCurvature: 0.5
   RecenteringTarget: 2
@@ -860,8 +860,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000275004}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.14199373, y: 9.616782e-10, z: -1.3795019e-10, w: 0.98986757}
-  m_LocalPosition: {x: 1.06066, y: 1.63, z: -2.93934}
+  m_LocalRotation: {x: 0.095054165, y: 9.67124e-10, z: -9.2347276e-11, w: 0.99547213}
+  m_LocalPosition: {x: 1.06066, y: 3.220329, z: -6.139903}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -889,7 +889,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-        Gain: 50
+        Gain: 80
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -900,7 +900,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-        Gain: -50
+        Gain: -80
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -911,7 +911,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-        Gain: 50
+        Gain: 80
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -1115,7 +1115,7 @@ Transform:
   m_GameObject: {fileID: 1828980711}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1.57, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

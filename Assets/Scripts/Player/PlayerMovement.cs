@@ -30,6 +30,11 @@ public class PlayerMovemet {
 
     public Quaternion GetRotation(float deltaTime, Quaternion currentRotate) {
         Vector2 moveInput = _inputReceiver.MoveInput;
+
+        if (moveInput == Vector2.zero) {
+            return Quaternion.identity;
+        }
+
         Vector3 moveDirection = _cameraDirection.GetCameraReleationalDirection(
             new Vector3(moveInput.x, 0.0f, moveInput.y));
 
