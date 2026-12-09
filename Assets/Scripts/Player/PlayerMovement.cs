@@ -6,6 +6,10 @@ using UnityEngine;
 /// </summary>
 public sealed class PlayerMovement
 {
+    // RotateDampはこのフレームレートで1フレームに進む補間割合として扱い、
+    // 実際の経過時間に換算することでフレームレートに依存しない回転にする。
+    private const float ROTATE_DAMP_REFERENCE_FRAME_RATE = 60.0f;
+
     private readonly MainSceneInputReceiver _inputReceiver;
     private readonly CameraReleationalDirection _cameraDirection;
     private readonly PlayerParams _playerParams;
@@ -14,11 +18,11 @@ public sealed class PlayerMovement
     /// <para>入力、カメラ基準の方向変換、パラメーターを指定して初期化します。</para>
     /// </summary>
     /// <param name="inputReceiver">移動入力の読み取り。</param>
-    /// <param name="cameraReleational">カメラ基準の方向変換。</param>
+    /// <param name="cameraDirection">カメラ基準の方向変換。</param>
     /// <param name="playerParams">プレイヤーのパラメーター。</param>
     /// <exception cref="ArgumentNullException">引数が null の場合、または破棄済みオブジェクトの場合。</exception>
     public PlayerMovement(MainSceneInputReceiver inputReceiver,
-        CameraReleationalDirection cameraReleational,
+        CameraReleationalDirection cameraDirection,
         PlayerParams playerParams)
     {
         if (inputReceiver == null)
@@ -26,9 +30,9 @@ public sealed class PlayerMovement
             throw new ArgumentNullException(nameof(inputReceiver));
         }
 
-        if (cameraReleational == null)
+        if (cameraDirection == null)
         {
-            throw new ArgumentNullException(nameof(cameraReleational));
+            throw new ArgumentNullException(nameof(cameraDirection));
         }
 
         if (playerParams == null)
@@ -37,7 +41,7 @@ public sealed class PlayerMovement
         }
 
         _inputReceiver = inputReceiver;
-        _cameraDirection = cameraReleational;
+        _cameraDirection = cameraDirection;
         _playerParams = playerParams;
     }
 
@@ -79,8 +83,15 @@ public sealed class PlayerMovement
         Vector3 moveDirection = _cameraDirection.GetCameraReleationalDirection(
             new Vector3(moveInput.x, 0.0f, moveInput.y));
 
+        if (moveDirection.sqrMagnitude <= float.Epsilon)
+        {
+            return Quaternion.identity;
+        }
+
         Quaternion rotation = Quaternion.LookRotation(moveDirection.normalized, Vector3.up);
-        rotation = Quaternion.Slerp(currentRotate, rotation, _playerParams.RotateDamp);
+        float interpolationRate = 1.0f - Mathf.Pow(1.0f - _playerParams.RotateDamp,
+            deltaTime * ROTATE_DAMP_REFERENCE_FRAME_RATE);
+        rotation = Quaternion.Slerp(currentRotate, rotation, interpolationRate);
 
         return rotation;
     }
@@ -92,11 +103,19 @@ public sealed class PlayerMovement
     /// <param name="transform">プレイヤーのTransform。</param>
     /// <returns>左右と前後の速度割合。移動速度が0の場合はゼロです。</returns>
     /// <exception cref="ArgumentNullException"><paramref name="transform"/> が null の場合、または破棄済みオブジェクトの場合。</exception>
-    public Vector2 GetVelocityRatio(Vector3 velocity, in Transform transform)
+    /// <exception cref="ArgumentException"><paramref name="velocity"/> に NaN または無限大が含まれる場合。</exception>
+    public Vector2 GetVelocityRatio(Vector3 velocity, Transform transform)
     {
         if (transform == null)
         {
             throw new ArgumentNullException(nameof(transform));
+        }
+
+        if (float.IsNaN(velocity.x) || float.IsInfinity(velocity.x)
+            || float.IsNaN(velocity.y) || float.IsInfinity(velocity.y)
+            || float.IsNaN(velocity.z) || float.IsInfinity(velocity.z))
+        {
+            throw new ArgumentException("速度には有限値を指定してください。", nameof(velocity));
         }
 
         if (_playerParams.MoveSpeed <= 0.0f)
@@ -104,12 +123,18 @@ public sealed class PlayerMovement
             return Vector2.zero;
         }
 
-        Vector3 local = transform.InverseTransformDirection(velocity / _playerParams.MoveSpeed);
+        // InverseTransformDirectionはスケールの影響を受けるため、回転のみで変換する。
+        Vector3 local = Quaternion.Inverse(transform.rotation) * (velocity / _playerParams.MoveSpeed);
         Vector2 ratio = new Vector2(local.x, local.z);
 
         return ratio;
     }
 
+    /// <summary>
+    /// <para>経過時間が有効な値であることを検証します。</para>
+    /// </summary>
+    /// <param name="deltaTime">検証する経過時間（秒）。</param>
+    /// <exception cref="ArgumentException"><paramref name="deltaTime"/> が負の値、NaN、または無限大の場合。</exception>
     private static void EnsureValidDeltaTime(float deltaTime)
     {
         if (float.IsNaN(deltaTime) || float.IsInfinity(deltaTime) || deltaTime < 0.0f)

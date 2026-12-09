@@ -26,18 +26,36 @@ public sealed class CharacterControllerMover : IMoveApply, IVelocityProvider
     /// <summary>
     /// <para>現在の速度を取得します。</para>
     /// </summary>
-    public Vector3 Velocity => _characterController.velocity;
+    /// <exception cref="InvalidOperationException">CharacterControllerが破棄されている場合。</exception>
+    public Vector3 Velocity
+    {
+        get
+        {
+            if (_characterController == null)
+            {
+                throw new InvalidOperationException("CharacterControllerが破棄されています。");
+            }
+
+            return _characterController.velocity;
+        }
+    }
 
     /// <summary>
     /// <para>移動量を適用します。</para>
     /// </summary>
     /// <param name="moveValue">適用する移動量。</param>
     /// <exception cref="ArgumentException"><paramref name="moveValue"/> に NaN または無限大が含まれる場合。</exception>
+    /// <exception cref="InvalidOperationException">CharacterControllerが破棄されている場合。</exception>
     public void Move(Vector3 moveValue)
     {
         if (!IsFinite(moveValue.x) || !IsFinite(moveValue.y) || !IsFinite(moveValue.z))
         {
             throw new ArgumentException("移動量には有限値を指定してください。", nameof(moveValue));
+        }
+
+        if (_characterController == null)
+        {
+            throw new InvalidOperationException("CharacterControllerが破棄されています。");
         }
 
         _characterController.Move(moveValue);

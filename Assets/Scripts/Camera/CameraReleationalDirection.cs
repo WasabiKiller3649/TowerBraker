@@ -7,6 +7,9 @@ using VContainer;
 /// </summary>
 public sealed class CameraReleationalDirection
 {
+    // 水平投影がこの大きさ以下では正規化で方向が不安定になるため、もう一方の軸から再構築する。
+    private const float MIN_HORIZONTAL_DIRECTION_SQR_MAGNITUDE = 0.000001f;
+
     private readonly Transform _cameraTransform;
 
     /// <summary>
@@ -49,6 +52,19 @@ public sealed class CameraReleationalDirection
 
         right.y = 0.0f;
         forward.y = 0.0f;
+
+        // カメラが真上・真下を向くと前方向の水平投影が消えるため、右方向から再構築する。
+        // 右方向の水平投影が消えた場合は、前方向から再構築する。
+        if (forward.sqrMagnitude <= MIN_HORIZONTAL_DIRECTION_SQR_MAGNITUDE
+            && right.sqrMagnitude > MIN_HORIZONTAL_DIRECTION_SQR_MAGNITUDE)
+        {
+            forward = Vector3.Cross(right.normalized, Vector3.up);
+        }
+        else if (right.sqrMagnitude <= MIN_HORIZONTAL_DIRECTION_SQR_MAGNITUDE
+            && forward.sqrMagnitude > MIN_HORIZONTAL_DIRECTION_SQR_MAGNITUDE)
+        {
+            right = Vector3.Cross(Vector3.up, forward.normalized);
+        }
 
         Vector3 cameraDirection = direction.x * right.normalized + direction.z * forward.normalized;
         cameraDirection.y = direction.y;

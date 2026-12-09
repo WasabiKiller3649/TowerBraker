@@ -36,6 +36,6 @@ public sealed class MainGameSceneManager : MonoBehaviour
         TransformRotater transformRotater = new TransformRotater(_playerTransform);
 
         _playerController.Initialize(moveContext, rotateContext, playerMovement, playerAnimator,
-            characterControllerMover, characterControllerMover, transformRotater);
+            characterControllerMover, characterControllerMover, transformRotater, _playerTransform);
     }
 }
