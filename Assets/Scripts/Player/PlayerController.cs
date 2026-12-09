@@ -18,6 +18,17 @@ public sealed class PlayerController : MonoBehaviour
     private Transform _playerTransform;
 
     /// <summary>
+    /// <para>攻撃入力の参照設定を確認します。</para>
+    /// </summary>
+    private void Awake()
+    {
+        if (_inputReceiver == null)
+        {
+            Debug.LogError("攻撃入力の参照が設定されていません。", this);
+        }
+    }
+
+    /// <summary>
     /// <para>移動、回転、アニメーションに必要な依存関係を指定して初期化します。</para>
     /// </summary>
     /// <param name="moveContext">移動量の累積先。</param>

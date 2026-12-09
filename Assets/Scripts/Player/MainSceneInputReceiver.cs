@@ -34,6 +34,11 @@ public sealed class MainSceneInputReceiver : MonoBehaviour
     {
         _isMoveActionEnabledByThis = TryEnableAction(_moveInput, "移動入力", out _moveAction);
         _isAttackActionEnabledByThis = TryEnableAction(_attackInput, "攻撃入力", out _attackAction);
+
+        if (_moveAction != null && _moveAction == _attackAction)
+        {
+            Debug.LogError("移動入力と攻撃入力に同じアクションが設定されています。", this);
+        }
     }
 
     /// <summary>
