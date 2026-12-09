@@ -7,14 +7,25 @@ public class PlayerController : MonoBehaviour {
     [SerializeField] private MainSceneInputReceiver _inputReceiver = default;
 
     private MoveContext _moveContext = default;
+    private RotateContext _rotateContext = default;
     private PlayerMovemet _movement = default;
+    private BaseAnimatorController _animatorController = default;
     private IMoveApply _moveApply = default;
+    private IVelocityProvider _velocityProvider = default;
+    private IRotateApply _rotateApply = default;
 
-    public PlayerController Initialize(MoveContext moveContext, PlayerMovemet movemet,
-        IMoveApply moveApply) {
+    public PlayerController Initialize(MoveContext moveContext, RotateContext rotateContext, 
+        PlayerMovemet movemet,
+        BaseAnimatorController animatorController,
+        IMoveApply moveApply, IVelocityProvider velocityProvider, 
+        IRotateApply rotateApply) {
+        _rotateContext = rotateContext;
         _moveApply = moveApply;
         _movement = movemet;
         _moveContext = moveContext;
+        _animatorController = animatorController;
+        _velocityProvider = velocityProvider;
+        _rotateApply = rotateApply;
 
         return this;
     }
@@ -25,5 +36,16 @@ public class PlayerController : MonoBehaviour {
 
         Vector3 moveValue = _moveContext.ConsumeMoveValue();
         _moveApply.Move(moveValue);
+
+        Vector2 ratio = _movement.GetVelocityRatio(_velocityProvider.Velocity, transform);
+        _animatorController.SetHorizontalSpeed(ratio);
+
+        _rotateContext.AddRotation(_movement.GetRotation(deltaTime, transform.rotation));
+        _rotateApply.ApplyRotation(_rotateContext.ConsumeRotation());
+    }
+
+    private void LateUpdate() {
+
+        _animatorController.PlayAnimation(Time.deltaTime);
     }
 }

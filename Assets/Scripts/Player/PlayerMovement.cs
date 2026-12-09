@@ -23,8 +23,26 @@ public class PlayerMovemet {
         Vector3 moveDirection = _cameraDirection.GetCameraReleationalDirection(
             new Vector3(moveInput.x, 0.0f, moveInput.y));
 
-        Vector3 moveValue = moveDirection * _params.MoveSpeed;
+        Vector3 moveValue = moveDirection * _params.MoveSpeed * deltaTime;
 
         return moveValue;
+    }
+
+    public Quaternion GetRotation(float deltaTime, Quaternion currentRotate) {
+        Vector2 moveInput = _inputReceiver.MoveInput;
+        Vector3 moveDirection = _cameraDirection.GetCameraReleationalDirection(
+            new Vector3(moveInput.x, 0.0f, moveInput.y));
+
+        Quaternion rotation = Quaternion.LookRotation(moveDirection.normalized, Vector3.up);
+        rotation = Quaternion.Slerp(currentRotate, rotation, _params.RotateDamp);
+
+        return rotation;
+    }
+
+    public Vector2 GetVelocityRatio(Vector3 velocity, in Transform transform) {
+        Vector3 local = transform.InverseTransformDirection(velocity / _params.MoveSpeed);
+        Vector2 ratio = new Vector2(local.x, local.z);
+
+        return ratio;
     }
 }
