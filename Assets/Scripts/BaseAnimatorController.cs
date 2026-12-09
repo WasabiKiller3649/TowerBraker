@@ -7,6 +7,6 @@ public abstract class BaseAnimatorController {
         _animator = animator;
     }
 
-    public virtual void SetHorizontalSpeed(Vector2 horizontalSpeed) { }
+    public virtual void SetHorizontalSpeed(float speed) { }
     public virtual void PlayAnimation(float deltaTime) { }
 }

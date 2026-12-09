@@ -38,7 +38,7 @@ public class PlayerController : MonoBehaviour {
         _moveApply.Move(moveValue);
 
         Vector2 ratio = _movement.GetVelocityRatio(_velocityProvider.Velocity, transform);
-        _animatorController.SetHorizontalSpeed(ratio);
+        _animatorController.SetHorizontalSpeed(ratio.sqrMagnitude);
 
         _rotateContext.AddRotation(_movement.GetRotation(deltaTime, transform.rotation));
         _rotateApply.ApplyRotation(_rotateContext.ConsumeRotation());
