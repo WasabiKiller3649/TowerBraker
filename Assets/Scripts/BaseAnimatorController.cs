@@ -26,8 +26,8 @@ public abstract class BaseAnimatorController
     /// <summary>
     /// <para>水平方向の速度割合を設定します。</para>
     /// </summary>
-    /// <param name="horizontalSpeed">左右と前後の速度割合。</param>
-    public virtual void SetHorizontalSpeed(Vector2 horizontalSpeed)
+    /// <param name="speed">水平方向の速度割合。</param>
+    public virtual void SetHorizontalSpeed(float speed)
     {
     }
 

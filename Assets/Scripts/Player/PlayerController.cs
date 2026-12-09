@@ -109,7 +109,7 @@ public sealed class PlayerController : MonoBehaviour
         _rotateApply.ApplyRotation(_rotateContext.ConsumeRotation());
 
         Vector2 ratio = _movement.GetVelocityRatio(_velocityProvider.Velocity, _playerTransform);
-        _animatorController.SetHorizontalSpeed(ratio);
+        _animatorController.SetHorizontalSpeed(ratio.sqrMagnitude);
     }
 
     /// <summary>

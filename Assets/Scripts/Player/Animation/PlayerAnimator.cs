@@ -8,11 +8,9 @@ public sealed class PlayerAnimator : BaseAnimatorController
 {
     private readonly AnimatorParams _animatorParams;
     private readonly int _horizontalXHash;
-    private readonly int _horizontalZHash;
     private readonly bool _hasHorizontalX;
-    private readonly bool _hasHorizontalZ;
 
-    private Vector2 _horizontalSpeed;
+    private float _horizontalSpeed;
 
     /// <summary>
     /// <para>Animatorとパラメーターを指定して初期化します。</para>
@@ -31,24 +29,21 @@ public sealed class PlayerAnimator : BaseAnimatorController
 
         // 未設定・重複したパラメーター名は毎フレームエラーを出さないよう、初期化時に一度だけ報告して無効化する。
         _hasHorizontalX = !string.IsNullOrEmpty(animatorParams.HorizontalXName);
-        _hasHorizontalZ = !string.IsNullOrEmpty(animatorParams.HorizontalZName)
-            && animatorParams.HorizontalZName != animatorParams.HorizontalXName;
         _horizontalXHash = _hasHorizontalX ? Animator.StringToHash(animatorParams.HorizontalXName) : 0;
-        _horizontalZHash = _hasHorizontalZ ? Animator.StringToHash(animatorParams.HorizontalZName) : 0;
 
-        if (!_hasHorizontalX || !_hasHorizontalZ)
+        if (!_hasHorizontalX)
         {
-            Debug.LogError("Animatorの速度パラメーター名が未設定、または重複しています。", animatorParams);
+            Debug.LogError("Animatorの速度パラメーター名が未設定です。", animatorParams);
         }
     }
 
     /// <summary>
     /// <para>水平方向の速度割合を設定します。</para>
     /// </summary>
-    /// <param name="horizontalSpeed">左右と前後の速度割合。</param>
-    public override void SetHorizontalSpeed(Vector2 horizontalSpeed)
+    /// <param name="speed">水平方向の速度割合。</param>
+    public override void SetHorizontalSpeed(float speed)
     {
-        _horizontalSpeed = new Vector2(SanitizeFinite(horizontalSpeed.x), SanitizeFinite(horizontalSpeed.y));
+        _horizontalSpeed = SanitizeFinite(speed);
     }
 
     /// <summary>
@@ -86,12 +81,8 @@ public sealed class PlayerAnimator : BaseAnimatorController
 
         if (_hasHorizontalX)
         {
-            _animator.SetFloat(_horizontalXHash, _horizontalSpeed.x, _animatorParams.Damping, deltaTime);
+            _animator.SetFloat(_horizontalXHash, _horizontalSpeed, _animatorParams.Damping, deltaTime);
         }
 
-        if (_hasHorizontalZ)
-        {
-            _animator.SetFloat(_horizontalZHash, _horizontalSpeed.y, _animatorParams.Damping, deltaTime);
-        }
     }
 }
