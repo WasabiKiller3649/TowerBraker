@@ -29,6 +29,7 @@ public class PlayerController : MonoBehaviour {
 
         return this;
     }
+    
 
     private void Update() {
         float deltaTime = Time.deltaTime;
@@ -42,6 +43,10 @@ public class PlayerController : MonoBehaviour {
 
         _rotateContext.AddRotation(_movement.GetRotation(deltaTime, transform.rotation));
         _rotateApply.ApplyRotation(_rotateContext.ConsumeRotation());
+
+        if(_inputReceiver.WasPressedAttack) {
+            
+        }
     }
 
     private void LateUpdate() {
