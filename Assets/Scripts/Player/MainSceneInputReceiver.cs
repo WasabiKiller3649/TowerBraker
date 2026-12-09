@@ -25,6 +25,8 @@ public sealed class MainSceneInputReceiver : MonoBehaviour
     {
         if (_moveInput == null || _moveInput.action == null)
         {
+            _moveAction = null;
+            _isMoveActionEnabledByThis = false;
             Debug.LogError("移動入力のアクションが設定されていません。", this);
             return;
         }
@@ -44,6 +46,7 @@ public sealed class MainSceneInputReceiver : MonoBehaviour
             _moveAction.Disable();
         }
 
+        _moveAction = null;
         _isMoveActionEnabledByThis = false;
     }
 }

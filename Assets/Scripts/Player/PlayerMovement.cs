@@ -8,22 +8,38 @@ public sealed class PlayerMovement
 {
     private readonly MainSceneInputReceiver _inputReceiver;
     private readonly CameraReleationalDirection _cameraDirection;
-    private readonly PlayerParams _params;
+    private readonly PlayerParams _playerParams;
 
     /// <summary>
     /// <para>入力、カメラ基準の方向変換、パラメーターを指定して初期化します。</para>
     /// </summary>
     /// <param name="inputReceiver">移動入力の読み取り。</param>
-    /// <param name="cameraReleational">カメラ基準の方向変換。</param>
+    /// <param name="cameraDirection">カメラ基準の方向変換。</param>
     /// <param name="playerParams">プレイヤーのパラメーター。</param>
-    /// <exception cref="ArgumentNullException">引数が null の場合。</exception>
+    /// <exception cref="ArgumentNullException">引数が null の場合、または破棄済みオブジェクトの場合。</exception>
     public PlayerMovement(MainSceneInputReceiver inputReceiver,
-        CameraReleationalDirection cameraReleational,
+        CameraReleationalDirection cameraDirection,
         PlayerParams playerParams)
     {
-        _inputReceiver = inputReceiver ?? throw new ArgumentNullException(nameof(inputReceiver));
-        _cameraDirection = cameraReleational ?? throw new ArgumentNullException(nameof(cameraReleational));
-        _params = playerParams ?? throw new ArgumentNullException(nameof(playerParams));
+        // Unityオブジェクトは破棄後も参照が残るため、?? ではなく == で判定する。
+        if (inputReceiver == null)
+        {
+            throw new ArgumentNullException(nameof(inputReceiver));
+        }
+
+        if (cameraDirection == null)
+        {
+            throw new ArgumentNullException(nameof(cameraDirection));
+        }
+
+        if (playerParams == null)
+        {
+            throw new ArgumentNullException(nameof(playerParams));
+        }
+
+        _inputReceiver = inputReceiver;
+        _cameraDirection = cameraDirection;
+        _playerParams = playerParams;
     }
 
     /// <summary>
@@ -43,6 +59,6 @@ public sealed class PlayerMovement
         Vector3 moveDirection = _cameraDirection.GetCameraReleationalDirection(
             new Vector3(moveInput.x, 0.0f, moveInput.y));
 
-        return moveDirection * (_params.MoveSpeed * deltaTime);
+        return moveDirection * (_playerParams.MoveSpeed * deltaTime);
     }
 }
