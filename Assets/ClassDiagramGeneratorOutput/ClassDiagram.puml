@@ -1,0 +1,56 @@
+@startuml
+interface IMoveApply {
+    + Move(moveValue : Vector3) : void
+}
+class CharacterControllerMover {
+    - _characterController : CharacterController
+    + Move(moveValue : Vector3) : void
+}
+' CharacterControllerMover: CharacterControllerコンポーネントによる移動を行う
+class TransformMover {
+    - _transform : Transform
+    + Move(moveValue : Vector3) : void
+}
+class MainSceneInputReceiver {
+    - _moveInput : InputActionReference
+    - _moveAction : InputAction
+    + MoveInput : Vector2 { get; set; }
+    - OnEnable() : void
+    - OnDisable() : void
+}
+class MoveContext {
+    - _moveValue : Vector3
+    + AddMoveValue(value : Vector3) : void
+    + ConsumeMoveValue() : Vector3
+}
+class PlayerController {
+    - _cameraTransform : Transform
+    - _inputReceiver : MainSceneInputReceiver
+    - _moveContext : MoveContext
+    - _movement : PlayerMovemet
+    - _moveApply : IMoveApply
+    + Initialize(moveContext : MoveContext, movemet : PlayerMovemet, moveApply : IMoveApply) : PlayerController
+    - Update() : void
+}
+class PlayerMovemet {
+    - _inputReceiver : MainSceneInputReceiver
+    - _cameraDirection : CameraReleationalDirection
+    - _params : PlayerParams
+    + GetMoveValue(deltaTime : float) : Vector3
+}
+class PlayerParams {
+    - _moveSpeed : float
+    + MoveSpeed : float { get; set; }
+}
+IMoveApply <|.. CharacterControllerMover
+IMoveApply <|.. TransformMover
+MonoBehaviour <|-- MainSceneInputReceiver
+MonoBehaviour <|-- PlayerController
+ScriptableObject <|-- PlayerParams
+PlayerController --> MainSceneInputReceiver : _inputReceiver
+PlayerController --> MoveContext : _moveContext, Initialize(moveContext), AddMoveValue(), ConsumeMoveValue()
+PlayerController --> PlayerMovemet : _movement, Initialize(movemet), GetMoveValue()
+PlayerController --> IMoveApply : _moveApply, Initialize(moveApply), Move()
+PlayerMovemet --> MainSceneInputReceiver : _inputReceiver, MoveInput
+PlayerMovemet --> PlayerParams : _params, MoveSpeed
+@enduml
