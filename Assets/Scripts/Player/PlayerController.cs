@@ -20,9 +20,24 @@ public sealed class PlayerController : MonoBehaviour
     /// <exception cref="ArgumentNullException">引数が null の場合。</exception>
     public PlayerController Initialize(MoveContext moveContext, PlayerMovement movement, IMoveApply moveApply)
     {
-        _moveContext = moveContext ?? throw new ArgumentNullException(nameof(moveContext));
-        _movement = movement ?? throw new ArgumentNullException(nameof(movement));
-        _moveApply = moveApply ?? throw new ArgumentNullException(nameof(moveApply));
+        if (moveContext == null)
+        {
+            throw new ArgumentNullException(nameof(moveContext));
+        }
+
+        if (movement == null)
+        {
+            throw new ArgumentNullException(nameof(movement));
+        }
+
+        if (moveApply == null)
+        {
+            throw new ArgumentNullException(nameof(moveApply));
+        }
+
+        _moveContext = moveContext;
+        _movement = movement;
+        _moveApply = moveApply;
 
         return this;
     }
