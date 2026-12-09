@@ -67,5 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "TowerBraker.slnx"
+    "dotnet.defaultSolution": "TowerBraker.slnx",
+    "editor.inlineSuggest.suppressInSnippetMode": false
 }

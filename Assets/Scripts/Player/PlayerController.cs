@@ -6,6 +6,8 @@ using UnityEngine;
 /// </summary>
 public sealed class PlayerController : MonoBehaviour
 {
+    [SerializeField] private MainSceneInputReceiver _inputReceiver;
+
     private MoveContext _moveContext;
     private RotateContext _rotateContext;
     private PlayerMovement _movement;
@@ -87,7 +89,7 @@ public sealed class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// <para>移動と回転を算出して適用し、アニメーションへ速度を反映します。</para>
+    /// <para>移動と回転を算出して適用し、アニメーションへ速度を反映して、攻撃入力を確認します。</para>
     /// </summary>
     private void Update()
     {
@@ -110,6 +112,11 @@ public sealed class PlayerController : MonoBehaviour
 
         Vector2 ratio = _movement.GetVelocityRatio(_velocityProvider.Velocity, _playerTransform);
         _animatorController.SetHorizontalSpeed(ratio.sqrMagnitude);
+
+        if (_inputReceiver != null && _inputReceiver.WasPressedAttack)
+        {
+            // 攻撃処理は未接続のため、入力の検出のみ行う。
+        }
     }
 
     /// <summary>
