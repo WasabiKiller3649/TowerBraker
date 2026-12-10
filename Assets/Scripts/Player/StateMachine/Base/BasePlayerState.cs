@@ -32,14 +32,14 @@ public abstract class BasePlayerState
     }
 
     /// <summary>
-    /// <para>アニメーションを進め、この状態の更新を行います。</para>
+    /// <para>この状態の更新を行います。</para>
+    /// <para>Animatorを進める処理は二重更新を防ぐためここでは行わず、
+    /// PlayerControllerのLateUpdateだけが担います。</para>
     /// </summary>
     /// <param name="deltaTime">前回の更新からの経過時間（秒）。</param>
     /// <returns>次に遷移する状態。遷移しない場合はこの状態自身を返します。</returns>
     public virtual BasePlayerState OnUpdate(float deltaTime)
     {
-        _animator.UpdateAnimator(deltaTime);
-
         return OnStateUpdate(deltaTime);
     }
 

@@ -1,7 +1,8 @@
 using System;
+using UnityEngine;
 
 /// <summary>
-/// <para>プレイヤーの状態を生成します。</para>
+/// <para>プレイヤーの状態を生成します。状態は内部状態を持たないため、生成したものを再利用します。</para>
 /// </summary>
 public sealed class PlayerStateFactory
 {
@@ -12,6 +13,10 @@ public sealed class PlayerStateFactory
     private readonly RotateContext _rotateContext;
     private readonly IMoveApply _moveApply;
     private readonly IRotateApply _rotateApply;
+
+    private PlayerIdleState _idleState;
+    private PlayerAttackState _attackState;
+    private PlayerMoveState _moveState;
 
     /// <summary>
     /// <para>状態の生成に必要な依存関係を指定して初期化します。</para>
@@ -35,23 +40,24 @@ public sealed class PlayerStateFactory
     }
 
     /// <summary>
-    /// <para>指定した種類の状態を生成します。</para>
+    /// <para>指定した種類の状態を取得します。</para>
     /// </summary>
-    /// <param name="state">生成する状態の種類。</param>
-    /// <returns>生成した状態。未実装の種類の場合は null。</returns>
+    /// <param name="state">取得する状態の種類。</param>
+    /// <returns>状態。未実装の種類の場合は null。</returns>
     public BasePlayerState GetPlayerState(PlayerState state)
     {
         switch (state)
         {
             case PlayerState.Idle:
-                return new PlayerIdleState(_context, this, _animator);
+                return _idleState ??= new PlayerIdleState(_context, this, _animator);
             case PlayerState.Attack:
-                return new PlayerAttackState(_context, this, _animator);
+                return _attackState ??= new PlayerAttackState(_context, this, _animator);
             case PlayerState.Move:
-                return new PlayerMoveState(_context, this, _animator, _moveContext, _movement,
-                    _rotateContext, _moveApply, _rotateApply);
+                return _moveState ??= new PlayerMoveState(_context, this, _animator, _moveContext,
+                    _movement, _rotateContext, _moveApply, _rotateApply);
             default:
-                // DamagedとDeadは未実装のため、遷移先なしとして扱う。
+                // DamagedとDeadは未実装のため、遷移が握りつぶされたことに気付けるよう警告する。
+                Debug.LogWarning($"未実装のプレイヤー状態 {state} への遷移は行われませんでした。");
                 return null;
         }
     }
