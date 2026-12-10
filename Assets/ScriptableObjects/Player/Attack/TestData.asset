@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TestData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackData
   _attackType: 0
-  _attackDamage: 0
-  _attackCastRadius: 0
-  _attackCastDistance: 0
-  _attackCoolTime: 0
+  _attackDamage: 5
+  _attackCastRadius: 5
+  _attackCastDistance: 5
+  _attackCoolTime: 1

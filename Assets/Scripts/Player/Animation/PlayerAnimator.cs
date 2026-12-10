@@ -90,7 +90,7 @@ public sealed class PlayerAnimator : BaseAnimatorController
     /// <para>速度割合をAnimatorへ反映し、アニメーションを進めます。</para>
     /// </summary>
     /// <param name="deltaTime">前フレームからの経過時間（秒）。</param>
-    public override void PlayAnimation(float deltaTime)
+    public override void UpdateAnimator(float deltaTime)
     {
         // LateUpdateから毎フレーム呼ばれるため、破棄済みや不正な経過時間では例外を出さずに何もしない。
         if (_animator == null || float.IsNaN(deltaTime) || float.IsInfinity(deltaTime) || deltaTime < 0.0f)

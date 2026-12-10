@@ -15,7 +15,7 @@ public abstract class BaseState
     /// </summary>
     /// <param name="deltaTime">前回の更新からの経過時間（秒）。</param>
     /// <returns>次に遷移する状態。遷移しない場合はこの状態自身を返す。</returns>
-    public virtual BaseState OnStateUpdate(float deltaTime)
+    public virtual BaseState OnUpdate(float deltaTime)
     {
         return this;
     }

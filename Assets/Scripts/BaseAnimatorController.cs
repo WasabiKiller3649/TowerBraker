@@ -32,10 +32,10 @@ public abstract class BaseAnimatorController
     }
 
     /// <summary>
-    /// <para>アニメーションを再生します。</para>
+    /// <para>現在の状態をAnimatorへ反映し、アニメーションを進めます。</para>
     /// </summary>
     /// <param name="deltaTime">前フレームからの経過時間（秒）。</param>
-    public virtual void PlayAnimation(float deltaTime)
+    public virtual void UpdateAnimator(float deltaTime)
     {
     }
 }

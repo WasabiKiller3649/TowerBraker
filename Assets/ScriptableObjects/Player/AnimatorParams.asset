@@ -15,3 +15,8 @@ MonoBehaviour:
   _horizontalSpeedName: ForwardSpeed
   _horizontalSpeedZName: HorizontalZ
   _damping: 0.065
+  _attackTriggerName: AttackTrigger
+  _aniamtorAttackTypeName: AttackType
+  _attackTypeParams:
+  - AttackType: 0
+    ParameterNum: 0

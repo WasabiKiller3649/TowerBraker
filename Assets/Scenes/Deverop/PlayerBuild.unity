@@ -1138,6 +1138,8 @@ MonoBehaviour:
   _playerParams: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
   _playerAnimator: {fileID: 1850442286}
   _playerAnimatorParams: {fileID: 11400000, guid: 7aac77acb0c36cc48a1236413905e172, type: 2}
+  _playerAttackDatas:
+  - {fileID: 11400000, guid: 3a8239e77d97ca5449c7c85ed30e365c, type: 2}
 --- !u!4 &1818050632
 Transform:
   m_ObjectHideFlags: 0

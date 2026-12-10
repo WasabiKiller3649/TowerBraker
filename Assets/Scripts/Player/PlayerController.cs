@@ -116,6 +116,9 @@ public sealed class PlayerController : MonoBehaviour
         }
 
         float deltaTime = Time.deltaTime;
+
+        // StateMachineはまだ配線されていないため、移動量と回転の算出はここで行う。
+        // 配線時はPlayerMoveState側と二重に累積しないよう、こちらを削除すること。
         _moveContext.AddMoveValue(_movement.GetMoveValue(deltaTime));
         _rotateContext.AddRotation(_movement.GetRotation(deltaTime, _playerTransform.rotation));
 
@@ -134,7 +137,7 @@ public sealed class PlayerController : MonoBehaviour
             return;
         }
 
-        _animatorController.PlayAnimation(Time.deltaTime);
+        _animatorController.UpdateAnimator(Time.deltaTime);
     }
 
     /// <summary>
