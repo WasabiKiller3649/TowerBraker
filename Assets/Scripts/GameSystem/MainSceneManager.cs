@@ -9,6 +9,7 @@ public class MainGameSceneManager : MonoBehaviour {
     [SerializeField] private PlayerParams _playerParams = default;
     [SerializeField] private Animator _playerAnimator = default;
     [SerializeField] private AnimatorParams _playerAnimatorParams = default;
+    [SerializeField] private PlayerAttackData[] _playerAttackDatas = default;
 
     private void Awake() {
         CameraReleationalDirection camera = new CameraReleationalDirection(_cameraTransform);
@@ -19,9 +20,10 @@ public class MainGameSceneManager : MonoBehaviour {
         CharacterControllerMover characterController = new CharacterControllerMover(_playerCharacterController);
         PlayerAnimator playerAnimator = new PlayerAnimator(_playerAnimator, _playerAnimatorParams);
         TransformRotater transformRotater = new TransformRotater(_playerTransform);
-        PlayerCombat playerCombat = new PlayerCombat(_playerTransform, _playerParams);
+        PlayerAttackDataFactory playerAttackDataFactory = new PlayerAttackDataFactory(_playerAttackDatas);
+        PlayerCombat playerCombat = new PlayerCombat(_playerTransform, playerAttackDataFactory);
 
-        _playerController = _playerController.Initialize(moveContext, rotateContext, playerCombat,
+        _playerController = _playerController.Initialize(moveContext, rotateContext, playerCombat, _playerParams,
             playerMovemet, playerAnimator,
             characterController, characterController, transformRotater);
     }

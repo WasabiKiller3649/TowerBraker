@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour {
     private IRotateApply _rotateApply = default;
 
     public PlayerController Initialize(MoveContext moveContext, RotateContext rotateContext, 
-        PlayerCombat combat,
+        PlayerCombat combat, PlayerParams param,
         PlayerMovemet movemet, BaseAnimatorController animatorController,
         IMoveApply moveApply, IVelocityProvider velocityProvider, 
         IRotateApply rotateApply) {
@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour {
         _moveApply = moveApply;
         _movement = movemet;
         _combat = combat;
+        _playerParams = param;
         _moveContext = moveContext;
         _animatorController = animatorController;
         _velocityProvider = velocityProvider;
@@ -48,7 +49,7 @@ public class PlayerController : MonoBehaviour {
         _rotateApply.ApplyRotation(_rotateContext.ConsumeRotation());
 
         if(_inputReceiver.WasPressedAttack) {
-            _combat.Attack(transform.position, transform.forward, _playerParams.AttackCastRadius, _playerParams.AttackRange);
+            _combat.Attack(transform.position, transform.forward);
         }
     }
 

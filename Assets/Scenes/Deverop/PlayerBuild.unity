@@ -528,6 +528,54 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &430243893
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 430243895}
+  - component: {fileID: 430243894}
+  m_Layer: 0
+  m_Name: Visual Cast Drawer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &430243894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430243893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf2384be9d3e11344b747b79998242f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SimpleMan.VisualRaycast::SimpleMan.VisualRaycast.VisualCastDrawer
+  _fadeTime: 1
+  _hitColor: {r: 0, g: 1, b: 0, a: 1}
+  _noHitColor: {r: 1, g: 0, b: 0, a: 1}
+  _hitIndicatorScale: 0.1
+--- !u!4 &430243895
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430243893}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &501356220
 GameObject:
   m_ObjectHideFlags: 0
@@ -932,6 +980,7 @@ GameObject:
   - component: {fileID: 1403384826}
   - component: {fileID: 1403384825}
   - component: {fileID: 1403384824}
+  - component: {fileID: 1403384828}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -1034,6 +1083,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1403384828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403384823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc345d59210c224ea89271a3646c975, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestEnemy
+  _health: 100
 --- !u!1 &1723993274 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1549762263890820, guid: d333e574c78741a478cde0da944a5e59, type: 3}
@@ -1238,3 +1300,4 @@ SceneRoots:
   - {fileID: 1000275008}
   - {fileID: 501356221}
   - {fileID: 1818050632}
+  - {fileID: 430243895}

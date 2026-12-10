@@ -15,5 +15,7 @@ public class PlayerAnimator : BaseAnimatorController {
 
     public override void PlayAnimation(float deltaTime) {
         _animator.SetFloat(_animatorParams.HorizontalXName, _horizontalSpeed, _animatorParams.Damping, deltaTime);
+
+        _animator.Update(deltaTime);
     }
 }
