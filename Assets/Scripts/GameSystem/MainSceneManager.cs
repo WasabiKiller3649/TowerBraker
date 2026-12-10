@@ -34,8 +34,9 @@ public sealed class MainGameSceneManager : MonoBehaviour
         CharacterControllerMover characterControllerMover = new CharacterControllerMover(_playerCharacterController);
         PlayerAnimator playerAnimator = new PlayerAnimator(_playerAnimator, _playerAnimatorParams);
         TransformRotater transformRotater = new TransformRotater(_playerTransform);
+        PlayerCombat playerCombat = new PlayerCombat(_playerTransform, _playerParams);
 
-        _playerController.Initialize(moveContext, rotateContext, playerMovement, playerAnimator,
-            characterControllerMover, characterControllerMover, transformRotater, _playerTransform);
+        _playerController.Initialize(moveContext, rotateContext, playerMovement, playerCombat, _playerParams,
+            playerAnimator, characterControllerMover, characterControllerMover, transformRotater, _playerTransform);
     }
 }

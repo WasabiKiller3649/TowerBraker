@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// <para>プレイヤーの移動、回転、アニメーションを統括します。</para>
+/// <para>プレイヤーの移動、回転、アニメーション、攻撃を統括します。</para>
 /// </summary>
 public sealed class PlayerController : MonoBehaviour
 {
@@ -11,6 +11,8 @@ public sealed class PlayerController : MonoBehaviour
     private MoveContext _moveContext;
     private RotateContext _rotateContext;
     private PlayerMovement _movement;
+    private PlayerCombat _combat;
+    private PlayerParams _playerParams;
     private BaseAnimatorController _animatorController;
     private IMoveApply _moveApply;
     private IVelocityProvider _velocityProvider;
@@ -29,11 +31,13 @@ public sealed class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// <para>移動、回転、アニメーションに必要な依存関係を指定して初期化します。</para>
+    /// <para>移動、回転、アニメーション、攻撃に必要な依存関係を指定して初期化します。</para>
     /// </summary>
     /// <param name="moveContext">移動量の累積先。</param>
     /// <param name="rotateContext">回転の累積先。</param>
     /// <param name="movement">移動量と回転の算出。</param>
+    /// <param name="combat">攻撃判定の発生。</param>
+    /// <param name="playerParams">攻撃判定の半径と距離。</param>
     /// <param name="animatorController">アニメーションの制御。</param>
     /// <param name="moveApply">移動量の適用先。</param>
     /// <param name="velocityProvider">現在の速度の取得。</param>
@@ -42,7 +46,7 @@ public sealed class PlayerController : MonoBehaviour
     /// <returns>初期化した自身。</returns>
     /// <exception cref="ArgumentNullException">引数が null の場合、または破棄済みオブジェクトの場合。</exception>
     public PlayerController Initialize(MoveContext moveContext, RotateContext rotateContext,
-        PlayerMovement movement,
+        PlayerMovement movement, PlayerCombat combat, PlayerParams playerParams,
         BaseAnimatorController animatorController,
         IMoveApply moveApply, IVelocityProvider velocityProvider,
         IRotateApply rotateApply, Transform playerTransform)
@@ -60,6 +64,16 @@ public sealed class PlayerController : MonoBehaviour
         if (movement == null)
         {
             throw new ArgumentNullException(nameof(movement));
+        }
+
+        if (combat == null)
+        {
+            throw new ArgumentNullException(nameof(combat));
+        }
+
+        if (playerParams == null)
+        {
+            throw new ArgumentNullException(nameof(playerParams));
         }
 
         if (animatorController == null)
@@ -90,6 +104,8 @@ public sealed class PlayerController : MonoBehaviour
         _moveContext = moveContext;
         _rotateContext = rotateContext;
         _movement = movement;
+        _combat = combat;
+        _playerParams = playerParams;
         _animatorController = animatorController;
         _moveApply = moveApply;
         _velocityProvider = velocityProvider;
@@ -100,11 +116,12 @@ public sealed class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// <para>移動と回転を算出して適用し、アニメーションへ速度を反映して、攻撃入力を確認します。</para>
+    /// <para>移動と回転を算出して適用し、アニメーションへ速度を反映して、攻撃入力で攻撃します。</para>
     /// </summary>
     private void Update()
     {
         if (_moveContext == null || _rotateContext == null || _movement == null
+            || _combat == null || _playerParams == null
             || _animatorController == null || _moveApply == null
             || _velocityProvider == null || _rotateApply == null || _playerTransform == null)
         {
@@ -126,7 +143,8 @@ public sealed class PlayerController : MonoBehaviour
 
         if (_inputReceiver != null && _inputReceiver.WasPressedAttack)
         {
-            // 攻撃処理は未接続のため、入力の検出のみ行う。
+            _combat.Attack(_playerTransform.position, _playerTransform.forward,
+                _playerParams.AttackCastRadius, _playerParams.AttackRange);
         }
     }
 
