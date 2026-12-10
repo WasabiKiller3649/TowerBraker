@@ -1,3 +1,4 @@
+using R3;
 using UnityEngine;
 
 /// <summary>
@@ -43,7 +44,11 @@ public sealed class MainGameSceneManager : MonoBehaviour
         PlayerAttackDataFactory playerAttackDataFactory = new PlayerAttackDataFactory(_playerAttackDatas);
         PlayerCombat playerCombat = new PlayerCombat(_playerTransform, playerAttackDataFactory);
 
-        _playerController.Initialize(moveContext, rotateContext, playerMovement, playerCombat, _playerParams,
+        // 攻撃アニメーションは攻撃発生イベントで切り替える。購読はこのオブジェクトの破棄時に解除される。
+        playerCombat.OnAttacked.Subscribe(playerAnimator.SetPlayerAttack)
+            .AddTo(this);
+
+        _playerController.Initialize(_inputReceiver, moveContext, rotateContext, playerMovement, playerCombat,
             playerAnimator, characterControllerMover, characterControllerMover, transformRotater, _playerTransform);
     }
 }
