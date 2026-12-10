@@ -1,0 +1,42 @@
+﻿using UnityEngine;
+
+public class PlayerInputProvider {
+    private InputBuffer _inputBuffer = default;
+    private MainSceneInputReceiver _inputReceiver = default;
+
+    private Vector2 _moveInput = default;
+
+    public PlayerInputProvider(InputBuffer inputBuffer, MainSceneInputReceiver inputReceiver) {
+        _inputBuffer = inputBuffer;
+        _inputReceiver = inputReceiver;
+    }
+
+    /// <summary>
+    /// 毎フレーム呼び出し、入力を読み取る
+    /// </summary>
+    public void UpdateInput() {
+        if (_inputReceiver.WasPressedAttack) {
+            _inputBuffer.AddInput(PlayerInput.Attack);
+        }
+
+        Vector2 moveInput = _inputReceiver.MoveInput;
+        if (moveInput != Vector2.zero) {
+            _moveInput = moveInput;
+            _inputBuffer.AddInput(PlayerInput.Move);
+        }
+    }
+
+    public bool ExitsAttackInput() {
+        return _inputBuffer.CanUseInput(PlayerInput.Attack);
+    }
+
+    public bool ExitsMoveInput(out Vector2 moveInput) {
+        moveInput = default;
+
+        if(_inputBuffer.CanUseInput(PlayerInput.Move)) {
+            moveInput = _moveInput;
+            return true;
+        }
+        return false;
+    } 
+}

@@ -14,7 +14,11 @@ public class PlayerAnimator : BaseAnimatorController {
         _horizontalSpeed = speed;
     }
 
-    public override void PlayAnimation(float deltaTime) {
+    /// <summary>
+    /// 毎フレーム行う、各状態をAnimatorに流し再生する
+    /// </summary>
+    /// <param name="deltaTime"></param>
+    public override void UpdateAnimator(float deltaTime) {
         _animator.SetFloat(_animatorParams.HorizontalXName, _horizontalSpeed, _animatorParams.Damping, deltaTime);
         int animatorAttackType = _animatorParams.AnimatorAttackType(_currentAttackType);
         _animator.SetInteger(_animatorParams.AnimatorAttackTypeName, animatorAttackType);

@@ -37,8 +37,6 @@ public class PlayerController : MonoBehaviour {
 
     private void Update() {
         float deltaTime = Time.deltaTime;
-        _moveContext.AddMoveValue(_movement.GetMoveValue(deltaTime));
-        _rotateContext.AddRotation(_movement.GetRotation(deltaTime, transform.rotation));
 
         Vector2 ratio = _movement.GetVelocityRatio(_velocityProvider.Velocity, transform);
         _animatorController.SetHorizontalSpeed(ratio.sqrMagnitude);
@@ -62,6 +60,6 @@ public class PlayerController : MonoBehaviour {
 
     private void LateUpdate() {
 
-        _animatorController.PlayAnimation(Time.deltaTime);
+        _animatorController.UpdateAnimator(Time.deltaTime);
     }
 }

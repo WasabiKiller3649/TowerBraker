@@ -8,5 +8,5 @@ public abstract class BaseAnimatorController {
     }
 
     public virtual void SetHorizontalSpeed(float speed) { }
-    public virtual void PlayAnimation(float deltaTime) { }
+    public virtual void UpdateAnimator(float deltaTime) { }
 }
