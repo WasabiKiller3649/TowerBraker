@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using R3;
 
 public class MainGameSceneManager : MonoBehaviour {
     [SerializeField] private PlayerController _playerController = default;
@@ -11,6 +12,7 @@ public class MainGameSceneManager : MonoBehaviour {
     [SerializeField] private AnimatorParams _playerAnimatorParams = default;
     [SerializeField] private PlayerAttackData[] _playerAttackDatas = default;
 
+
     private void Awake() {
         CameraReleationalDirection camera = new CameraReleationalDirection(_cameraTransform);
 
@@ -22,6 +24,10 @@ public class MainGameSceneManager : MonoBehaviour {
         TransformRotater transformRotater = new TransformRotater(_playerTransform);
         PlayerAttackDataFactory playerAttackDataFactory = new PlayerAttackDataFactory(_playerAttackDatas);
         PlayerCombat playerCombat = new PlayerCombat(_playerTransform, playerAttackDataFactory);
+
+        playerCombat.OnAttacked.Subscribe(value => playerAnimator.SetPlayerAttack(value))
+            .AddTo(this);
+
 
         _playerController = _playerController.Initialize(moveContext, rotateContext, playerCombat, _playerParams,
             playerMovemet, playerAnimator,
