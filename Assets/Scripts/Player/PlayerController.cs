@@ -37,7 +37,7 @@ public sealed class PlayerController : MonoBehaviour
     /// <param name="rotateContext">回転の累積先。</param>
     /// <param name="movement">移動量と回転の算出。</param>
     /// <param name="combat">攻撃判定の発生。</param>
-    /// <param name="playerParams">攻撃判定の半径と距離。</param>
+    /// <param name="playerParams">プレイヤーのパラメーター。</param>
     /// <param name="animatorController">アニメーションの制御。</param>
     /// <param name="moveApply">移動量の適用先。</param>
     /// <param name="velocityProvider">現在の速度の取得。</param>
@@ -143,8 +143,7 @@ public sealed class PlayerController : MonoBehaviour
 
         if (_inputReceiver != null && _inputReceiver.WasPressedAttack)
         {
-            _combat.Attack(_playerTransform.position, _playerTransform.forward,
-                _playerParams.AttackCastRadius, _playerParams.AttackRange);
+            _combat.Attack(_playerTransform.position, _playerTransform.forward);
         }
     }
 

@@ -13,6 +13,7 @@ public sealed class MainGameSceneManager : MonoBehaviour
     [SerializeField] private PlayerParams _playerParams;
     [SerializeField] private Animator _playerAnimator;
     [SerializeField] private AnimatorParams _playerAnimatorParams;
+    [SerializeField] private PlayerAttackData[] _playerAttackDatas;
 
     /// <summary>
     /// <para>依存関係を組み立て、プレイヤーを初期化します。</para>
@@ -27,6 +28,11 @@ public sealed class MainGameSceneManager : MonoBehaviour
             return;
         }
 
+        if (_playerAttackDatas == null || _playerAttackDatas.Length == 0)
+        {
+            Debug.LogError("攻撃データが設定されていないため、攻撃は無効になります。", this);
+        }
+
         CameraReleationalDirection cameraDirection = new CameraReleationalDirection(_cameraTransform);
         MoveContext moveContext = new MoveContext();
         RotateContext rotateContext = new RotateContext();
@@ -34,7 +40,8 @@ public sealed class MainGameSceneManager : MonoBehaviour
         CharacterControllerMover characterControllerMover = new CharacterControllerMover(_playerCharacterController);
         PlayerAnimator playerAnimator = new PlayerAnimator(_playerAnimator, _playerAnimatorParams);
         TransformRotater transformRotater = new TransformRotater(_playerTransform);
-        PlayerCombat playerCombat = new PlayerCombat(_playerTransform, _playerParams);
+        PlayerAttackDataFactory playerAttackDataFactory = new PlayerAttackDataFactory(_playerAttackDatas);
+        PlayerCombat playerCombat = new PlayerCombat(_playerTransform, playerAttackDataFactory);
 
         _playerController.Initialize(moveContext, rotateContext, playerMovement, playerCombat, _playerParams,
             playerAnimator, characterControllerMover, characterControllerMover, transformRotater, _playerTransform);

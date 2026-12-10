@@ -84,5 +84,8 @@ public sealed class PlayerAnimator : BaseAnimatorController
             _animator.SetFloat(_horizontalXHash, _horizontalSpeed, _animatorParams.Damping, deltaTime);
         }
 
+        // deverop側で追加された手動更新を維持する。
+        _animator.Update(deltaTime);
+
     }
 }
