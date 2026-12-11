@@ -5,7 +5,7 @@ public class CameraReleationalDirection {
     private readonly Transform _cameraTransform = default;
 
     [Inject]
-    public CameraReleationalDirection(Transform cameraTransform) {
+    public CameraReleationalDirection([Key(PlayerKey.CameraTransform)] Transform cameraTransform) {
         _cameraTransform = cameraTransform;
     }
 

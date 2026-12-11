@@ -9,9 +9,11 @@ public class PlayerContext {
     private readonly Transform _transform = default;
     private readonly PlayerCombat _combat = default;
 
-    public PlayerContext(PlayerInputProvider inputProvider, [Key(PlayerKey.PlayerTransform)] Transform transform) {
+    public PlayerContext(PlayerInputProvider inputProvider, [Key(PlayerKey.PlayerTransform)] Transform transform,
+        PlayerCombat combat) {
         _inputProvider = inputProvider;
-        _transform = transform; 
+        _transform = transform;
+        _combat = combat;
     }
 
     public bool ShouldAttack => _inputProvider.ExitsAttackInput();
@@ -25,5 +27,12 @@ public class PlayerContext {
 
     public void UpdateAttackCool(float deltaTime) {
         _combat.UpdateElapsedTime(deltaTime);
+    }
+
+    /// <summary>
+    /// コントローラーの入力を読み取る
+    /// </summary>
+    public void ReadInput() {
+        _inputProvider.UpdateInput();
     }
 }

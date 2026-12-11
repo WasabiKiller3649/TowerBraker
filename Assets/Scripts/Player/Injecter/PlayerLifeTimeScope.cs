@@ -9,46 +9,50 @@ public class PlayerLifeTimeScope : LifetimeScope {
     [SerializeField] private PlayerController _playerController = default;
 
     [Header("PlayerComponent")]
-    [SerializeField] private Animator _playerAnimator = default;
     [SerializeField] private MainSceneInputReceiver _inputReceiver = default;
     [SerializeField] private CharacterController _characterController = default;
+    [SerializeField] private PlayerAnimator _playerAnimator = default;
     [SerializeField] private Transform _playerTransform = default;
 
     [Header("Reference")]
     [SerializeField] private PlayerParams _playerParams = default;
-    [SerializeField] private AnimatorParams _animatorParams = default;
+    [SerializeField] private PlayerAttackData[] _playerAttacks = default;
     [SerializeField] private InputBufferData[] _inputBufferDatas = default;
     [SerializeField] private Transform _cameraTransform = default;
 
     protected override void Configure(IContainerBuilder builder) {
         // UnityComponent
-        builder.RegisterComponent(_playerAnimator);
         builder.RegisterComponent(_inputReceiver);
         builder.RegisterComponent(_characterController);
+        builder.RegisterComponent(_playerAnimator);
         builder.RegisterComponent(_playerTransform)
             .Keyed(PlayerKey.PlayerTransform);
         builder.RegisterComponent(_cameraTransform)
             .Keyed(PlayerKey.CameraTransform);
+        builder.RegisterComponent(_playerTransform)
+            .As<Component>();
 
         // ScriptableObject
         builder.RegisterInstance(_playerParams);
-        builder.RegisterInstance(_animatorParams);
         builder.RegisterInstance(_inputBufferDatas);
+        builder.RegisterInstance(_playerAttacks);
 
-        builder.Register<PlayerAnimator>(Lifetime.Scoped);
-        builder.Register<PlayerMovemet>(Lifetime.Scoped);
+        builder.Register<PlayerMovement>(Lifetime.Scoped);
         builder.Register<PlayerContext>(Lifetime.Scoped);
         builder.Register<CameraReleationalDirection>(Lifetime.Scoped);
         builder.Register<PlayerInputProvider>(Lifetime.Singleton);
         builder.Register<InputBuffer>(Lifetime.Singleton);
+        builder.Register<PlayerCombat>(Lifetime.Scoped);
+        builder.Register<PlayerAttackDataFactory>(Lifetime.Scoped);
 
         // Context
         builder.Register<MoveContext>(Lifetime.Scoped);
         builder.Register<RotateContext>(Lifetime.Scoped);
 
         // Interface
-        builder.Register<IMoveApply, CharacterControllerMover>(Lifetime.Scoped);
-        builder.Register<IRotateApply, TransformRotater>(Lifetime.Scoped);
+        builder.Register<IMoveApply, IVelocityProvider, CharacterControllerMover>(Lifetime.Scoped);
+        builder.Register<IRotateApply, TransformRotater>(Lifetime.Scoped)
+            .WithParameter("transform", _playerTransform);
         builder.Register<IObjectResolver, Container>(Lifetime.Scoped);
 
         // States

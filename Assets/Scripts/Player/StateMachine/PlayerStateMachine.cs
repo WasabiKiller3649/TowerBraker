@@ -1,4 +1,6 @@
-﻿public class PlayerStateMachine {
+﻿using UnityEngine;
+
+public class PlayerStateMachine {
     private BasePlayerState _currentState = default;
 
     public PlayerStateMachine(PlayerStateFactory factory) {
@@ -7,6 +9,7 @@
 
     public void OnUpdate(float deltaTime) {
         BasePlayerState nextState = _currentState.OnUpdate(deltaTime);
+        Debug.Log("Current" + _currentState);
 
         if(nextState != _currentState) {
             _currentState.OnExit();

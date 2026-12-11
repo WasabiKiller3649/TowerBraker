@@ -1,7 +1,6 @@
 ﻿public class PlayerIdleState : BasePlayerState {
-    public PlayerIdleState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAnimator playerAnimator) 
-        : base(context, stateFactory, playerAnimator) {
+    public PlayerIdleState(PlayerContext context, PlayerStateFactory stateFactory) 
+        : base(context, stateFactory) {
     }
 
     public override void OnEnter() {

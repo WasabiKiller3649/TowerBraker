@@ -26,10 +26,19 @@ public class PlayerInputProvider {
         }
     }
 
+    /// <summary>
+    /// 攻撃の入力がある
+    /// </summary>
+    /// <returns></returns>
     public bool ExitsAttackInput() {
         return _inputBuffer.CanUseInput(PlayerInput.Attack);
     }
 
+    /// <summary>
+    /// 移動の入力がある
+    /// </summary>
+    /// <param name="moveInput"></param>
+    /// <returns></returns>
     public bool ExitsMoveInput(out Vector2 moveInput) {
         moveInput = default;
 

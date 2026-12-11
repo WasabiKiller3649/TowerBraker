@@ -1,7 +1,6 @@
 ﻿public class PlayerAttackState : BasePlayerState {
-    public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAnimator playerAnimator)
-        : base(context, stateFactory, playerAnimator) {
+    public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory)
+        : base(context, stateFactory) {
     }
 
     public override void OnEnter() {

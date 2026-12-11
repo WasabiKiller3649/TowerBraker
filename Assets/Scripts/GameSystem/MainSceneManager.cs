@@ -18,15 +18,15 @@ public class MainGameSceneManager : MonoBehaviour {
 
         MoveContext moveContext = new MoveContext();
         RotateContext rotateContext = new RotateContext();
-        PlayerMovemet playerMovemet = new PlayerMovemet(_inputReceiver, camera, _playerParams);
+        PlayerMovement playerMovemet = new PlayerMovement(_inputReceiver, camera, _playerParams);
         CharacterControllerMover characterController = new CharacterControllerMover(_playerCharacterController);
-        PlayerAnimator playerAnimator = new PlayerAnimator(_playerAnimator, _playerAnimatorParams);
+        //PlayerAnimator playerAnimator = new PlayerAnimator(_playerAnimator, _playerAnimatorParams);
         TransformRotater transformRotater = new TransformRotater(_playerTransform);
         PlayerAttackDataFactory playerAttackDataFactory = new PlayerAttackDataFactory(_playerAttackDatas);
         PlayerCombat playerCombat = new PlayerCombat(_playerTransform, playerAttackDataFactory);
 
-        playerCombat.OnAttacked.Subscribe(value => playerAnimator.SetPlayerAttack(value))
-            .AddTo(this);
+        //playerCombat.OnAttacked.Subscribe(value => playerAnimator.SetPlayerAttack(value))
+        //    .AddTo(this);
 
 
         //_playerController = _playerController.Construct(moveContext, rotateContext, playerCombat, _playerParams,

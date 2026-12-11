@@ -1,11 +1,11 @@
 ﻿using UnityEngine;
 
-public class PlayerMovemet {
+public class PlayerMovement {
     private MainSceneInputReceiver _inputReceiver = default;
     private CameraReleationalDirection _cameraDirection = default;
     private PlayerParams _params = default;
 
-    public PlayerMovemet(MainSceneInputReceiver inputReceiver, 
+    public PlayerMovement(MainSceneInputReceiver inputReceiver, 
         CameraReleationalDirection cameraReleational, 
         PlayerParams playerParams) {
         _inputReceiver = inputReceiver;
@@ -16,7 +16,6 @@ public class PlayerMovemet {
     /// <summary>
     /// フレームごとの移動量を取得する
     /// </summary>
-    /// <param name="deltaTime"></param>
     /// <returns></returns>
     public Vector3 GetMoveValue(float deltaTime) {
         Vector2 moveInput = _inputReceiver.MoveInput;

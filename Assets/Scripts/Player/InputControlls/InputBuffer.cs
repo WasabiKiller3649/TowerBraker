@@ -30,6 +30,10 @@ public class InputBuffer {
 
         // 添え字をInputTypeに対応させるため、最大値+1の配列を作る
         _lastInputTime = new float[max + 1];
+
+        for (int i = 0; i < _lastInputTime.Length; i++) {
+            _lastInputTime[i] = -1.0f;
+        }
     }
 
     public void AddInput(PlayerInput input) {
@@ -40,13 +44,20 @@ public class InputBuffer {
     public bool CanUseInput(PlayerInput input) {
         int index = (int)input;
         float bufferTime = _inputBufferDatas[index].BufferTime;
+
+        // バッファ時間がマイナスの時は未入力と見なす
+        if (bufferTime < 0.0f){
+            return false;
+        }
+
         float lastInputTime = _lastInputTime[index];
+
         return Time.unscaledTime - lastInputTime <= bufferTime;
     }
 
     public void ClearBuffer() {
         for (int i = 0; i < _lastInputTime.Length; i++) {
-            _lastInputTime[i] = 0f;
+            _lastInputTime[i] = -1.0f;
         }
     }
 

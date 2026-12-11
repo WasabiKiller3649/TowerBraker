@@ -3,15 +3,15 @@
 public class PlayerMoveState : BasePlayerState {
     private readonly MoveContext _moveContext = default;
     private readonly RotateContext _rotateContext = default;
-    private readonly PlayerMovemet _movement = default;
+    private readonly PlayerMovement _movement = default;
     private readonly IMoveApply _moveApply = default;
     private readonly IRotateApply _rotateApply = default;
 
     public PlayerMoveState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAnimator playerAnimator, MoveContext moveContext, 
-        PlayerMovemet movemet, RotateContext rotateContext, 
+        MoveContext moveContext, 
+        PlayerMovement movemet, RotateContext rotateContext, 
         IMoveApply moveApply, IRotateApply rotateApply) 
-        : base(context, stateFactory, playerAnimator) {
+        : base(context, stateFactory) {
         _moveContext = moveContext;
         _movement = movemet;
         _rotateContext = rotateContext;

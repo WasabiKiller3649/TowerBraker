@@ -1,16 +1,23 @@
 ﻿using UnityEngine;
 
-public class PlayerAnimator : BaseAnimatorController {
-    private readonly AnimatorParams _animatorParams = default;
+/// <summary>
+/// Playerのアニメーションを更新する
+/// </summary>
+public class PlayerAnimator : MonoBehaviour {
+    [SerializeField] private Animator _animator = default;
+    [SerializeField] private AnimatorParams _animatorParams = default;
 
     private float _horizontalSpeed = default;
     private PlayerAttack _currentAttackType = default;
 
-    public PlayerAnimator(Animator animator, AnimatorParams param) : base(animator) {
-        _animatorParams = param;
+
+    private void LateUpdate() {
+        float deltaTime = Time.deltaTime;
+
+        UpdateAnimator(deltaTime);
     }
 
-    public override void SetHorizontalSpeed(float speed) {
+    public void SetHorizontalSpeed(float speed) {
         _horizontalSpeed = speed;
     }
 
@@ -18,7 +25,7 @@ public class PlayerAnimator : BaseAnimatorController {
     /// 毎フレーム行う、各状態をAnimatorに流し再生する
     /// </summary>
     /// <param name="deltaTime"></param>
-    public override void UpdateAnimator(float deltaTime) {
+    public void UpdateAnimator(float deltaTime) {
         _animator.SetFloat(_animatorParams.HorizontalXName, _horizontalSpeed, _animatorParams.Damping, deltaTime);
         int animatorAttackType = _animatorParams.AnimatorAttackType(_currentAttackType);
         _animator.SetInteger(_animatorParams.AnimatorAttackTypeName, animatorAttackType);

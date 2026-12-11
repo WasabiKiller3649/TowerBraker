@@ -1,19 +1,16 @@
 ﻿public abstract class BasePlayerState {
     protected readonly PlayerContext _context = default;
     protected readonly PlayerStateFactory _stateFactory = default;
-    protected readonly PlayerAnimator _animator = default;
 
-    public BasePlayerState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAnimator playerAnimator) {
+    public BasePlayerState(PlayerContext context, PlayerStateFactory stateFactory) {
         _context = context;
         _stateFactory = stateFactory;
-        _animator = playerAnimator;
     }
 
     public virtual void OnEnter() { }
 
     public virtual BasePlayerState OnUpdate(float deltaTime) {
-        _animator.UpdateAnimator(deltaTime);
+        _context.ReadInput();
 
         return OnStateUpdate(deltaTime);
     }
