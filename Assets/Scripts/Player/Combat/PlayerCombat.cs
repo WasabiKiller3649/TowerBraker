@@ -10,12 +10,6 @@ using R3;
 public class PlayerCombat
 {
     public Observable<PlayerAttack> OnAttacked => _onAttacked;
-    public bool IsAttacked => _isAttacked;  
-
-    private bool _isAttacked = false;
-    private float _elapsedTime = 0.0f;
-    private float _activeAttackCoolTime = 0.0f;
-
     private readonly PlayerAttackCaster _caster = default;
     private readonly PlayerAttackDataFactory _attackDataFactory = default;
     private readonly CompositeDisposable _disposables = default;
@@ -48,8 +42,6 @@ public class PlayerCombat
          */
         List<IDamageable> targets = new List<IDamageable>();
         PlayerAttackData attackData = _attackDataFactory.GetAttackData(attackType);
-        _activeAttackCoolTime = attackData.AttackCoolTime;
-        _elapsedTime = 0.0f;
 
         // 攻撃判定をCastしターゲットを取得する
         CastResult castResult = _caster.GetCastResult(attackType, out Vector3 castOrigin);
@@ -68,18 +60,8 @@ public class PlayerCombat
         }
 
         _onAttacked.OnNext(attackType);
-        _isAttacked = true;
 
         return AttackHitResult.None;
-    }
-
-    public void UpdateElapsedTime(float deltaTime) {
-        _elapsedTime += deltaTime;
-
-        if (_elapsedTime >= _activeAttackCoolTime) {
-            _isAttacked = false;
-            _elapsedTime = 0.0f;
-        }
     }
 
     /// <summary>

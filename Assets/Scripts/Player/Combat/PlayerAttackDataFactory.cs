@@ -25,6 +25,12 @@ public class PlayerAttackDataFactory {
     }
 
     private bool TrySerchAttackData(PlayerAttack attack, out PlayerAttackData attackData) {
+        if(_playerAttackDatas == null) {
+            Debug.LogError("AttackDataArray Null");
+            attackData = null;
+            return false;
+        }
+
         foreach (PlayerAttackData data in _playerAttackDatas) {
             if (data.AttackType == attack) {
                 attackData = data;

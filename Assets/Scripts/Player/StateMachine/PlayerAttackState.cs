@@ -30,7 +30,6 @@ public class PlayerAttackState : BasePlayerState {
     /// </summary>
     public override void OnEnter() {
         _context.Attack();
-        _context.SetNextAttack();
 
         _attackData = _attackDataFactory.GetAttackData(_context.CurrentAttack);
 

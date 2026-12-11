@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adc753444912bd34396a2239692591e1, type: 3}
   m_Name: TestData 1
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackData
-  _attackType: 0
-  _attackDamage: 5
+  _attackType: 2
   _attackCastRadius: 5
   _attackCastDistance: 5
   _attackCoolTime: 1
+  _attackDamage: 5
+  _stiffeningTime: 0
+  _attackInputReceptionTime: 0
+  _moveInputReceptionTime: 0
+  _stateEndTime: 0

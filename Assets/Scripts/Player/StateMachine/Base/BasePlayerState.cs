@@ -11,6 +11,7 @@
 
     public virtual BasePlayerState OnUpdate(float deltaTime) {
         _context.ReadInput();
+        _context.ApplyMovement();
 
         return OnStateUpdate(deltaTime);
     }

@@ -8,29 +8,34 @@ public class PlayerContext {
     private readonly PlayerInputProvider _inputProvider = default;
     private readonly Transform _transform = default;
     private readonly PlayerCombat _combat = default;
+    private readonly MoveContext _moveContext = default;
+    private readonly RotateContext _rotateContext = default;
+    private readonly IMoveApply _moveApply = default;
+    private readonly IRotateApply _rotateApply = default;
     private PlayerAttack _currentAttackCombo = PlayerAttack.Attack1;
 
     public PlayerContext(PlayerInputProvider inputProvider, 
         [Key(PlayerKey.PlayerTransform)] Transform transform,
-        PlayerCombat combat) {
+        PlayerCombat combat, RotateContext rotateContext,
+        MoveContext moveContext,
+        IMoveApply moveApply, IRotateApply rotateApply) {
         _inputProvider = inputProvider;
         _transform = transform;
         _combat = combat;
+        _moveApply = moveApply;
+        _rotateApply = rotateApply;
+        _moveContext = moveContext;
+        _rotateContext = rotateContext;
     }
 
     public bool ShouldAttack => _inputProvider.ExitsAttackInput();
     public Vector2 MoveInput => _inputProvider.ExitsMoveInput(out Vector2 moveInput) ? moveInput : Vector2.zero;
     public bool ShouldMove => MoveInput.sqrMagnitude > PlayerConstants.MOVE_INPUT_THRESHOLD;
     public Quaternion Rotation => _transform.rotation;
-    public bool IsAttacked => _combat.IsAttacked;
     public PlayerAttack CurrentAttack => _currentAttackCombo;
 
     public void Attack() {
         _combat.Attack(_currentAttackCombo);
-    }
-
-    public void UpdateAttackCool(float deltaTime) {
-        _combat.UpdateElapsedTime(deltaTime);
     }
 
     /// <summary>
@@ -52,5 +57,17 @@ public class PlayerContext {
     /// </summary>
     public void ReadInput() {
         _inputProvider.UpdateInput();
+    }
+
+    /// <summary>
+    /// 蓄積された、Rotation,Movementなどを
+    /// 消費し、適用する
+    /// </summary>
+    public void ApplyMovement() {
+        Quaternion rotation = _rotateContext.ConsumeRotation();
+        Vector3 moveValue = _moveContext.ConsumeMoveValue();
+
+        _rotateApply.ApplyRotation(rotation);
+        _moveApply.Move(moveValue);
     }
 }

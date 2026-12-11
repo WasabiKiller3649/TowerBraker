@@ -589,6 +589,7 @@ GameObject:
   - component: {fileID: 501356222}
   - component: {fileID: 501356224}
   - component: {fileID: 501356225}
+  - component: {fileID: 501356226}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -678,6 +679,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   _animator: {fileID: 1850442286}
   _animatorParams: {fileID: 11400000, guid: 7aac77acb0c36cc48a1236413905e172, type: 2}
+--- !u!114 &501356226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 501356220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab003b67a5ef494599c403d308449ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackCaster
 --- !u!1 &724190209
 GameObject:
   m_ObjectHideFlags: 0
@@ -1034,13 +1047,17 @@ MonoBehaviour:
   _characterController: {fileID: 501356224}
   _playerAnimator: {fileID: 501356225}
   _playerTransform: {fileID: 501356221}
+  _attackCaster: {fileID: 501356226}
   _playerParams: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
   _playerAttacks:
   - {fileID: 11400000, guid: 3a8239e77d97ca5449c7c85ed30e365c, type: 2}
+  - {fileID: 11400000, guid: f3dbb269503a07d4aa18d22f39edc5b7, type: 2}
+  - {fileID: 11400000, guid: d6f3970dc63ac41429127b729a8b0516, type: 2}
   _inputBufferDatas:
   - {fileID: 11400000, guid: abadbefd3a239ee4495485e6c3006fb6, type: 2}
   - {fileID: 11400000, guid: b9670b6f356f65145b08a75efaa2d0a9, type: 2}
   _cameraTransform: {fileID: 330585546}
+  _layerMasksSettings: {fileID: 11400000, guid: 2ad312f47850d9d428588827febc8903, type: 2}
 --- !u!1 &1403384823
 GameObject:
   m_ObjectHideFlags: 0
@@ -1235,16 +1252,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59e8e91d985c8974bb000fbffd4a5cab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainGameSceneManager
-  _playerController: {fileID: 501356223}
-  _inputReceiver: {fileID: 501356222}
-  _playerTransform: {fileID: 501356221}
-  _playerCharacterController: {fileID: 501356224}
-  _cameraTransform: {fileID: 330585546}
-  _playerParams: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
-  _playerAnimator: {fileID: 1850442286}
-  _playerAnimatorParams: {fileID: 11400000, guid: 7aac77acb0c36cc48a1236413905e172, type: 2}
-  _playerAttackDatas:
-  - {fileID: 11400000, guid: 3a8239e77d97ca5449c7c85ed30e365c, type: 2}
 --- !u!4 &1818050632
 Transform:
   m_ObjectHideFlags: 0

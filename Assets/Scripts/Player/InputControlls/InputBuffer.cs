@@ -18,7 +18,7 @@ public class InputBuffer {
     private readonly float[] _lastInputTime = default;
 
     public InputBuffer(InputBufferData[] inputBufferDatas) {
-        _inputBufferDatas = inputBufferDatas;
+        _inputBufferDatas = SortArray(inputBufferDatas);
 
         int max = 0;
         for(int i = 0; i < _inputBufferDatas.Length; i++) {
@@ -59,6 +59,23 @@ public class InputBuffer {
         for (int i = 0; i < _lastInputTime.Length; i++) {
             _lastInputTime[i] = -1.0f;
         }
+    }
+
+    /// <summary>
+    /// ソートしたい配列を渡し、
+    /// ソート済みの別配列を返す
+    /// </summary>
+    /// <param name="array"></param>
+    /// <returns></returns>
+    private InputBufferData[] SortArray(InputBufferData[] array) {
+        InputBufferData[] nextArray = new InputBufferData[array.Length];
+
+        foreach (InputBufferData data in array) {
+            int index = (int)data.InputType;
+            nextArray[index] = data;
+        }
+
+        return nextArray;
     }
 
 }

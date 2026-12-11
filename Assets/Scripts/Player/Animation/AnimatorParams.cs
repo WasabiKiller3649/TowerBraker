@@ -12,7 +12,7 @@ public class AnimatorParams : ScriptableObject {
     [SerializeField] private AttackTypePare[] _attackTypeParams = default;
 
     [System.Serializable]
-    public struct AttackTypePare {
+    private struct AttackTypePare {
         public PlayerAttack AttackType;
         public int ParameterNum;
     }
