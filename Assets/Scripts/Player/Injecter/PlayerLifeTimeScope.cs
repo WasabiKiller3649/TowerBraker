@@ -13,18 +13,21 @@ public class PlayerLifeTimeScope : LifetimeScope {
     [SerializeField] private CharacterController _characterController = default;
     [SerializeField] private PlayerAnimator _playerAnimator = default;
     [SerializeField] private Transform _playerTransform = default;
+    [SerializeField] private PlayerAttackCaster _attackCaster = default;
 
     [Header("Reference")]
     [SerializeField] private PlayerParams _playerParams = default;
     [SerializeField] private PlayerAttackData[] _playerAttacks = default;
     [SerializeField] private InputBufferData[] _inputBufferDatas = default;
     [SerializeField] private Transform _cameraTransform = default;
+    [SerializeField] private LayerMasksSettings _layerMasksSettings = default;
 
     protected override void Configure(IContainerBuilder builder) {
         // UnityComponent
         builder.RegisterComponent(_inputReceiver);
         builder.RegisterComponent(_characterController);
         builder.RegisterComponent(_playerAnimator);
+        builder.RegisterComponent(_attackCaster);
         builder.RegisterComponent(_playerTransform)
             .Keyed(PlayerKey.PlayerTransform);
         builder.RegisterComponent(_cameraTransform)
@@ -36,6 +39,7 @@ public class PlayerLifeTimeScope : LifetimeScope {
         builder.RegisterInstance(_playerParams);
         builder.RegisterInstance(_inputBufferDatas);
         builder.RegisterInstance(_playerAttacks);
+        builder.RegisterInstance(_layerMasksSettings);
 
         builder.Register<PlayerMovement>(Lifetime.Scoped);
         builder.Register<PlayerContext>(Lifetime.Scoped);

@@ -33,7 +33,7 @@ public class PlayerMoveState : BasePlayerState {
         if(_context.ShouldAttack) {
             return _stateFactory.GetPlaeyrState(PlayerState.Attack);
         }
-        if(_context.MoveInput.sqrMagnitude < PlayerConstants.MOVE_INPUT_THRESHOLD) {
+        if(!_context.ShouldMove) {
             return _stateFactory.GetPlaeyrState(PlayerState.Idle);
         }
 

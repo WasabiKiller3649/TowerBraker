@@ -4,11 +4,11 @@
     }
 
     public override void OnEnter() {
-        base.OnEnter();
+        _context.ResetAttackType();
     }
     protected override BasePlayerState OnStateUpdate(float deltaTime) {
         //移動入力があったらMove
-        if(_context.MoveInput.sqrMagnitude >= PlayerConstants.MOVE_INPUT_THRESHOLD) {
+        if(_context.ShouldMove) {
             return _stateFactory.GetPlaeyrState(PlayerState.Move);
         }
 

@@ -30,7 +30,7 @@ public class PlayerAnimator : MonoBehaviour {
         int animatorAttackType = _animatorParams.AnimatorAttackType(_currentAttackType);
         _animator.SetInteger(_animatorParams.AnimatorAttackTypeName, animatorAttackType);
 
-        _animator.Update(deltaTime);
+        _animator.Update(deltaTime * TimeScaleController.GetTimeScale());
     }
 
     public void SetPlayerAttack(PlayerAttack attackType) {

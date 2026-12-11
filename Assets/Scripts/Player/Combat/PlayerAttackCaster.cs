@@ -1,11 +1,19 @@
 ﻿using SimpleMan.VisualRaycast;
 using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// 攻撃判定をCastするクラス
 /// </summary>
 public class PlayerAttackCaster : MonoBehaviour {
-    private readonly LayerMask _targetLayer = default;
+    private PlayerAttackDataFactory _attackDataFactory = default;
+    private LayerMask _targetLayer = default;
+
+    [Inject]
+    public void Construct(PlayerAttackDataFactory attackDataFactory, LayerMasksSettings layerMasksSettings) {
+        _attackDataFactory = attackDataFactory;
+        _targetLayer = layerMasksSettings.PlayerAttackTargetLayer;
+    }
 
     /// <summary>
     /// AttackTypeに応じた形で判定をCastし取得結果を返す
@@ -22,9 +30,11 @@ public class PlayerAttackCaster : MonoBehaviour {
     }
 
     private PlayerAttackCastShape GetShape(PlayerAttack attackType) {
-        switch(attackType) {
-            default:
-                return default;
-        }
+        PlayerAttackData attackData = _attackDataFactory.GetAttackData(attackType);
+
+        return new PlayerAttackCastShape() {
+            Radius = attackData.AttackCastRadius,
+            Range = attackData.AttackCastDistance,
+        };
     }
 }

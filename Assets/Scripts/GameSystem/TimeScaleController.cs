@@ -5,6 +5,8 @@ public class TimeScaleController : MonoBehaviour {
 
     public static TimeScaleController Instance { get; private set; } = default;
 
+    public float TimeScale => _timeScale;
+
     public TimeScaleController Initialize() {
         if(Instance != null) {
             Destroy(gameObject);
@@ -18,5 +20,14 @@ public class TimeScaleController : MonoBehaviour {
 
     public void SetTimeScale(float timeScale) {
         Time.timeScale = timeScale;
+    }
+
+    /// <summary>
+    /// TimeScaleを参照する
+    /// インスタンスがなければ1.0を返す
+    /// </summary>
+    /// <returns></returns>
+    public static float GetTimeScale() {
+        return Instance?.TimeScale ?? 1.0f;
     }
 }
