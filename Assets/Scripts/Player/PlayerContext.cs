@@ -1,4 +1,4 @@
-﻿
+﻿using VContainer;
 using UnityEngine;
 
 /// <summary>
@@ -9,7 +9,7 @@ public class PlayerContext {
     private readonly Transform _transform = default;
     private readonly PlayerCombat _combat = default;
 
-    public PlayerContext(PlayerInputProvider inputProvider, Transform transform) {
+    public PlayerContext(PlayerInputProvider inputProvider, [Key(PlayerKey.PlayerTransform)] Transform transform) {
         _inputProvider = inputProvider;
         _transform = transform; 
     }

@@ -29,8 +29,8 @@ public class MainGameSceneManager : MonoBehaviour {
             .AddTo(this);
 
 
-        _playerController = _playerController.Initialize(moveContext, rotateContext, playerCombat, _playerParams,
-            playerMovemet, playerAnimator,
-            characterController, characterController, transformRotater);
+        //_playerController = _playerController.Construct(moveContext, rotateContext, playerCombat, _playerParams,
+        //    playerMovemet, playerAnimator,
+        //    characterController, characterController, transformRotater);
     }
 }

@@ -638,8 +638,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c268ffd020935b4e9863bac63e82cbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  _cameraTransform: {fileID: 330585546}
-  _inputReceiver: {fileID: 501356222}
 --- !u!143 &501356224
 CharacterController:
   m_ObjectHideFlags: 0
@@ -968,6 +966,65 @@ MonoBehaviour:
         DecelTime: 0
   PlayerIndex: -1
   AutoEnableInputs: 1
+--- !u!1 &1220620517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1220620518}
+  - component: {fileID: 1220620519}
+  m_Layer: 0
+  m_Name: PlayerLifeTimeScope
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1220620518
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1220620517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1567991607}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1220620519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1220620517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3241938e36d192046bc925e8ee02bfec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLifeTimeScope
+  parentReference:
+    TypeName: 
+  autoRun: 1
+  autoInjectGameObjects: []
+  _playerController: {fileID: 501356223}
+  _playerAnimator: {fileID: 1850442286}
+  _inputReceiver: {fileID: 501356222}
+  _characterController: {fileID: 501356224}
+  _playerTransform: {fileID: 501356221}
+  _playerParams: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
+  _animatorParams: {fileID: 11400000, guid: 7aac77acb0c36cc48a1236413905e172, type: 2}
+  _inputBufferDatas:
+  - {fileID: 11400000, guid: abadbefd3a239ee4495485e6c3006fb6, type: 2}
+  - {fileID: 11400000, guid: b9670b6f356f65145b08a75efaa2d0a9, type: 2}
+  _cameraTransform: {fileID: 330585546}
 --- !u!1 &1403384823
 GameObject:
   m_ObjectHideFlags: 0
@@ -1096,6 +1153,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemy
   _health: 100
+--- !u!1 &1567991606
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1567991607}
+  m_Layer: 0
+  m_Name: LifeTimeScopes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1567991607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1567991606}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.78999, y: -1.89, z: 5.28664}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1220620518}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1723993274 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1549762263890820, guid: d333e574c78741a478cde0da944a5e59, type: 3}
@@ -1303,3 +1392,4 @@ SceneRoots:
   - {fileID: 501356221}
   - {fileID: 1818050632}
   - {fileID: 430243895}
+  - {fileID: 1567991607}
