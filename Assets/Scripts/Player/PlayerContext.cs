@@ -8,6 +8,7 @@ public class PlayerContext {
     private readonly PlayerInputProvider _inputProvider = default;
     private readonly Transform _transform = default;
     private readonly PlayerCombat _combat = default;
+    private PlayerAttack _currentAttackCombo = PlayerAttack.Attack1;
 
     public PlayerContext(PlayerInputProvider inputProvider, [Key(PlayerKey.PlayerTransform)] Transform transform,
         PlayerCombat combat) {
@@ -22,11 +23,15 @@ public class PlayerContext {
     public bool IsAttacked => _combat.IsAttacked;
 
     public void Attack() {
-        _combat.Attack(_transform.position, _transform.forward);
+        _combat.Attack(_transform.position, _transform.forward, _currentAttackCombo);
     }
 
     public void UpdateAttackCool(float deltaTime) {
         _combat.UpdateElapsedTime(deltaTime);
+    }
+
+    public void SetNextAttack() {
+        _currentAttackCombo = _combat.GetNextAttack(_currentAttackCombo);
     }
 
     /// <summary>

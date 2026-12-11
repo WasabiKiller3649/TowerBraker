@@ -588,6 +588,7 @@ GameObject:
   - component: {fileID: 501356223}
   - component: {fileID: 501356222}
   - component: {fileID: 501356224}
+  - component: {fileID: 501356225}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -663,6 +664,20 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!114 &501356225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 501356220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0987f248c7c45354fb980233c972e30e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  _animator: {fileID: 1850442286}
+  _animatorParams: {fileID: 11400000, guid: 7aac77acb0c36cc48a1236413905e172, type: 2}
 --- !u!1 &724190209
 GameObject:
   m_ObjectHideFlags: 0
@@ -1015,12 +1030,13 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects: []
   _playerController: {fileID: 501356223}
-  _playerAnimator: {fileID: 1850442286}
   _inputReceiver: {fileID: 501356222}
   _characterController: {fileID: 501356224}
+  _playerAnimator: {fileID: 501356225}
   _playerTransform: {fileID: 501356221}
   _playerParams: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
-  _animatorParams: {fileID: 11400000, guid: 7aac77acb0c36cc48a1236413905e172, type: 2}
+  _playerAttacks:
+  - {fileID: 11400000, guid: 3a8239e77d97ca5449c7c85ed30e365c, type: 2}
   _inputBufferDatas:
   - {fileID: 11400000, guid: abadbefd3a239ee4495485e6c3006fb6, type: 2}
   - {fileID: 11400000, guid: b9670b6f356f65145b08a75efaa2d0a9, type: 2}

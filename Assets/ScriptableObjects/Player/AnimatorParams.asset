@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8917343833c14a04d9fb8974682df54c, type: 3}
   m_Name: AnimatorParams
   m_EditorClassIdentifier: Assembly-CSharp::AnimatorParams
-  _horizontalSpeedName: ForwardSpeed
+  _forwardSpeedName: ForwardSpeed
   _horizontalSpeedZName: HorizontalZ
   _damping: 0.065
   _attackTriggerName: AttackTrigger
