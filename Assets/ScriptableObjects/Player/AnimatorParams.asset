@@ -20,3 +20,7 @@ MonoBehaviour:
   _attackTypeParams:
   - AttackType: 0
     ParameterNum: 0
+  - AttackType: 1
+    ParameterNum: 1
+  - AttackType: 2
+    ParameterNum: 2

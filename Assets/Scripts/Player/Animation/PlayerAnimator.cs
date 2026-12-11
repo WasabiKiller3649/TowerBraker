@@ -9,8 +9,6 @@ public class PlayerAnimator : MonoBehaviour {
 
     private float _horizontalSpeed = default;
     private PlayerAttack _currentAttackType = default;
-
-
     private void LateUpdate() {
         float deltaTime = Time.deltaTime;
 
@@ -29,8 +27,6 @@ public class PlayerAnimator : MonoBehaviour {
         _animator.SetFloat(_animatorParams.HorizontalXName, _horizontalSpeed, _animatorParams.Damping, deltaTime);
         int animatorAttackType = _animatorParams.AnimatorAttackType(_currentAttackType);
         _animator.SetInteger(_animatorParams.AnimatorAttackTypeName, animatorAttackType);
-
-        _animator.Update(deltaTime * TimeScaleController.GetTimeScale());
     }
 
     public void SetPlayerAttack(PlayerAttack attackType) {

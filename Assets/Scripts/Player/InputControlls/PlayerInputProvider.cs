@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
 public class PlayerInputProvider {
-    private InputBuffer _inputBuffer = default;
-    private MainSceneInputReceiver _inputReceiver = default;
+    private readonly InputBuffer _inputBuffer = default;
+    private readonly MainSceneInputReceiver _inputReceiver = default;
 
     private Vector2 _moveInput = default;
 

@@ -52,13 +52,27 @@ public class InputBuffer {
 
         float lastInputTime = _lastInputTime[index];
 
-        return Time.unscaledTime - lastInputTime <= bufferTime;
+        bool canUse = Time.unscaledTime - lastInputTime <= bufferTime;
+
+        return canUse;
     }
 
-    public void ClearBuffer() {
+    /// <summary>
+    /// 全入力バッファを消去
+    /// </summary>
+    public void ClearAllBuffer() {
         for (int i = 0; i < _lastInputTime.Length; i++) {
             _lastInputTime[i] = -1.0f;
         }
+    }
+
+    /// <summary>
+    /// 入力バッファを消去
+    /// </summary>
+    /// <param name="inputType"></param>
+    public void ClearBuffer(PlayerInput inputType) {
+        int index = (int)inputType;
+        _lastInputTime[index] = -1.0f;
     }
 
     /// <summary>

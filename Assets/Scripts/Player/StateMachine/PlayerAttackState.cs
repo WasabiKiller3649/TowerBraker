@@ -16,12 +16,14 @@ public class PlayerAttackState : BasePlayerState {
     private PlayerAttackData _attackData = default;
 
     private readonly PlayerAttackDataFactory _attackDataFactory = default;
+    private readonly InputBuffer _inputBuffer = default;
     private PlayerAttackPhase _attackPhase = PlayerAttackPhase.Recovery;
 
     public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAttackDataFactory attackDataFactory)
+        PlayerAttackDataFactory attackDataFactory, InputBuffer inputBuffer)
         : base(context, stateFactory) {
         _attackDataFactory = attackDataFactory;
+        _inputBuffer = inputBuffer;
     }
 
     /// <summary>
@@ -32,6 +34,8 @@ public class PlayerAttackState : BasePlayerState {
         _context.Attack();
 
         _attackData = _attackDataFactory.GetAttackData(_context.CurrentAttack);
+
+        _inputBuffer.ClearBuffer(PlayerInput.Attack);
 
         _stateStartTime = Time.time;
     }
