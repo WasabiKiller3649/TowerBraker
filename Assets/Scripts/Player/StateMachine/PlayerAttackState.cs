@@ -34,6 +34,7 @@ public class PlayerAttackState : BasePlayerState {
         _context.Attack();
 
         _attackData = _attackDataFactory.GetAttackData(_context.CurrentAttack);
+        Debug.Log("CurrentConbo" + _context.CurrentAttack);
 
         _inputBuffer.ClearBuffer(PlayerInput.Attack);
 
