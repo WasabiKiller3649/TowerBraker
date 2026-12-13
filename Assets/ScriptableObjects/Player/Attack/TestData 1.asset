@@ -17,7 +17,7 @@ MonoBehaviour:
   _attackCastDistance: 5
   _attackCoolTime: 1
   _attackDamage: 5
-  _stiffeningTime: 0
-  _attackInputReceptionTime: 0
-  _moveInputReceptionTime: 0
-  _stateEndTime: 0
+  _stiffeningTime: 0.6
+  _attackInputReceptionTime: 0.35
+  _moveInputReceptionTime: 0.65
+  _stateEndTime: 1.25

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using LitMotion;
+using UnityEngine;
 
 public class PlayerMovement {
     private MainSceneInputReceiver _inputReceiver = default;
@@ -18,9 +19,7 @@ public class PlayerMovement {
     /// </summary>
     /// <returns></returns>
     public Vector3 GetMoveValue(float deltaTime) {
-        Vector2 moveInput = _inputReceiver.MoveInput;
-        Vector3 moveDirection = _cameraDirection.GetCameraReleationalDirection(
-            new Vector3(moveInput.x, 0.0f, moveInput.y));
+        Vector3 moveDirection = GetMoveDirection();
 
         Vector3 moveValue = moveDirection * _params.MoveSpeed * deltaTime;
 
@@ -48,5 +47,38 @@ public class PlayerMovement {
         Vector2 ratio = new Vector2(local.x, local.z);
 
         return ratio;
+    }
+
+    /// <summary>
+    /// 回避方向を取得する
+    /// </summary>
+    /// <returns></returns>
+    public Vector3 GetMoveDirection() {
+        Vector2 moveInput = _inputReceiver.MoveInput;
+        Vector3 moveDirection = _cameraDirection.GetCameraReleationalDirection(
+            new Vector3(moveInput.x, 0.0f, moveInput.y));
+
+        return moveDirection;
+    }
+
+    /// <summary>
+    /// 回避の移動量を取得する
+    /// </summary>
+    /// <returns></returns>
+    public Vector3 GetDodgeMoveValue(float elapsedTime, Vector3 direction, out bool isDodgeEnd) {
+        isDodgeEnd = false;
+
+        float normalizedElapsedTime = elapsedTime / _params.DodgeTime;
+
+        if (normalizedElapsedTime > 1.0f) {
+            isDodgeEnd = true;
+            return Vector3.zero;
+        }
+
+        float easedTime = EaseUtility.Evaluate(normalizedElapsedTime, _params.DodgeEase);
+
+        Vector3 moveValue = direction * easedTime * Time.deltaTime * _params.DodgeMoveDistance;
+
+        return moveValue;
     }
 }

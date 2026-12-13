@@ -63,6 +63,7 @@ public class PlayerLifeTimeScope : LifetimeScope {
         builder.Register<PlayerIdleState>(Lifetime.Transient);
         builder.Register<PlayerAttackState>(Lifetime.Transient);
         builder.Register<PlayerMoveState>(Lifetime.Transient);
+        builder.Register<PlayerDodgeState>(Lifetime.Transient);
 
         //StateControllerの登録
         builder.Register<PlayerStateMachine>(Lifetime.Singleton);

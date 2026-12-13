@@ -24,6 +24,9 @@ public class PlayerMoveState : BasePlayerState {
         if(!_context.ShouldMove) {
             return _stateFactory.GetPlaeyrState(PlayerState.Idle);
         }
+        if(_context.ShouldDodge) {
+            return _stateFactory.GetPlaeyrState(PlayerState.Dodge);
+        }
 
         return this;
     }

@@ -33,6 +33,8 @@ public class PlayerContext {
     public bool ShouldMove => MoveInput.sqrMagnitude > PlayerConstants.MOVE_INPUT_THRESHOLD;
     public Quaternion Rotation => _transform.rotation;
     public PlayerAttack CurrentAttack => _currentAttackCombo;
+    public bool ShouldDodge => _inputProvider.ExitsDodgeInput();
+    public Vector3 Forward => _transform.forward;
 
     public void Attack() {
         _combat.Attack(_currentAttackCombo);
@@ -69,5 +71,13 @@ public class PlayerContext {
 
         _rotateApply.ApplyRotation(rotation);
         _moveApply.Move(moveValue);
+    }
+
+    public Vector3 GetDodgeDirection() {
+        if(!_inputProvider.TryGetDodgeDirection(out Vector3 dodgeDirection)) {
+            dodgeDirection = _transform.forward;
+        }
+
+        return dodgeDirection;
     }
 }

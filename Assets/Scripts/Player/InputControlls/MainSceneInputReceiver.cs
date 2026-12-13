@@ -7,12 +7,15 @@ using UnityEngine.InputSystem;
 public class MainSceneInputReceiver : MonoBehaviour {
     [SerializeField] private InputActionReference _moveInput = default;
     [SerializeField] private InputActionReference _attackInput = default;
+    [SerializeField] private InputActionReference _dodgeInput = default;
 
     private InputAction _moveAction = default;
     private InputAction _attackAction = default;
+    private InputAction _dodgeAction = default;
 
     public Vector2 MoveInput => _moveAction.ReadValue<Vector2>();
     public bool WasPressedAttack => _attackAction.WasPressedThisFrame();
+    public bool WasPressedDodge => _dodgeAction.WasPressedThisFrame();
 
     private void OnEnable() {        
         if (TryGetInputAction(_moveInput, out _moveAction)) {
@@ -21,6 +24,10 @@ public class MainSceneInputReceiver : MonoBehaviour {
 
         if (TryGetInputAction(_attackInput, out _attackAction)) {
             EnableAction(_attackAction);
+        }
+
+        if(TryGetInputAction(_dodgeInput, out _dodgeAction)) {
+            EnableAction(_dodgeAction);
         }
     }
 

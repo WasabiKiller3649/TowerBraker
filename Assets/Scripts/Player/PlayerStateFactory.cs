@@ -16,6 +16,8 @@ public class PlayerStateFactory {
                 return _objectResolver.Resolve<PlayerAttackState>();
             case PlayerState.Move:
                 return _objectResolver.Resolve<PlayerMoveState>();
+            case PlayerState.Dodge:
+                return _objectResolver.Resolve<PlayerDodgeState>();
             default:
                 Debug.Log("存在しないStateを参照しました");
                 return null;

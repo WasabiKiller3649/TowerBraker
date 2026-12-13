@@ -3,5 +3,6 @@
     Move,
     Attack,
     Damaged,
+    Dodge,
     Dead
 }

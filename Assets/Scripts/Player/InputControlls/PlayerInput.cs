@@ -4,4 +4,5 @@
 public enum PlayerInput {
     Move,
     Attack,
+    Dodge,
 }

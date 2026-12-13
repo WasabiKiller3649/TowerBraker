@@ -24,6 +24,10 @@ public class PlayerInputProvider {
             _moveInput = moveInput;
             _inputBuffer.AddInput(PlayerInput.Move);
         }
+
+        if(_inputReceiver.WasPressedDodge) {
+            _inputBuffer.AddInput(PlayerInput.Dodge);
+        }
     }
 
     /// <summary>
@@ -48,4 +52,15 @@ public class PlayerInputProvider {
         }
         return false;
     } 
+
+    public bool ExitsDodgeInput() {
+        return _inputBuffer.CanUseInput(PlayerInput.Dodge);
+    }
+
+    public bool TryGetDodgeDirection(out Vector3 direction) {
+        Vector2 input = _inputReceiver.MoveInput;
+        direction = new Vector3(input.x, 0.0f, input.y);
+
+        return direction.sqrMagnitude > PlayerConstants.MOVE_INPUT_THRESHOLD;
+    }
 }

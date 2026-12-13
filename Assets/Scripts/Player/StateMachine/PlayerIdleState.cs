@@ -17,6 +17,10 @@
             return _stateFactory.GetPlaeyrState(PlayerState.Attack);
         }
 
+        if(_context.ShouldDodge) {
+            return _stateFactory.GetPlaeyrState(PlayerState.Dodge);
+        }
+
         return this;
     }
     public override void OnExit() {

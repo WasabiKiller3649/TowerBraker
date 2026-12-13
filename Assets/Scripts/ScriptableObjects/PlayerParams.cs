@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using LitMotion;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerParams", menuName = "Game/PlayerParams")]
 public class PlayerParams : ScriptableObject {
@@ -6,7 +7,15 @@ public class PlayerParams : ScriptableObject {
     [SerializeField] private float _moveSpeed = 0.0f;
     [SerializeField, Range(0.0f, 1.0f)] private float _rotateDamp = 0.0f;
 
+    [Header("Dodge")]
+    [SerializeField] private float _dodgeTime = 0.0f;
+    [SerializeField] private Ease _dodgeEase = default;
+    [SerializeField] private float _dodgeMoveDistance = 0.0f;
+
 
     public float MoveSpeed => _moveSpeed;
     public float RotateDamp => _rotateDamp;
+    public float DodgeTime => _dodgeTime;
+    public float DodgeMoveDistance => _dodgeMoveDistance;
+    public Ease DodgeEase => _dodgeEase;
 }

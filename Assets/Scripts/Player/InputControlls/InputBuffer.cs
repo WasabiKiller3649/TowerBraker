@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// コンストラクタからPlayerInputを設定し、そのInputを一定時間バッファするクラス

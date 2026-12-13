@@ -628,6 +628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainSceneInputReceiver
   _moveInput: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _attackInput: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _dodgeInput: {fileID: 7080737249317829922, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &501356223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1056,6 +1057,7 @@ MonoBehaviour:
   _inputBufferDatas:
   - {fileID: 11400000, guid: abadbefd3a239ee4495485e6c3006fb6, type: 2}
   - {fileID: 11400000, guid: b9670b6f356f65145b08a75efaa2d0a9, type: 2}
+  - {fileID: 11400000, guid: 20e05d612813a964580d20566e89de99, type: 2}
   _cameraTransform: {fileID: 330585546}
   _layerMasksSettings: {fileID: 11400000, guid: 2ad312f47850d9d428588827febc8903, type: 2}
 --- !u!1 &1403384823
