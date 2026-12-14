@@ -24,6 +24,11 @@ public enum PlayerState
     Damaged,
 
     /// <summary>
+    /// <para>回避。</para>
+    /// </summary>
+    Dodge,
+
+    /// <summary>
     /// <para>死亡。</para>
     /// </summary>
     Dead,

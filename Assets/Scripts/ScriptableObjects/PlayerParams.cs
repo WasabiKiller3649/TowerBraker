@@ -1,3 +1,4 @@
+using LitMotion;
 using UnityEngine;
 
 /// <summary>
@@ -17,6 +18,21 @@ public sealed class PlayerParams : ScriptableObject
     [Tooltip("回転の補間係数")]
     private float _rotateDamp = 0.0f;
 
+    [Header("Dodge")]
+    [SerializeField]
+    [Min(0.0f)]
+    [Tooltip("回避時間（秒）")]
+    private float _dodgeTime = 0.0f;
+
+    [SerializeField]
+    [Tooltip("回避移動のイージング")]
+    private Ease _dodgeEase = default;
+
+    [SerializeField]
+    [Min(0.0f)]
+    [Tooltip("回避の移動距離")]
+    private float _dodgeMoveDistance = 0.0f;
+
     /// <summary>
     /// <para>移動速度を取得します。負の値、NaN、無限大の場合は0として扱います。</para>
     /// </summary>
@@ -26,6 +42,21 @@ public sealed class PlayerParams : ScriptableObject
     /// <para>回転の補間係数を取得します。0から1の範囲に補正します。</para>
     /// </summary>
     public float RotateDamp => Mathf.Clamp01(SanitizeNonNegative(_rotateDamp));
+
+    /// <summary>
+    /// <para>回避時間（秒）を取得します。負の値、NaN、無限大の場合は0として扱います。</para>
+    /// </summary>
+    public float DodgeTime => SanitizeNonNegative(_dodgeTime);
+
+    /// <summary>
+    /// <para>回避移動のイージングを取得します。</para>
+    /// </summary>
+    public Ease DodgeEase => _dodgeEase;
+
+    /// <summary>
+    /// <para>回避の移動距離を取得します。負の値、NaN、無限大の場合は0として扱います。</para>
+    /// </summary>
+    public float DodgeMoveDistance => SanitizeNonNegative(_dodgeMoveDistance);
 
     /// <summary>
     /// <para>負の値、NaN、無限大を0に補正します。</para>

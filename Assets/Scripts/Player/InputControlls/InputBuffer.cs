@@ -97,6 +97,23 @@ public sealed class InputBuffer
     }
 
     /// <summary>
+    /// <para>指定した入力の記録を消します。<see cref="ClearInput"/> と同じです。</para>
+    /// </summary>
+    /// <param name="input">消す入力。</param>
+    public void ClearBuffer(PlayerInput input)
+    {
+        ClearInput(input);
+    }
+
+    /// <summary>
+    /// <para>すべての入力の記録を消します。</para>
+    /// </summary>
+    public void ClearAllBuffer()
+    {
+        ClearBuffer();
+    }
+
+    /// <summary>
     /// <para>すべての入力の記録を消します。</para>
     /// </summary>
     public void ClearBuffer()

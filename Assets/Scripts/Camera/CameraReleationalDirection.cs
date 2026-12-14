@@ -18,7 +18,7 @@ public sealed class CameraReleationalDirection
     /// <param name="cameraTransform">基準にするカメラのTransform。</param>
     /// <exception cref="ArgumentNullException"><paramref name="cameraTransform"/> が null の場合、または破棄済みオブジェクトの場合。</exception>
     [Inject]
-    public CameraReleationalDirection(Transform cameraTransform)
+    public CameraReleationalDirection([Key(PlayerKey.CameraTransform)] Transform cameraTransform)
     {
         if (cameraTransform == null)
         {

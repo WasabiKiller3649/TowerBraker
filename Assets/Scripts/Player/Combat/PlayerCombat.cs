@@ -5,40 +5,31 @@ using SimpleMan.VisualRaycast;
 using UnityEngine;
 
 /// <summary>
-/// <para>プレイヤーのコンボ攻撃判定を発生させ、当たった対象へダメージを与えます。</para>
+/// <para>プレイヤーの攻撃処理を担当します。コンボなどの状態は持ちません。</para>
 /// </summary>
 public sealed class PlayerCombat
 {
-    private readonly Component _user;
+    private readonly PlayerAttackCaster _caster;
     private readonly PlayerAttackDataFactory _attackDataFactory;
     private readonly Subject<PlayerAttack> _onAttacked = new Subject<PlayerAttack>();
     private readonly HashSet<IDamageable> _targets = new HashSet<IDamageable>();
 
-    private PlayerAttack _currentAttackCombo;
-    private bool _isAttacked;
-    private float _elapsedTime;
-    private float _activeAttackCoolTime;
-
     /// <summary>
-    /// <para>攻撃の使用者と攻撃データの取得元を指定して初期化します。</para>
+    /// <para>攻撃判定のCastと、攻撃データの取得元を指定して初期化します。</para>
     /// </summary>
-    /// <param name="user">攻撃の使用者。自身への判定を除外するために使います。</param>
+    /// <param name="caster">攻撃判定のCast。</param>
     /// <param name="attackDataFactory">コンボ段階ごとの攻撃データの取得元。</param>
     /// <exception cref="ArgumentNullException">引数が null の場合、または破棄済みオブジェクトの場合。</exception>
-    public PlayerCombat(Component user, PlayerAttackDataFactory attackDataFactory)
+    public PlayerCombat(PlayerAttackCaster caster, PlayerAttackDataFactory attackDataFactory)
     {
-        if (user == null)
+        if (caster == null)
         {
-            throw new ArgumentNullException(nameof(user));
+            throw new ArgumentNullException(nameof(caster));
         }
 
-        if (attackDataFactory == null)
-        {
-            throw new ArgumentNullException(nameof(attackDataFactory));
-        }
-
-        _user = user;
-        _attackDataFactory = attackDataFactory;
+        _caster = caster;
+        _attackDataFactory = attackDataFactory
+            ?? throw new ArgumentNullException(nameof(attackDataFactory));
     }
 
     /// <summary>
@@ -47,40 +38,34 @@ public sealed class PlayerCombat
     public Observable<PlayerAttack> OnAttacked => _onAttacked;
 
     /// <summary>
-    /// <para>攻撃後のクールタイム中かどうかを取得します。</para>
+    /// <para>指定したコンボ段階の攻撃処理を実行し、当たった対象へダメージを与えます。</para>
     /// </summary>
-    public bool IsAttacked => _isAttacked;
-
-    /// <summary>
-    /// <para>現在のコンボ段階の球状攻撃判定を発生させ、当たった対象へダメージを与えて次の段階へ進めます。</para>
-    /// </summary>
-    /// <param name="castOrigin">判定の開始位置。</param>
-    /// <param name="castDirection">判定の方向。</param>
-    /// <returns>1体以上に当たった場合はHit、当たらなかった場合はNone。攻撃データが無い場合もNone。</returns>
-    public AttackHitResult Attack(Vector3 castOrigin, Vector3 castDirection)
+    /// <param name="attackType">コンボ段階。</param>
+    /// <returns>1体以上に当たった場合はHit、当たらなかった場合はNone。攻撃データが無い場合もNoneです。</returns>
+    public AttackHitResult Attack(PlayerAttack attackType)
     {
-        PlayerAttackData attackData = _attackDataFactory.GetAttackData(_currentAttackCombo);
+        PlayerAttackData attackData = _attackDataFactory.GetAttackData(attackType);
 
         if (attackData == null)
         {
-            // 有効な攻撃データが無い場合はコンボを進めず、最初の段階へ戻す。
-            _currentAttackCombo = PlayerAttack.Attack1;
             return AttackHitResult.None;
         }
 
-        PlayerAttack attackedCombo = _currentAttackCombo;
-        _currentAttackCombo = GetNextAttack(_currentAttackCombo);
-
-        CastResult castResult = _user.SphereCast(true, castOrigin, castDirection,
-            attackData.AttackCastRadius, attackData.AttackCastDistance);
+        // 攻撃判定をCastしターゲットを取得する。
+        CastResult castResult = _caster.GetCastResult(attackType, out Vector3 castOrigin);
 
         // 同じ対象に複数のColliderがあっても、1回の攻撃で複数回ダメージを与えない。
         _targets.Clear();
-        foreach (RaycastHit raycastHit in castResult.Hits)
+
+        if (castResult.Hits != null)
         {
-            if (raycastHit.collider.TryGetComponent(out IDamageable damageable))
+            foreach (RaycastHit raycastHit in castResult.Hits)
             {
-                _targets.Add(damageable);
+                if (raycastHit.collider != null
+                    && raycastHit.collider.TryGetComponent(out IDamageable damageable))
+                {
+                    _targets.Add(damageable);
+                }
             }
         }
 
@@ -89,34 +74,9 @@ public sealed class PlayerCombat
             target.TakeDamage(attackData.AttackDamage, castOrigin);
         }
 
-        // 購読側の処理で例外が出てもクールタイム状態が壊れないよう、通知より先に状態を確定する。
-        // クールタイムが0の場合は移動・次の攻撃を止めない。
-        _activeAttackCoolTime = attackData.AttackCoolTime;
-        _elapsedTime = 0.0f;
-        _isAttacked = _activeAttackCoolTime > 0.0f;
-        _onAttacked.OnNext(attackedCombo);
+        _onAttacked.OnNext(attackType);
 
         return _targets.Count > 0 ? AttackHitResult.Hit : AttackHitResult.None;
-    }
-
-    /// <summary>
-    /// <para>攻撃後のクールタイムの経過時間を進め、終了したら攻撃可能に戻します。</para>
-    /// </summary>
-    /// <param name="deltaTime">前フレームからの経過時間（秒）。</param>
-    public void UpdateElapsedTime(float deltaTime)
-    {
-        if (!_isAttacked || float.IsNaN(deltaTime) || float.IsInfinity(deltaTime) || deltaTime < 0.0f)
-        {
-            return;
-        }
-
-        _elapsedTime += deltaTime;
-
-        if (_elapsedTime >= _activeAttackCoolTime)
-        {
-            _isAttacked = false;
-            _elapsedTime = 0.0f;
-        }
     }
 
     /// <summary>
@@ -124,7 +84,7 @@ public sealed class PlayerCombat
     /// </summary>
     /// <param name="currentAttack">現在のコンボ段階。</param>
     /// <returns>次のコンボ段階。</returns>
-    private static PlayerAttack GetNextAttack(PlayerAttack currentAttack)
+    public PlayerAttack GetNextAttack(PlayerAttack currentAttack)
     {
         switch (currentAttack)
         {

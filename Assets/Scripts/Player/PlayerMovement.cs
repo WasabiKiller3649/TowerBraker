@@ -1,4 +1,5 @@
 using System;
+using LitMotion;
 using UnityEngine;
 
 /// <summary>
@@ -55,11 +56,50 @@ public sealed class PlayerMovement
     {
         EnsureValidDeltaTime(deltaTime);
 
-        Vector2 moveInput = _inputReceiver.MoveInput;
-        Vector3 moveDirection = _cameraDirection.GetCameraReleationalDirection(
-            new Vector3(moveInput.x, 0.0f, moveInput.y));
+        return GetMoveDirection() * (_playerParams.MoveSpeed * deltaTime);
+    }
 
-        return moveDirection * (_playerParams.MoveSpeed * deltaTime);
+    /// <summary>
+    /// <para>現在の移動入力をカメラ基準へ変換した方向を取得します。</para>
+    /// </summary>
+    /// <returns>カメラ基準の移動方向。入力が無い場合は零ベクトルです。</returns>
+    public Vector3 GetMoveDirection()
+    {
+        Vector2 moveInput = _inputReceiver.MoveInput;
+
+        return _cameraDirection.GetCameraReleationalDirection(
+            new Vector3(moveInput.x, 0.0f, moveInput.y));
+    }
+
+    /// <summary>
+    /// <para>回避の移動量を取得します。</para>
+    /// </summary>
+    /// <param name="elapsedTime">回避開始からの経過時間（秒）。</param>
+    /// <param name="direction">回避方向。</param>
+    /// <param name="isDodgeEnd">回避時間が終了した場合は true。</param>
+    /// <returns>このフレームの回避移動量。終了時や設定が不正な場合は零ベクトルです。</returns>
+    public Vector3 GetDodgeMoveValue(float elapsedTime, Vector3 direction, out bool isDodgeEnd)
+    {
+        isDodgeEnd = false;
+
+        if (float.IsNaN(elapsedTime) || float.IsInfinity(elapsedTime) || elapsedTime < 0.0f
+            || _playerParams.DodgeTime <= 0.0f)
+        {
+            isDodgeEnd = true;
+            return Vector3.zero;
+        }
+
+        float normalizedElapsedTime = elapsedTime / _playerParams.DodgeTime;
+
+        if (normalizedElapsedTime > 1.0f)
+        {
+            isDodgeEnd = true;
+            return Vector3.zero;
+        }
+
+        float easedTime = EaseUtility.Evaluate(normalizedElapsedTime, _playerParams.DodgeEase);
+
+        return direction * easedTime * Time.deltaTime * _playerParams.DodgeMoveDistance;
     }
 
     /// <summary>

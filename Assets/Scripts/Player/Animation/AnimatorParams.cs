@@ -8,7 +8,7 @@ using UnityEngine.Serialization;
 [CreateAssetMenu(fileName = "AnimatorParams", menuName = "Game/AnimatorParams")]
 public sealed class AnimatorParams : ScriptableObject
 {
-    [SerializeField] private string _horizontalSpeedName = string.Empty;
+    [SerializeField] private string _forwardSpeedName = string.Empty;
     [SerializeField] private string _horizontalSpeedZName = string.Empty;
 
     [SerializeField]
@@ -43,7 +43,7 @@ public sealed class AnimatorParams : ScriptableObject
     /// <summary>
     /// <para>左右方向の速度パラメーター名を取得します。</para>
     /// </summary>
-    public string HorizontalXName => _horizontalSpeedName ?? string.Empty;
+    public string HorizontalXName => _forwardSpeedName ?? string.Empty;
 
     /// <summary>
     /// <para>前後方向の速度パラメーター名を取得します。</para>

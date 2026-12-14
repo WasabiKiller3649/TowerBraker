@@ -12,4 +12,9 @@ public enum PlayerInput
     /// <para>攻撃入力。</para>
     /// </summary>
     Attack,
+
+    /// <summary>
+    /// <para>回避入力。</para>
+    /// </summary>
+    Dodge,
 }

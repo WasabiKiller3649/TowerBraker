@@ -8,13 +8,20 @@ public sealed class PlayerStateMachine
     private BasePlayerState _currentState;
 
     /// <summary>
-    /// <para>初期状態を指定して初期化します。</para>
+    /// <para>状態の生成元を指定して初期化し、待機状態から開始します。</para>
     /// </summary>
-    /// <param name="initialState">初期状態。</param>
-    /// <exception cref="ArgumentNullException"><paramref name="initialState"/> が null の場合。</exception>
-    public PlayerStateMachine(BasePlayerState initialState)
+    /// <param name="factory">状態の生成元。</param>
+    /// <exception cref="ArgumentNullException"><paramref name="factory"/> が null の場合。</exception>
+    /// <exception cref="InvalidOperationException">初期状態を生成できない場合。</exception>
+    public PlayerStateMachine(PlayerStateFactory factory)
     {
-        _currentState = initialState ?? throw new ArgumentNullException(nameof(initialState));
+        if (factory == null)
+        {
+            throw new ArgumentNullException(nameof(factory));
+        }
+
+        _currentState = factory.GetPlayerState(PlayerState.Idle)
+            ?? throw new InvalidOperationException("初期状態を生成できませんでした。");
     }
 
     /// <summary>

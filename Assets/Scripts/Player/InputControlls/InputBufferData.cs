@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// <para>入力ごとのバッファ時間を設定します。</para>
 /// </summary>
-[CreateAssetMenu(fileName = "InputBufferData", menuName = "TowerBraker/Input Buffer Data")]
+[CreateAssetMenu(fileName = "InputBufferData", menuName = "ScriptableObjects/InputBufferData")]
 public sealed class InputBufferData : ScriptableObject
 {
     [SerializeField] private PlayerInput _inputType;

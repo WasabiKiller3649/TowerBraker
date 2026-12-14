@@ -2,17 +2,20 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// <para>メインシーンの移動入力と攻撃入力を読み取ります。</para>
+/// <para>メインシーンの移動入力、攻撃入力、回避入力を読み取ります。</para>
 /// </summary>
 public sealed class MainSceneInputReceiver : MonoBehaviour
 {
     [SerializeField] private InputActionReference _moveInput;
     [SerializeField] private InputActionReference _attackInput;
+    [SerializeField] private InputActionReference _dodgeInput;
 
     private InputAction _moveAction;
     private InputAction _attackAction;
+    private InputAction _dodgeAction;
     private bool _isMoveActionEnabledByThis;
     private bool _isAttackActionEnabledByThis;
+    private bool _isDodgeActionEnabledByThis;
 
     /// <summary>
     /// <para>現在の移動入力を取得します。未設定・無効時はゼロです。</para>
@@ -28,12 +31,19 @@ public sealed class MainSceneInputReceiver : MonoBehaviour
         && _attackAction.WasPressedThisFrame();
 
     /// <summary>
-    /// <para>移動入力と攻撃入力のアクションを有効化します。</para>
+    /// <para>このフレームに回避入力が押されたかどうかを取得します。未設定・無効時はfalseです。</para>
+    /// </summary>
+    public bool WasPressedDodge => _dodgeAction != null && _dodgeAction.enabled
+        && _dodgeAction.WasPressedThisFrame();
+
+    /// <summary>
+    /// <para>移動入力、攻撃入力、回避入力のアクションを有効化します。</para>
     /// </summary>
     private void OnEnable()
     {
         _isMoveActionEnabledByThis = TryEnableAction(_moveInput, "移動入力", out _moveAction);
         _isAttackActionEnabledByThis = TryEnableAction(_attackInput, "攻撃入力", out _attackAction);
+        _isDodgeActionEnabledByThis = TryEnableAction(_dodgeInput, "回避入力", out _dodgeAction);
 
         if (_moveAction != null && _moveAction == _attackAction)
         {
@@ -48,11 +58,14 @@ public sealed class MainSceneInputReceiver : MonoBehaviour
     {
         DisableAction(_moveAction, _isMoveActionEnabledByThis);
         DisableAction(_attackAction, _isAttackActionEnabledByThis);
+        DisableAction(_dodgeAction, _isDodgeActionEnabledByThis);
 
         _moveAction = null;
         _attackAction = null;
+        _dodgeAction = null;
         _isMoveActionEnabledByThis = false;
         _isAttackActionEnabledByThis = false;
+        _isDodgeActionEnabledByThis = false;
     }
 
     /// <summary>

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// <para>CharacterControllerコンポーネントによる移動を行います。</para>

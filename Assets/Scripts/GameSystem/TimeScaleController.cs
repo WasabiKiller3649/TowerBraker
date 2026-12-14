@@ -13,6 +13,11 @@ public sealed class TimeScaleController : MonoBehaviour
     public static TimeScaleController Instance { get; private set; }
 
     /// <summary>
+    /// <para>設定されている時間倍率を取得します。</para>
+    /// </summary>
+    public float TimeScale => _timeScale;
+
+    /// <summary>
     /// <para>シングルトンとして初期化し、設定した時間倍率を適用します。</para>
     /// </summary>
     /// <returns>有効なインスタンス。</returns>
@@ -37,11 +42,22 @@ public sealed class TimeScaleController : MonoBehaviour
     {
         if (float.IsNaN(timeScale) || float.IsInfinity(timeScale))
         {
+            _timeScale = 0.0f;
             Time.timeScale = 0.0f;
             return;
         }
 
-        Time.timeScale = Mathf.Max(0.0f, timeScale);
+        _timeScale = Mathf.Max(0.0f, timeScale);
+        Time.timeScale = _timeScale;
+    }
+
+    /// <summary>
+    /// <para>設定されている時間倍率を取得します。インスタンスが無い場合は1.0を返します。</para>
+    /// </summary>
+    /// <returns>時間倍率。</returns>
+    public static float GetTimeScale()
+    {
+        return Instance != null ? Instance.TimeScale : 1.0f;
     }
 
     /// <summary>

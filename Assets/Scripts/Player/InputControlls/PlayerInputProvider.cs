@@ -46,6 +46,11 @@ public sealed class PlayerInputProvider
             _moveInput = moveInput;
             _inputBuffer.AddInput(PlayerInput.Move);
         }
+
+        if (_inputReceiver.WasPressedDodge)
+        {
+            _inputBuffer.AddInput(PlayerInput.Dodge);
+        }
     }
 
     /// <summary>
@@ -80,5 +85,33 @@ public sealed class PlayerInputProvider
 
         moveInput = Vector2.zero;
         return false;
+    }
+
+    /// <summary>
+    /// <para>バッファ内に回避入力があるかどうかを取得します。</para>
+    /// </summary>
+    /// <returns>回避入力が有効な場合は true。</returns>
+    public bool ExistsDodgeInput()
+    {
+        return _inputBuffer.CanUseInput(PlayerInput.Dodge);
+    }
+
+    /// <summary>
+    /// <para>現在の移動入力から回避方向を取得します。</para>
+    /// </summary>
+    /// <param name="direction">回避方向。入力が小さい場合は零ベクトルです。</param>
+    /// <returns>回避方向として使える入力がある場合は true。</returns>
+    public bool TryGetDodgeDirection(out Vector3 direction)
+    {
+        Vector2 input = _inputReceiver.MoveInput;
+        direction = new Vector3(input.x, 0.0f, input.y);
+
+        if (direction.sqrMagnitude <= PlayerConstants.MOVE_INPUT_THRESHOLD)
+        {
+            direction = Vector3.zero;
+            return false;
+        }
+
+        return true;
     }
 }

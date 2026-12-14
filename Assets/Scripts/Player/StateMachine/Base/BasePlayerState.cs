@@ -7,21 +7,17 @@ public abstract class BasePlayerState
 {
     protected readonly PlayerContext _context;
     protected readonly PlayerStateFactory _stateFactory;
-    protected readonly PlayerAnimator _animator;
 
     /// <summary>
     /// <para>状態が参照する依存関係を指定して初期化します。</para>
     /// </summary>
     /// <param name="context">プレイヤー共通のデータと操作。</param>
     /// <param name="stateFactory">遷移先の状態の生成。</param>
-    /// <param name="playerAnimator">アニメーションの制御。</param>
     /// <exception cref="ArgumentNullException">引数が null の場合。</exception>
-    protected BasePlayerState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAnimator playerAnimator)
+    protected BasePlayerState(PlayerContext context, PlayerStateFactory stateFactory)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _stateFactory = stateFactory ?? throw new ArgumentNullException(nameof(stateFactory));
-        _animator = playerAnimator ?? throw new ArgumentNullException(nameof(playerAnimator));
     }
 
     /// <summary>
@@ -32,14 +28,16 @@ public abstract class BasePlayerState
     }
 
     /// <summary>
-    /// <para>この状態の更新を行います。</para>
-    /// <para>Animatorを進める処理は二重更新を防ぐためここでは行わず、
-    /// PlayerControllerのLateUpdateだけが担います。</para>
+    /// <para>入力を読み取り、蓄積された移動・回転を適用してから、この状態の更新を行います。</para>
+    /// <para>Animatorを進める処理は二重更新を防ぐためここでは行いません。</para>
     /// </summary>
     /// <param name="deltaTime">前回の更新からの経過時間（秒）。</param>
     /// <returns>次に遷移する状態。遷移しない場合はこの状態自身を返します。</returns>
     public virtual BasePlayerState OnUpdate(float deltaTime)
     {
+        _context.ReadInput();
+        _context.ApplyMovement();
+
         return OnStateUpdate(deltaTime);
     }
 
