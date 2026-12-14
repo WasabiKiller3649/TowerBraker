@@ -168,4 +168,32 @@ public sealed class PlayerAnimator : MonoBehaviour
 
         return value;
     }
+
+    /// <summary>
+    /// <para>指定したコンボ段階に対応する攻撃アニメーションの通知元を取得し、初期化します。</para>
+    /// </summary>
+    /// <param name="attackType">発生した攻撃のコンボ段階。</param>
+    /// <returns>対応する通知元。Animator未設定、または対応するStateが無い場合はnullです。</returns>
+    public PlayerAttackAnimationState GetAttackAnimationState(PlayerAttack attackType)
+    {
+        if (_animator == null)
+        {
+            Debug.LogError("Animatorが設定されていません。", this);
+            return null;
+        }
+
+        PlayerAttackAnimationState[] states = _animator.GetBehaviours<PlayerAttackAnimationState>();
+
+        foreach (PlayerAttackAnimationState state in states)
+        {
+            if (state.AttackType == attackType)
+            {
+                state.Initialize();
+                return state;
+            }
+        }
+
+        Debug.LogError($"攻撃種別 {attackType} に対応するPlayerAttackAnimationStateがありません。", this);
+        return null;
+    }
 }

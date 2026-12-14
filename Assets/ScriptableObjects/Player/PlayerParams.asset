@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PlayerParams
   m_EditorClassIdentifier: Assembly-CSharp::PlayerParams
   _moveSpeed: 10
-  _rotateDamp: 0.014
-  _dodgeTime: 0.5
+  _rotateDamp: 0.04
+  _dodgeTime: 0.1
   _dodgeEase: 11
-  _dodgeMoveDistance: 10.89
+  _dodgeMoveDistance: 20.73

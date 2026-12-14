@@ -97,7 +97,7 @@ public class TestDamageEnemy : MonoBehaviour
 
         _attackCooldown = _attackInterval;
 
-        bool isDamageApplied = _damageTarget.TakeDamage(_damage, transform.position);
-        Debug.Log($"TestDamageEnemy: Playerへ{_damage}ダメージを与えました。適用結果: {isDamageApplied}", this);
+        AttackHitResult hitResult = _damageTarget.TakeDamage(_damage, transform.position);
+        Debug.Log($"TestDamageEnemy: Playerへ{_damage}ダメージを与えました。適用結果: {hitResult}", this);
     }
 }

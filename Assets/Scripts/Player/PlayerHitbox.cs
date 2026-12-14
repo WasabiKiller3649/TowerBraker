@@ -1,5 +1,6 @@
 using R3;
 using UnityEngine;
+using VContainer;
 
 public class PlayerHitbox : MonoBehaviour, IDamageable, IOverHitGuard
 {
@@ -16,8 +17,10 @@ public class PlayerHitbox : MonoBehaviour, IDamageable, IOverHitGuard
     private GuardDecision _guardDecision = default;
     private Flincher _flincher = default;
     private HealthController _healthController = default;
+    private HealthContainer _healthContainer = default;
 
-    public PlayerHitbox Initialize(Flincher flincher, GuardDecision guardDecision, HealthController healthController)
+    [Inject]
+    public PlayerHitbox Construct(Flincher flincher, GuardDecision guardDecision, HealthController healthController)
     {
         _onTakeDamage = new Subject<TakeDamageInfo>().AddTo(this);
         _onFlinch = new Subject<Vector3>().AddTo(this);
@@ -31,7 +34,11 @@ public class PlayerHitbox : MonoBehaviour, IDamageable, IOverHitGuard
         return this;
     }
 
-    public bool TakeDamage(float damage, Vector3 hitOrigin)
+    /// <summary>
+    /// ダメージが入ったらTrue
+    /// ダメージが入らなかったらFalse
+    /// </summary>
+    public AttackHitResult TakeDamage(float damage, Vector3 hitOrigin)
     {
         _onTakeDamage.OnNext(new TakeDamageInfo()
         {
@@ -39,30 +46,32 @@ public class PlayerHitbox : MonoBehaviour, IDamageable, IOverHitGuard
             HitOrigin = hitOrigin
         });
 
-        //ガード中はダメージをガードできているかをチェックする
+        // ガード中はダメージをガードできているかをチェックする
         if (_guardDecision.IsBrocked(hitOrigin))
         {
             if (_guardDecision.IsJustGuard())
             {
-                //ジャストガード処理
+                // ジャストガード処理
                 _onJustGuardSuccess.OnNext(default);
                 //Debug.Log("JustGuard");
-                return false;
             }
             else
             {
-                //通常ガード処理
+                // 通常ガード処理
                 _onGuardSuccess.OnNext(default);
                 //Debug.Log("Guard");
-                return true;
             }
+            return AttackHitResult.Guarded;
         }
 
-        _onFlinch.OnNext(hitOrigin);
-        _flincher.Flinch(hitOrigin);
-
-        _healthController.TakeDamage(damage);
-
-        return true;
+        
+        if(_healthContainer.TryTakeDamage(damage)) {
+            _onFlinch.OnNext(hitOrigin);
+            _flincher.Flinch(hitOrigin);
+            return AttackHitResult.Hit;
+        }
+        else {
+            return AttackHitResult.Killed;
+        }
     }
 }
