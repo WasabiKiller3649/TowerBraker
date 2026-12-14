@@ -6,9 +6,9 @@ public class HealthContainer : IDisposable
     public ReadOnlyReactiveProperty<float> Health => _health;
     public Observable<Unit> OnDead => _onDead;
 
-    private ReactiveProperty<float> _health = default;
-    private Subject<Unit> _onDead = default;
-    private CompositeDisposable _disposables = default;
+    private readonly ReactiveProperty<float> _health = default;
+    private readonly Subject<Unit> _onDead = default;
+    private readonly CompositeDisposable _disposables = default;
     private bool _isDead = false;
     public bool IsDead
     {
@@ -31,6 +31,10 @@ public class HealthContainer : IDisposable
         _disposables.Dispose();
     }
 
+    /// <summary>
+    /// ダメージにより死亡、既に死亡していたらFalse
+    /// ダメージが入り、生存していたらTrueが返る
+    /// </summary>
     public bool TryTakeDamage(float damage)
     {
         if (_isDead)

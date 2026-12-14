@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using R3;
 
 public class PlayerAttackState : BasePlayerState {
     /// <summary>
@@ -13,17 +14,28 @@ public class PlayerAttackState : BasePlayerState {
     /// 硬直時間、攻撃入力受付時間、移動受付時間、State終了時間
     /// などを参照する
     /// </summary>
-    private PlayerAttackData _attackData = default;
+    //private PlayerAttackData _attackData = default;
+
+    /// <summary>
+    /// 攻撃判定を出すタイミングや、攻撃入力受付のタイミングなどを通知する
+    /// </summary>
+    private IAttackPhaseNotifier _attackPhaseNotifier = default;
 
     private readonly PlayerAttackDataFactory _attackDataFactory = default;
     private readonly InputBuffer _inputBuffer = default;
+    private readonly PlayerAnimator _animator = default;
+    private readonly CompositeDisposable _disposables = default;
     private PlayerAttackPhase _attackPhase = PlayerAttackPhase.Recovery;
 
     public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAttackDataFactory attackDataFactory, InputBuffer inputBuffer)
+        PlayerAttackDataFactory attackDataFactory, InputBuffer inputBuffer,
+        PlayerAnimator animator)
         : base(context, stateFactory) {
+        _disposables = new CompositeDisposable();
+
         _attackDataFactory = attackDataFactory;
         _inputBuffer = inputBuffer;
+        _animator = animator;
     }
 
     /// <summary>
@@ -31,14 +43,42 @@ public class PlayerAttackState : BasePlayerState {
     /// 攻撃後、CurrentAttackを次のコンボにセットしする
     /// </summary>
     public override void OnEnter() {
-        _context.Attack();
-
-        _attackData = _attackDataFactory.GetAttackData(_context.CurrentAttack);
+        PlayerAttack attackType = _context.CurrentAttack;
+        _attackPhaseNotifier = _animator.GetAttackAnimationState(attackType);
+        _animator.SetPlayerAttack(attackType);
         Debug.Log("CurrentConbo" + _context.CurrentAttack);
 
         _inputBuffer.ClearBuffer(PlayerInput.Attack);
 
+        SubscribeNotifier();
+
         _stateStartTime = Time.time;
+    }
+
+    /// <summary>
+    /// AttackPhaseが変わるタイミングを取得し購読
+    /// </summary>
+    private void SubscribeNotifier() {
+        _attackPhaseNotifier.OnAttackCast
+            .Subscribe(value => {
+                _context.Attack();
+            }).AddTo(_disposables);
+
+        _attackPhaseNotifier.OnReceptionAttack
+            .Subscribe(value => {
+                _attackPhase = PlayerAttackPhase.AttackInputReception;
+            }).AddTo(_disposables);
+
+        _attackPhaseNotifier.OnReceptionMove
+            .Subscribe(value => {
+                _attackPhase = PlayerAttackPhase.MoveInputReception;
+            }).AddTo(_disposables);
+
+        _attackPhaseNotifier.OnStateEnd
+            .Subscribe(value => {
+                Debug.Log("End");
+                _attackPhase = PlayerAttackPhase.StateEnd;
+            }).AddTo(_disposables);
     }
 
     /// <summary>
@@ -49,36 +89,21 @@ public class PlayerAttackState : BasePlayerState {
     /// </summary>
     /// <returns></returns>
     protected override BasePlayerState OnStateUpdate(float deltaTime) {
-        float elapsedTime = Time.time - _stateStartTime;
-
         switch(_attackPhase) {
             case PlayerAttackPhase.Recovery:
-                if(_attackData.StiffeningTime < elapsedTime) {
-                    _attackPhase = PlayerAttackPhase.AttackInputReception;
-                }
                 break;
             case PlayerAttackPhase.AttackInputReception:
                 if(_context.ShouldAttack) {
-                    _context.SetNextAttack();
                     return _stateFactory.GetPlaeyrState(PlayerState.Attack);
-                }
-
-                if(_attackData.AttackInputReceptionTime < elapsedTime) {
-                    _attackPhase = PlayerAttackPhase.MoveInputReception;
                 }
                 break;
             case PlayerAttackPhase.MoveInputReception:
                 if (_context.ShouldAttack) {
-                    _context.SetNextAttack();
                     return _stateFactory.GetPlaeyrState(PlayerState.Attack);
                 }
 
                 if(_context.ShouldMove) {
                     return _stateFactory.GetPlaeyrState(PlayerState.Move);
-                }
-
-                if(_attackData.MoveInputReceptionTime < elapsedTime) {
-                    _attackPhase = PlayerAttackPhase.StateEnd;
                 }
                 break;
             case PlayerAttackPhase.StateEnd:
@@ -89,6 +114,8 @@ public class PlayerAttackState : BasePlayerState {
     }
 
     public override void OnExit() {
-
+        _disposables.Dispose();
+        _context.SetNextAttack();
+        _attackPhaseNotifier.Dispose();
     }
 }

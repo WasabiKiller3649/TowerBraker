@@ -34,6 +34,7 @@ public class MainSceneInputReceiver : MonoBehaviour {
     private void OnDisable() {
         DisableAction(_moveAction);
         DisableAction(_attackAction);
+        DisableAction(_dodgeAction);
     }
 
     private bool TryGetInputAction(InputActionReference inputActionReference, out InputAction inputAction) {

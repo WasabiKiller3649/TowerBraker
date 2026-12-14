@@ -17,7 +17,7 @@ public class PlayerContext {
     public PlayerContext(PlayerInputProvider inputProvider, 
         [Key(PlayerKey.PlayerTransform)] Transform transform,
         PlayerCombat combat, RotateContext rotateContext,
-        MoveContext moveContext,
+        MoveContext moveContext, 
         IMoveApply moveApply, IRotateApply rotateApply) {
         _inputProvider = inputProvider;
         _transform = transform;

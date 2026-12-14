@@ -33,4 +33,22 @@ public class PlayerAnimator : MonoBehaviour {
         _currentAttackType = attackType;
         _animator.SetTrigger(_animatorParams.AttackTriggerName);
     }
+
+    public PlayerAttackAnimationState GetAttackAnimationState(PlayerAttack attackType) {
+        PlayerAttackAnimationState[] states = _animator.GetBehaviours<PlayerAttackAnimationState>();
+
+        if(states == null) {
+            Debug.LogError("Null!!!");
+            return null;
+        }
+
+        foreach (PlayerAttackAnimationState state in states) {
+            if(state.AttackType == attackType) {
+                state.Initialize();
+                return state;
+            }
+        }
+
+        return null;
+    }
 }

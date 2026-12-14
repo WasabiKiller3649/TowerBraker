@@ -590,6 +590,7 @@ GameObject:
   - component: {fileID: 501356224}
   - component: {fileID: 501356225}
   - component: {fileID: 501356226}
+  - component: {fileID: 501356227}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -692,6 +693,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ab003b67a5ef494599c403d308449ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackCaster
+--- !u!136 &501356227
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 501356220}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.64784193
+  m_Height: 3.6882029
+  m_Direction: 1
+  m_Center: {x: 0.00510478, y: 0.80483913, z: 0}
 --- !u!1 &724190209
 GameObject:
   m_ObjectHideFlags: 0
@@ -1188,6 +1212,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemy
   _health: 100
+  _isAttackTest: 1
+  _damage: 50
+  _attackInterval: 1
+  _attackRadius: 10
 --- !u!1 &1567991606
 GameObject:
   m_ObjectHideFlags: 0
