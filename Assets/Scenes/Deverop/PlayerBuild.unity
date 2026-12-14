@@ -1212,7 +1212,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemy
   _health: 100
-  _isAttackTest: 1
+  _isAttackTest: 0
   _damage: 50
   _attackInterval: 1
   _attackRadius: 10

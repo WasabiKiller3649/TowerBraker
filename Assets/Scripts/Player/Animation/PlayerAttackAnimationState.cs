@@ -53,27 +53,34 @@ public class PlayerAttackAnimationState : StateMachineBehaviour, IAttackPhaseNot
             return;
         }
 
+        float normalizedTime = stateInfo.normalizedTime;
+
         switch(_attackPhase) {
             case PlayerAttackPhase.Recovery:
-                if(stateInfo.normalizedTime >= _recoveryTime) {
+                if(normalizedTime >= _recoveryTime) {
                     _onReceptionAttack.OnNext(default);
                     _attackPhase = PlayerAttackPhase.AttackInputReception;
                 }
                 break;
             case PlayerAttackPhase.AttackInputReception:
-                if (stateInfo.normalizedTime >= _attackReceptionTime) {
+                if (normalizedTime >= _attackReceptionTime) {
                     _onReceptionMove.OnNext(default);
                     _attackPhase = PlayerAttackPhase.MoveInputReception;
                 }
                 break;
             case PlayerAttackPhase.MoveInputReception:
-                if (stateInfo.normalizedTime >= _moveReceptionTime) {
+                if (normalizedTime >= _moveReceptionTime) {
                     _onStateEnd.OnNext(default);
                     _attackPhase = PlayerAttackPhase.StateEnd;
                 }
                 break;
             case PlayerAttackPhase.StateEnd:
+                _onStateEnd.OnNext(default);
                 break;
+        }
+
+        if(normalizedTime >= _attackCastTime) {
+            _onAttackCast.OnNext(default);
         }
     }
 }

@@ -36,6 +36,7 @@ public class PlayerAttackState : BasePlayerState {
         _attackDataFactory = attackDataFactory;
         _inputBuffer = inputBuffer;
         _animator = animator;
+        Debug.Log("AttackStateCreate");
     }
 
     /// <summary>
@@ -60,21 +61,25 @@ public class PlayerAttackState : BasePlayerState {
     /// </summary>
     private void SubscribeNotifier() {
         _attackPhaseNotifier.OnAttackCast
+            .Take(1)
             .Subscribe(value => {
                 _context.Attack();
             }).AddTo(_disposables);
 
         _attackPhaseNotifier.OnReceptionAttack
+            .Take(1)
             .Subscribe(value => {
                 _attackPhase = PlayerAttackPhase.AttackInputReception;
             }).AddTo(_disposables);
 
         _attackPhaseNotifier.OnReceptionMove
+            .Take(1)
             .Subscribe(value => {
                 _attackPhase = PlayerAttackPhase.MoveInputReception;
             }).AddTo(_disposables);
 
         _attackPhaseNotifier.OnStateEnd
+            .Take(1)
             .Subscribe(value => {
                 Debug.Log("End");
                 _attackPhase = PlayerAttackPhase.StateEnd;
@@ -109,6 +114,7 @@ public class PlayerAttackState : BasePlayerState {
             case PlayerAttackPhase.StateEnd:
                 return _stateFactory.GetPlaeyrState(PlayerState.Idle);
         }
+        Debug.Log(_attackPhase);
 
         return this;
     }
