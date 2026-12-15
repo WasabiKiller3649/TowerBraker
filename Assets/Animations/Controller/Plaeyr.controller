@@ -93,24 +93,6 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!114 &-6901657085823906582
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8813b08a1e3ccee4782bde87458925b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackAnimationState
-  _attackType: 0
-  _attackCastTime: 0.096
-  _recoveryTime: 0.163
-  _attackReceptionTime: 0.385
-  _moveReceptionTime: 1
-  _stateEndTime: 0.9
 --- !u!1102 &-6368311494503007144
 AnimatorState:
   serializedVersion: 6
@@ -124,8 +106,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: -3973522876870358030}
   - {fileID: 5927020822117762504}
-  m_StateMachineBehaviours:
-  - {fileID: 4810690918553531452}
+  m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -153,8 +134,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: -7279474208089751778}
   - {fileID: 3849412567562880169}
-  m_StateMachineBehaviours:
-  - {fileID: -6901657085823906582}
+  m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -486,8 +466,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: -8465470931265343412}
   - {fileID: 6057548039576190250}
-  m_StateMachineBehaviours:
-  - {fileID: 5099062605072813333}
+  m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -533,42 +512,6 @@ BlendTree:
   m_UseAutomaticThresholds: 0
   m_NormalizedBlendValues: 0
   m_BlendType: 0
---- !u!114 &4810690918553531452
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8813b08a1e3ccee4782bde87458925b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackAnimationState
-  _attackType: 1
-  _attackCastTime: 0.155
-  _recoveryTime: 0.152
-  _attackReceptionTime: 0.473
-  _moveReceptionTime: 0.745
-  _stateEndTime: 0.9
---- !u!114 &5099062605072813333
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8813b08a1e3ccee4782bde87458925b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackAnimationState
-  _attackType: 2
-  _attackCastTime: 0.208
-  _recoveryTime: 0.298
-  _attackReceptionTime: 0.549
-  _moveReceptionTime: 0.717
-  _stateEndTime: 0.9
 --- !u!206 &5460807308363989921
 BlendTree:
   m_ObjectHideFlags: 1

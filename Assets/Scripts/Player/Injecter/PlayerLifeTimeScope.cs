@@ -14,6 +14,7 @@ public class PlayerLifeTimeScope : LifetimeScope {
     [SerializeField] private PlayerAnimator _playerAnimator = default;
     [SerializeField] private Transform _playerTransform = default;
     [SerializeField] private PlayerAttackCaster _attackCaster = default;
+    [SerializeField] private PlayerAnimationEventReceiver _animationEventReceiver = default;
 
     [Header("Reference")]
     [SerializeField] private PlayerParams _playerParams = default;
@@ -28,6 +29,7 @@ public class PlayerLifeTimeScope : LifetimeScope {
         builder.RegisterComponent(_characterController);
         builder.RegisterComponent(_playerAnimator);
         builder.RegisterComponent(_attackCaster);
+        builder.RegisterComponent(_animationEventReceiver);
         builder.RegisterComponent(_playerTransform)
             .Keyed(PlayerKey.PlayerTransform);
         builder.RegisterComponent(_cameraTransform)

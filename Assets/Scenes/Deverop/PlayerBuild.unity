@@ -590,7 +590,6 @@ GameObject:
   - component: {fileID: 501356224}
   - component: {fileID: 501356225}
   - component: {fileID: 501356226}
-  - component: {fileID: 501356227}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -693,29 +692,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ab003b67a5ef494599c403d308449ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackCaster
---- !u!136 &501356227
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 501356220}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.64784193
-  m_Height: 3.6882029
-  m_Direction: 1
-  m_Center: {x: 0.00510478, y: 0.80483913, z: 0}
 --- !u!1 &724190209
 GameObject:
   m_ObjectHideFlags: 0
@@ -1073,6 +1049,7 @@ MonoBehaviour:
   _playerAnimator: {fileID: 501356225}
   _playerTransform: {fileID: 501356221}
   _attackCaster: {fileID: 501356226}
+  _animationEventReceiver: {fileID: 1850442287}
   _playerParams: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
   _playerAttacks:
   - {fileID: 11400000, guid: 3a8239e77d97ca5449c7c85ed30e365c, type: 2}
@@ -1404,6 +1381,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1549762263890820, guid: d333e574c78741a478cde0da944a5e59, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1850442286}
+    - targetCorrespondingSourceObject: {fileID: 1549762263890820, guid: d333e574c78741a478cde0da944a5e59, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1850442287}
   m_SourcePrefab: {fileID: 100100000, guid: d333e574c78741a478cde0da944a5e59, type: 3}
 --- !u!4 &1850442285 stripped
 Transform:
@@ -1432,6 +1412,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1850442287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723993274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f36276d7635034b937f0b1154b703a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationEventReceiver
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

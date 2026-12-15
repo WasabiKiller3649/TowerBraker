@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour {
     /// <returns></returns>
     [Inject]
     public PlayerController Construct(PlayerStateMachine stateMachine, PlayerCombat combat,
-        PlayerAnimator animator, PlayerMovement movement, 
+        PlayerAnimator animator, PlayerMovement movement, PlayerAnimationEventReceiver animationEventReceiver,
         IVelocityProvider velocityProvider) {
 
         _stateMachine = stateMachine;
@@ -23,12 +23,14 @@ public class PlayerController : MonoBehaviour {
         _velocityProvider = velocityProvider;
         Debug.Log("Inject");
 
+        animationEventReceiver.OnAttackCast
+            .Subscribe(value => combat.Attack(value))
+            .AddTo(this);
         combat.OnAttacked.Subscribe(value => animator.SetPlayerAttack(value))
             .AddTo(this);
 
         return this;
     }
-    
 
     private void Update() {
         if(_stateMachine == null) {
