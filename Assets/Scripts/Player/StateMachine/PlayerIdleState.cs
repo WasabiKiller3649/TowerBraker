@@ -3,9 +3,6 @@
         : base(context, stateFactory) {
     }
 
-    public override void OnEnter() {
-        _context.ResetAttackType();
-    }
     protected override BasePlayerState OnStateUpdate(float deltaTime) {
         //移動入力があったらMove
         if(_context.ShouldMove) {

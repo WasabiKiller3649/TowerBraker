@@ -1055,6 +1055,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a8239e77d97ca5449c7c85ed30e365c, type: 2}
   - {fileID: 11400000, guid: f3dbb269503a07d4aa18d22f39edc5b7, type: 2}
   - {fileID: 11400000, guid: d6f3970dc63ac41429127b729a8b0516, type: 2}
+  _attackStepDatas:
+  - {fileID: 11400000, guid: 21eca5f59898e4f44b969685d9e049d4, type: 2}
+  - {fileID: 11400000, guid: 9a87901dd04fb824bad3c49a68a8db0c, type: 2}
+  - {fileID: 11400000, guid: 5bc43145fc0b20c4d8399d0c2ab85624, type: 2}
   _inputBufferDatas:
   - {fileID: 11400000, guid: abadbefd3a239ee4495485e6c3006fb6, type: 2}
   - {fileID: 11400000, guid: b9670b6f356f65145b08a75efaa2d0a9, type: 2}

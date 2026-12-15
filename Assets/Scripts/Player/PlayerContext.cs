@@ -12,7 +12,7 @@ public class PlayerContext {
     private readonly RotateContext _rotateContext = default;
     private readonly IMoveApply _moveApply = default;
     private readonly IRotateApply _rotateApply = default;
-    private PlayerAttack _currentAttackCombo = PlayerAttack.Attack1;
+    //private PlayerAttack _currentAttackCombo = PlayerAttack.Attack1;
 
     public PlayerContext(PlayerInputProvider inputProvider, 
         [Key(PlayerKey.PlayerTransform)] Transform transform,
@@ -32,26 +32,19 @@ public class PlayerContext {
     public Vector2 MoveInput => _inputProvider.ExitsMoveInput(out Vector2 moveInput) ? moveInput : Vector2.zero;
     public bool ShouldMove => MoveInput.sqrMagnitude > PlayerConstants.MOVE_INPUT_THRESHOLD;
     public Quaternion Rotation => _transform.rotation;
-    public PlayerAttack CurrentAttack => _currentAttackCombo;
+    //public PlayerAttack CurrentAttack => _currentAttackCombo;
     public bool ShouldDodge => _inputProvider.ExitsDodgeInput();
     public Vector3 Forward => _transform.forward;
 
-    public void Attack() {
-        _combat.Attack(_currentAttackCombo);
+    public void Attack(PlayerAttack attackType) {
+        _combat.Attack(attackType);
     }
 
     /// <summary>
     /// 攻撃コンボを次の段階に進める
     /// </summary>
     public void SetNextAttack() {
-        _currentAttackCombo = _combat.GetNextAttack(_currentAttackCombo);
-    }
-
-    /// <summary>
-    /// AttackTypeをAttack1に戻す
-    /// </summary>
-    public void ResetAttackType() {
-        _currentAttackCombo = PlayerAttack.Attack1;
+        //_currentAttackCombo = _combat.GetNextAttack(_currentAttackCombo);
     }
 
     /// <summary>

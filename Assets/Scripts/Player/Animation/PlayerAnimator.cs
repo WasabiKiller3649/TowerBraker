@@ -37,18 +37,36 @@ public class PlayerAnimator : MonoBehaviour {
     public PlayerAttackAnimationState GetAttackAnimationState(PlayerAttack attackType) {
         PlayerAttackAnimationState[] states = _animator.GetBehaviours<PlayerAttackAnimationState>();
 
-        if(states == null) {
+        if (states == null) {
             Debug.LogError("Null!!!");
             return null;
         }
 
         foreach (PlayerAttackAnimationState state in states) {
-            if(state.AttackType == attackType) {
+            if (state.AttackType == attackType) {
                 state.Initialize();
                 return state;
             }
         }
 
         return null;
+    }
+
+    public bool IsInTransition(int layerIndex = 0) {
+        return _animator.IsInTransition(layerIndex);
+    }
+
+    public bool CompareState(int stateHash) {
+        AnimatorStateInfo stateInfo = GetStateInfo();
+
+        return stateInfo.shortNameHash == stateHash;
+    }
+
+    public AnimatorStateInfo GetAnimatorStateInfo() {
+        return _animator.GetCurrentAnimatorStateInfo(0);
+    }
+
+    private AnimatorStateInfo GetStateInfo () {
+        return _animator.GetCurrentAnimatorStateInfo(0);
     }
 }

@@ -33,7 +33,6 @@ public class PlayerInputProvider {
     /// <summary>
     /// 攻撃の入力がある
     /// </summary>
-    /// <returns></returns>
     public bool ExitsAttackInput() {
         return _inputBuffer.CanUseInput(PlayerInput.Attack);
     }

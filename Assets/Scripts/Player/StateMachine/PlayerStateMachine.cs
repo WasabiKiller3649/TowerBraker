@@ -9,9 +9,9 @@ public class PlayerStateMachine {
 
     public void OnUpdate(float deltaTime) {
         BasePlayerState nextState = _currentState.OnUpdate(deltaTime);
-        //Debug.Log("Current" + _currentState);
+        Debug.Log("Current" + _currentState);
 
-        if(nextState != _currentState) {
+        if (nextState != _currentState) {
             _currentState.OnExit();
             nextState.OnEnter();
             _currentState = nextState;

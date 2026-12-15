@@ -2,11 +2,6 @@
 using R3;
 
 public class PlayerAttackState : BasePlayerState {
-    /// <summary>
-    /// Stateが始まった時間
-    /// この時間を基準に時間を測る
-    /// </summary>
-    private float _stateStartTime = 0.0f;
 
     /// <summary>
     /// 現在のAttackDataを格納する
@@ -21,22 +16,36 @@ public class PlayerAttackState : BasePlayerState {
     /// </summary>
     private IAttackPhaseNotifier _attackPhaseNotifier = default;
 
-    private readonly PlayerAttackDataFactory _attackDataFactory = default;
     private readonly InputBuffer _inputBuffer = default;
-    private readonly PlayerAnimator _animator = default;
     private readonly CompositeDisposable _disposables = default;
+
+    // New
+    private PlayerAttack _currentAttack = default;
     private PlayerAttackPhase _attackPhase = PlayerAttackPhase.Recovery;
+    private AttackStepData _stepData = default;
+    private readonly PlayerAnimator _animator = default;
+    private readonly PlayerAttackDataFactory _attackDataFactory = default;
+    private bool _shouldNextCombo = false;
 
-    public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAttackDataFactory attackDataFactory, InputBuffer inputBuffer,
-        PlayerAnimator animator)
+    //public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory,
+    //    PlayerAttackDataFactory attackDataFactory, InputBuffer inputBuffer,
+    //    PlayerAnimator animator)
+    //    : base(context, stateFactory) {
+    //    _disposables = new CompositeDisposable();
+
+    //    _attackDataFactory = attackDataFactory;
+    //    _inputBuffer = inputBuffer;
+    //    _animator = animator;
+    //    Debug.Log("AttackStateCreate");
+    //}
+
+    public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory, 
+        PlayerAttackDataFactory attackDataFactory, PlayerAnimator animator, 
+        InputBuffer inputBuffer)
         : base(context, stateFactory) {
-        _disposables = new CompositeDisposable();
-
         _attackDataFactory = attackDataFactory;
-        _inputBuffer = inputBuffer;
         _animator = animator;
-        Debug.Log("AttackStateCreate");
+        _inputBuffer = inputBuffer;
     }
 
     /// <summary>
@@ -44,46 +53,10 @@ public class PlayerAttackState : BasePlayerState {
     /// 攻撃後、CurrentAttackを次のコンボにセットしする
     /// </summary>
     public override void OnEnter() {
-        PlayerAttack attackType = _context.CurrentAttack;
-        _attackPhaseNotifier = _animator.GetAttackAnimationState(attackType);
-        _animator.SetPlayerAttack(attackType);
-        Debug.Log("CurrentConbo" + _context.CurrentAttack);
+        //_inputBuffer.ClearBuffer(PlayerInput.Attack);
 
-        _inputBuffer.ClearBuffer(PlayerInput.Attack);
-
-        SubscribeNotifier();
-
-        _stateStartTime = Time.time;
-    }
-
-    /// <summary>
-    /// AttackPhaseが変わるタイミングを取得し購読
-    /// </summary>
-    private void SubscribeNotifier() {
-        _attackPhaseNotifier.OnAttackCast
-            .Take(1)
-            .Subscribe(value => {
-                _context.Attack();
-            }).AddTo(_disposables);
-
-        _attackPhaseNotifier.OnReceptionAttack
-            .Take(1)
-            .Subscribe(value => {
-                _attackPhase = PlayerAttackPhase.AttackInputReception;
-            }).AddTo(_disposables);
-
-        _attackPhaseNotifier.OnReceptionMove
-            .Take(1)
-            .Subscribe(value => {
-                _attackPhase = PlayerAttackPhase.MoveInputReception;
-            }).AddTo(_disposables);
-
-        _attackPhaseNotifier.OnStateEnd
-            .Take(1)
-            .Subscribe(value => {
-                Debug.Log("End");
-                _attackPhase = PlayerAttackPhase.StateEnd;
-            }).AddTo(_disposables);
+        // New
+        StartAttack(PlayerAttack.Attack1);
     }
 
     /// <summary>
@@ -94,28 +67,47 @@ public class PlayerAttackState : BasePlayerState {
     /// </summary>
     /// <returns></returns>
     protected override BasePlayerState OnStateUpdate(float deltaTime) {
-        switch(_attackPhase) {
-            case PlayerAttackPhase.Recovery:
-                break;
-            case PlayerAttackPhase.AttackInputReception:
-                if(_context.ShouldAttack) {
-                    return _stateFactory.GetPlaeyrState(PlayerState.Attack);
-                }
-                break;
-            case PlayerAttackPhase.MoveInputReception:
-                if (_context.ShouldAttack) {
-                    return _stateFactory.GetPlaeyrState(PlayerState.Attack);
-                }
+        // New 
 
-                if(_context.ShouldMove) {
-                    return _stateFactory.GetPlaeyrState(PlayerState.Move);
-                }
-                break;
-            case PlayerAttackPhase.StateEnd:
-                return _stateFactory.GetPlaeyrState(PlayerState.Idle);
+        AnimatorStateInfo stateInfo = _animator.GetAnimatorStateInfo();
+
+        // Transition中、別AnimationStateは判定しない
+        if (_animator.IsInTransition() || (stateInfo.shortNameHash != _stepData.StateHash)) {
+            return this;
         }
-        Debug.Log(_attackPhase);
 
+        float normalizedTime = stateInfo.normalizedTime;
+
+        // コンボ入力の受付
+        if(!_shouldNextCombo &&
+            normalizedTime >= _stepData.CombStart && _stepData.CombEnd >= normalizedTime &&
+            _context.ShouldAttack) {
+            _shouldNextCombo = true;
+        }
+
+        // AttackPhaseの更新
+        UpdateAttackPhase(normalizedTime);
+
+        if(_stepData.ActiveEnd >= normalizedTime && normalizedTime >= _stepData.ActiveStart) {
+            _context.Attack(_currentAttack);
+        }
+
+        // 回避キャンセルの確認
+        if(normalizedTime >= _stepData.CancelStart && _context.ShouldDodge) {
+            return _stateFactory.GetPlaeyrState(PlayerState.Dodge);
+        } 
+
+        // 再生終了時処理
+        if(normalizedTime >= 1.0f ) {
+            // 次のコンボへ
+            if(_shouldNextCombo && _stepData.ShouldNext(out AttackStepData stepData)) {
+                StartAttack(PlayerAttack.Attack1);
+            }
+            else { // AttackState終了
+                return _stateFactory.GetPlaeyrState(PlayerState.Idle);
+            }
+        }
+        Debug.Log("Phase" + _attackPhase);
         return this;
     }
 
@@ -123,5 +115,24 @@ public class PlayerAttackState : BasePlayerState {
         _disposables.Dispose();
         _context.SetNextAttack();
         _attackPhaseNotifier.Dispose();
+    }
+
+    /// <summary>
+    /// Animationの再生、攻撃データの差し替え
+    /// </summary>
+    private void StartAttack(PlayerAttack attackType) {
+        _stepData = _attackDataFactory.GetAttackStepData(attackType);
+        _currentAttack = attackType;
+        _animator.SetPlayerAttack(attackType);
+        _inputBuffer.ClearBuffer(PlayerInput.Attack);
+    }
+
+    private void UpdateAttackPhase(float normalizedTime) {
+        PlayerAttackPhase nextPhase =
+            normalizedTime < _stepData.CancelStart ? PlayerAttackPhase.MoveInputReception : _attackPhase;
+
+        if(nextPhase == _attackPhase) {
+            return;
+        }
     }
 }
