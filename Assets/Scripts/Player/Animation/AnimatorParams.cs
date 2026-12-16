@@ -23,13 +23,23 @@ public class AnimatorParams : ScriptableObject {
     public string AttackTriggerName => _attackTriggerName;
     public string AnimatorAttackTypeName => _aniamtorAttackTypeName;
 
-    public int AnimatorAttackType(PlayerAttack attackType) {
-        foreach(AttackTypePare typePare in _attackTypeParams) {
-            if(typePare.AttackType == attackType) {
-                return typePare.ParameterNum;
+    /// <summary>
+    /// <para>コンボ段階に対応するAnimatorの攻撃種別パラメーター値を探します。</para>
+    /// </summary>
+    /// <param name="attackType">コンボ段階。</param>
+    /// <param name="parameterNum">対応するパラメーター値。見つからない場合は0。</param>
+    /// <returns>見つかった場合は true。</returns>
+    public bool TryGetAnimatorAttackType(PlayerAttack attackType, out int parameterNum) {
+        if (_attackTypeParams != null) {
+            foreach (AttackTypePare attackTypePair in _attackTypeParams) {
+                if (attackTypePair.AttackType == attackType) {
+                    parameterNum = attackTypePair.ParameterNum;
+                    return true;
+                }
             }
         }
 
-        throw new System.ArgumentException("Invalid attack type");
+        parameterNum = 0;
+        return false;
     }
 }

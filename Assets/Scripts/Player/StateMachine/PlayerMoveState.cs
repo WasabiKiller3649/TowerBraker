@@ -19,13 +19,13 @@ public class PlayerMoveState : BasePlayerState {
         _rotateContext.AddRotation(_movement.GetRotation(deltaTime, _context.Rotation));
 
         if (_context.ShouldAttack) {
-            return _stateFactory.GetPlaeyrState(PlayerState.Attack);
+            return _stateFactory.GetPlayerState(PlayerState.Attack);
         }
         if(!_context.ShouldMove) {
-            return _stateFactory.GetPlaeyrState(PlayerState.Idle);
+            return _stateFactory.GetPlayerState(PlayerState.Idle);
         }
         if(_context.ShouldDodge) {
-            return _stateFactory.GetPlaeyrState(PlayerState.Dodge);
+            return _stateFactory.GetPlayerState(PlayerState.Dodge);
         }
 
         return this;

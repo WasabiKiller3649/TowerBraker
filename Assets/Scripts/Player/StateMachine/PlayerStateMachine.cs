@@ -4,7 +4,7 @@ public class PlayerStateMachine {
     private BasePlayerState _currentState = default;
 
     public PlayerStateMachine(PlayerStateFactory factory) {
-        _currentState = factory.GetPlaeyrState(PlayerState.Idle);
+        _currentState = factory.GetPlayerState(PlayerState.Idle);
     }
 
     public void OnUpdate(float deltaTime) {

@@ -6,16 +6,16 @@
     protected override BasePlayerState OnStateUpdate(float deltaTime) {
         //移動入力があったらMove
         if(_context.ShouldMove) {
-            return _stateFactory.GetPlaeyrState(PlayerState.Move);
+            return _stateFactory.GetPlayerState(PlayerState.Move);
         }
 
         //攻撃入力があったらAttack
         if(_context.ShouldAttack) {
-            return _stateFactory.GetPlaeyrState(PlayerState.Attack);
+            return _stateFactory.GetPlayerState(PlayerState.Attack);
         }
 
         if(_context.ShouldDodge) {
-            return _stateFactory.GetPlaeyrState(PlayerState.Dodge);
+            return _stateFactory.GetPlayerState(PlayerState.Dodge);
         }
 
         return this;

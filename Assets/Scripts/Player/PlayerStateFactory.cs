@@ -8,7 +8,7 @@ public class PlayerStateFactory {
         _objectResolver = objectResolver;
     }
 
-    public BasePlayerState GetPlaeyrState(PlayerState state) {
+    public BasePlayerState GetPlayerState(PlayerState state) {
         switch(state) {
             case PlayerState.Idle:
                 return _objectResolver.Resolve<PlayerIdleState>();
