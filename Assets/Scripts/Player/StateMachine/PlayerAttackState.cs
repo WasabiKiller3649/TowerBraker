@@ -17,7 +17,6 @@ public class PlayerAttackState : BasePlayerState {
     private IAttackPhaseNotifier _attackPhaseNotifier = default;
 
     private readonly InputBuffer _inputBuffer = default;
-    private readonly CompositeDisposable _disposables = default;
 
     // New
     private PlayerAttack _currentAttack = default;
@@ -77,10 +76,8 @@ public class PlayerAttackState : BasePlayerState {
         }
 
         float normalizedTime = stateInfo.normalizedTime;
-
         // コンボ入力の受付
-        if(!_shouldNextCombo &&
-            normalizedTime >= _stepData.CombStart && _stepData.CombEnd >= normalizedTime &&
+        if(_stepData.CombEnd >= normalizedTime && normalizedTime >= _stepData.CombStart &&
             _context.ShouldAttack) {
             _shouldNextCombo = true;
         }
@@ -88,7 +85,7 @@ public class PlayerAttackState : BasePlayerState {
         // AttackPhaseの更新
         UpdateAttackPhase(normalizedTime);
 
-        if(_stepData.ActiveEnd >= normalizedTime && normalizedTime >= _stepData.ActiveStart) {
+        if(_stepData.ActiveEnd >= normalizedTime && normalizedTime >= _stepData.ActiveStart ) {
             _context.Attack(_currentAttack);
         }
 
@@ -97,10 +94,16 @@ public class PlayerAttackState : BasePlayerState {
             return _stateFactory.GetPlaeyrState(PlayerState.Dodge);
         } 
 
+        if(normalizedTime >= _stepData.ComboTransitionTime && 
+            _shouldNextCombo && _stepData.ShouldNext(out AttackStepData stepData)) {
+            StartAttack(PlayerAttack.Attack1);
+            return this;
+        } 
+
         // 再生終了時処理
-        if(normalizedTime >= 1.0f ) {
+        if(normalizedTime >= _stepData.StateEndTime ) {
             // 次のコンボへ
-            if(_shouldNextCombo && _stepData.ShouldNext(out AttackStepData stepData)) {
+            if(_shouldNextCombo && _stepData.ShouldNext(out stepData)) {
                 StartAttack(PlayerAttack.Attack1);
             }
             else { // AttackState終了
@@ -112,9 +115,7 @@ public class PlayerAttackState : BasePlayerState {
     }
 
     public override void OnExit() {
-        _disposables.Dispose();
         _context.SetNextAttack();
-        _attackPhaseNotifier.Dispose();
     }
 
     /// <summary>

@@ -18,6 +18,8 @@ MonoBehaviour:
   _comboStart: 0.5
   _comboEnd: 0.85
   _cancelStart: 0.7
+  _stateEndTime: 0
+  _comboTransitionTime: 0
   _attackType: 1
   _attackCastRadius: 0
   _attackCastDistance: 0

@@ -26,8 +26,6 @@ public class PlayerController : MonoBehaviour {
         animationEventReceiver.OnAttackCast
             .Subscribe(value => combat.Attack(value))
             .AddTo(this);
-        combat.OnAttacked.Subscribe(value => animator.SetPlayerAttack(value))
-            .AddTo(this);
 
         return this;
     }
