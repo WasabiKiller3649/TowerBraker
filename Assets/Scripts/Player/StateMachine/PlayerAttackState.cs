@@ -142,6 +142,7 @@ public sealed class PlayerAttackState : BasePlayerState
         _currentAttack = attackStepData.AttackType;
         _animator.SetPlayerAttack(_currentAttack);
         _inputBuffer.ClearBuffer(PlayerInput.Attack);
+        _shouldNextCombo = false;
     }
 
     /// <summary>
