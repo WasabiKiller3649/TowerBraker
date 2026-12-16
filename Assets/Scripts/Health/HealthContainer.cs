@@ -1,7 +1,7 @@
 using R3;
 using System;
 
-public class HealthContainer : IDisposable
+public class HealthContainer : IDisposable, IHealthModel
 {
     public ReadOnlyReactiveProperty<float> Health => _health;
     public Observable<Unit> OnDead => _onDead;

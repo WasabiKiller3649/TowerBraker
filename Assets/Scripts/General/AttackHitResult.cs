@@ -13,9 +13,9 @@ public enum AttackHitResult {
     Hit,
 
     /// <summary>
-    /// ガードされた
+    /// すでに死んでいる
     /// </summary>
-    Guarded,
+    Dead,
 
     /// <summary>
     /// 殺した

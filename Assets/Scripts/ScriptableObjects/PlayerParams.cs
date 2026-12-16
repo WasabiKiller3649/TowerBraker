@@ -12,10 +12,14 @@ public class PlayerParams : ScriptableObject {
     [SerializeField] private Ease _dodgeEase = default;
     [SerializeField] private float _dodgeMoveDistance = 0.0f;
 
+    [Header("Health")]
+    [SerializeField] private float _initialHealth = 0.0f;
+
 
     public float MoveSpeed => _moveSpeed;
     public float RotateDamp => _rotateDamp;
     public float DodgeTime => _dodgeTime;
     public float DodgeMoveDistance => _dodgeMoveDistance;
+    public float InitialHealth => _initialHealth;
     public Ease DodgeEase => _dodgeEase;
 }
