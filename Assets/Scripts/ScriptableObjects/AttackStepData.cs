@@ -61,5 +61,5 @@ public class AttackStepData : ScriptableObject {
     public float AttackCastRadius => _attackCastRadius;
     public float AttackCastDistance => _attackCastDistance;
     public float StateEndTime => _stateEndTime;
-    public float ComboTransitionTime => _comboTransitionTime;
+    public float ComboTransitionTime => _comboTransitionTime * StateEndTime;
 }
