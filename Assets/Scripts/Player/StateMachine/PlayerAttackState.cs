@@ -7,6 +7,10 @@ using UnityEngine;
 /// </summary>
 public sealed class PlayerAttackState : BasePlayerState
 {
+    // Animatorが攻撃ステートへ入るまでの待機上限（秒）。超えたらIdleへフォールバックする。
+    private const float ATTACK_STATE_ENTRY_TIMEOUT = 2.0f;
+    private const string ATTACK_STATE_TAG = "Attacks";
+
     private readonly InputBuffer _inputBuffer;
     private readonly PlayerAnimator _animator;
     private readonly PlayerAttackDataFactory _attackDataFactory;
@@ -16,6 +20,12 @@ public sealed class PlayerAttackState : BasePlayerState
     private PlayerAttackPhase _attackPhase = PlayerAttackPhase.Recovery;
     private AttackStepData _stepData;
     private bool _shouldNextCombo;
+
+    // 現在の攻撃ステップに対応するAnimatorステートへの入場状況。
+    private bool _hasEnteredAttackState;
+
+    // 攻撃ステートへの入場を待機している時間。
+    private float _attackStateEntryWaitTime;
 
     /// <summary>
     /// <para>状態が参照する依存関係を指定して初期化します。</para>
@@ -55,6 +65,7 @@ public sealed class PlayerAttackState : BasePlayerState
 
     /// <summary>
     /// <para>攻撃アニメーションの再生位置に応じて、判定、コンボ受付、遷移を行います。</para>
+    /// <para>Animatorとの同期が失われた場合は、Idleへフォールバックします。</para>
     /// </summary>
     /// <param name="deltaTime">前回の更新からの経過時間（秒）。</param>
     /// <returns>次に遷移する状態。遷移しない場合はこの状態自身を返します。</returns>
@@ -66,9 +77,64 @@ public sealed class PlayerAttackState : BasePlayerState
         }
 
         AnimatorStateInfo stateInfo = _animator.GetAnimatorStateInfo();
+        bool isCurrentStepState = stateInfo.shortNameHash == _stepData.StateHash;
+        bool isInTransition = _animator.IsInTransition();
 
-        // 遷移中や別のアニメーションステートでは判定しない。
-        if (_animator.IsInTransition() || stateInfo.shortNameHash != _stepData.StateHash)
+        // 遷移先が攻撃ステートかどうかを確認する。
+        AnimatorStateInfo nextStateInfo = isInTransition
+            ? _animator.GetNextAnimatorStateInfo()
+            : default;
+
+        bool isNextAttackState = isInTransition
+            && nextStateInfo.IsTag(ATTACK_STATE_TAG);
+
+        // 現在の攻撃ステップにまだ入っていない場合は、Animatorの遷移を待つ。
+        // スクリプト側のコンボ遷移がAnimator側より早いため、次段開始後しばらくは
+        // Animatorが前段のままという期間が正常に存在する。
+        if (!_hasEnteredAttackState)
+        {
+            if (isCurrentStepState)
+            {
+                _hasEnteredAttackState = true;
+            }
+            else
+            {
+                // Animatorが攻撃ステートへ入らない場合の脱出条件。
+                if (!float.IsNaN(deltaTime) && !float.IsInfinity(deltaTime)
+                    && deltaTime > 0.0f)
+                {
+                    _attackStateEntryWaitTime += deltaTime;
+                }
+
+                if (_attackStateEntryWaitTime >= ATTACK_STATE_ENTRY_TIMEOUT)
+                {
+                    return _stateFactory.GetPlayerState(PlayerState.Idle);
+                }
+
+                return this;
+            }
+        }
+
+        // 攻撃ステートからLocomotionなどへ遷移する場合は、遷移中でも脱出する。
+        // ここで待つと、遷移完了後に終了判定へ到達できずAttackStateに残留する。
+        if (isInTransition && !isNextAttackState)
+        {
+            return _stateFactory.GetPlayerState(PlayerState.Idle);
+        }
+
+        // コンボ段階の切り替え中は、次の攻撃ステートへの遷移を待つ。
+        if (!isCurrentStepState)
+        {
+            if (!isNextAttackState)
+            {
+                return _stateFactory.GetPlayerState(PlayerState.Idle);
+            }
+
+            return this;
+        }
+
+        // 攻撃ステート間の遷移中は、既存の攻撃処理を行わない。
+        if (isInTransition)
         {
             return this;
         }
@@ -128,6 +194,7 @@ public sealed class PlayerAttackState : BasePlayerState
 
     /// <summary>
     /// <para>指定した攻撃ステップのアニメーションを再生し、攻撃データを差し替えます。</para>
+    /// <para>新しいステップへのAnimatorの入場確認も最初から行います。</para>
     /// </summary>
     /// <param name="attackStepData">開始する攻撃ステップ。nullの場合は何もしません。</param>
     private void StartAttack(AttackStepData attackStepData)
@@ -143,6 +210,8 @@ public sealed class PlayerAttackState : BasePlayerState
         _animator.SetPlayerAttack(_currentAttack);
         _inputBuffer.ClearBuffer(PlayerInput.Attack);
         _shouldNextCombo = false;
+        _hasEnteredAttackState = false;
+        _attackStateEntryWaitTime = 0.0f;
     }
 
     /// <summary>

@@ -225,4 +225,17 @@ public sealed class PlayerAnimator : MonoBehaviour
     {
         return _animator != null ? _animator.GetCurrentAnimatorStateInfo(0) : default;
     }
+
+    /// <summary>
+    /// <para>指定したレイヤーの遷移先ステート情報を取得します。</para>
+    /// <para>Animatorが未設定、または遷移中でない場合は既定値を返します。</para>
+    /// </summary>
+    /// <param name="layerIndex">確認するレイヤーの番号。</param>
+    /// <returns>遷移先のステート情報。取得できない場合は既定値です。</returns>
+    public AnimatorStateInfo GetNextAnimatorStateInfo(int layerIndex = 0)
+    {
+        return _animator != null && _animator.IsInTransition(layerIndex)
+            ? _animator.GetNextAnimatorStateInfo(layerIndex)
+            : default;
+    }
 }
