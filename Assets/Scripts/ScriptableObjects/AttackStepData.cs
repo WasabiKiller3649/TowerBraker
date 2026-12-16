@@ -14,10 +14,15 @@ public class AttackStepData : ScriptableObject {
     private float _comboEnd = 0.85f;   
     [SerializeField, Range(0.0f, 1.0f), Tooltip("回避などでキャンセル可能")]
     private float _cancelStart = 0.70f;
-    [SerializeField, Range(0.0f, 1.0f), Tooltip("AttackState終了の時間")] 
-    private float _stateEndTime = 0.0f;
     [SerializeField, Range(0.0f, 1.0f), Tooltip("次のコンボに遷移する時間")]
     private float _comboTransitionTime = 0.0f;
+
+    /// <summary>
+    /// この値をAnimation終了時間と見なすため、入力受付判定などの時間を
+    /// 外部公開する際に、この値を掛けて渡す
+    /// </summary>
+    [SerializeField, Range(0.0f, 1.0f), Tooltip("AttackState終了の時間")] 
+    private float _stateEndTime = 0.0f;
 
     [Header("AttackData")]
     [SerializeField] private PlayerAttack _attackType = PlayerAttack.Attack1;

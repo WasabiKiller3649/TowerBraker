@@ -2,25 +2,12 @@
 using R3;
 
 public class PlayerAttackState : BasePlayerState {
-
-    /// <summary>
-    /// 現在のAttackDataを格納する
-    /// ダメージ、
-    /// 硬直時間、攻撃入力受付時間、移動受付時間、State終了時間
-    /// などを参照する
-    /// </summary>
-    //private PlayerAttackData _attackData = default;
-
-    /// <summary>
-    /// 攻撃判定を出すタイミングや、攻撃入力受付のタイミングなどを通知する
-    /// </summary>
-    private IAttackPhaseNotifier _attackPhaseNotifier = default;
-
     private readonly InputBuffer _inputBuffer = default;
 
     // New
     private PlayerAttack _currentAttack = default;
     private PlayerAttackPhase _attackPhase = PlayerAttackPhase.Recovery;
+    private AttackStepData _firstAttack = default;
     private AttackStepData _stepData = default;
     private readonly PlayerAnimator _animator = default;
     private readonly PlayerAttackDataFactory _attackDataFactory = default;
@@ -40,11 +27,12 @@ public class PlayerAttackState : BasePlayerState {
 
     public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory, 
         PlayerAttackDataFactory attackDataFactory, PlayerAnimator animator, 
-        InputBuffer inputBuffer)
+        InputBuffer inputBuffer, AttackStepData firstAttack)
         : base(context, stateFactory) {
         _attackDataFactory = attackDataFactory;
         _animator = animator;
         _inputBuffer = inputBuffer;
+        _firstAttack = firstAttack;
     }
 
     /// <summary>
@@ -55,7 +43,7 @@ public class PlayerAttackState : BasePlayerState {
         //_inputBuffer.ClearBuffer(PlayerInput.Attack);
 
         // New
-        StartAttack(PlayerAttack.Attack1);
+        StartAttack(_firstAttack);
     }
 
     /// <summary>
@@ -96,7 +84,7 @@ public class PlayerAttackState : BasePlayerState {
 
         if(normalizedTime >= _stepData.ComboTransitionTime && 
             _shouldNextCombo && _stepData.ShouldNext(out AttackStepData stepData)) {
-            StartAttack(PlayerAttack.Attack1);
+            StartAttack(stepData);
             return this;
         } 
 
@@ -104,7 +92,7 @@ public class PlayerAttackState : BasePlayerState {
         if(normalizedTime >= _stepData.StateEndTime ) {
             // 次のコンボへ
             if(_shouldNextCombo && _stepData.ShouldNext(out stepData)) {
-                StartAttack(PlayerAttack.Attack1);
+                StartAttack(stepData);
             }
             else { // AttackState終了
                 return _stateFactory.GetPlaeyrState(PlayerState.Idle);
@@ -121,10 +109,10 @@ public class PlayerAttackState : BasePlayerState {
     /// <summary>
     /// Animationの再生、攻撃データの差し替え
     /// </summary>
-    private void StartAttack(PlayerAttack attackType) {
-        _stepData = _attackDataFactory.GetAttackStepData(attackType);
-        _currentAttack = attackType;
-        _animator.SetPlayerAttack(attackType);
+    private void StartAttack(AttackStepData attackStepData) {
+        _stepData = attackStepData;
+        _currentAttack = attackStepData.AttackType;
+        _animator.SetPlayerAttack(_currentAttack);
         _inputBuffer.ClearBuffer(PlayerInput.Attack);
     }
 
@@ -135,5 +123,7 @@ public class PlayerAttackState : BasePlayerState {
         if(nextPhase == _attackPhase) {
             return;
         }
+
+        _attackPhase = nextPhase;
     }
 }
