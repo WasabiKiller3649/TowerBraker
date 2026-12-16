@@ -196,4 +196,33 @@ public sealed class PlayerAnimator : MonoBehaviour
         Debug.LogError($"攻撃種別 {attackType} に対応するPlayerAttackAnimationStateがありません。", this);
         return null;
     }
+
+    /// <summary>
+    /// <para>指定したレイヤーがアニメーション遷移中かどうかを取得します。</para>
+    /// </summary>
+    /// <param name="layerIndex">確認するレイヤーの番号。</param>
+    /// <returns>遷移中の場合は true。Animator未設定の場合は false です。</returns>
+    public bool IsInTransition(int layerIndex = 0)
+    {
+        return _animator != null && _animator.IsInTransition(layerIndex);
+    }
+
+    /// <summary>
+    /// <para>現在のステートが指定したハッシュと一致するかどうかを取得します。</para>
+    /// </summary>
+    /// <param name="stateHash">比較するステート名のハッシュ。</param>
+    /// <returns>一致する場合は true。Animator未設定の場合は false です。</returns>
+    public bool CompareState(int stateHash)
+    {
+        return _animator != null && GetAnimatorStateInfo().shortNameHash == stateHash;
+    }
+
+    /// <summary>
+    /// <para>レイヤー0の現在のステート情報を取得します。</para>
+    /// </summary>
+    /// <returns>現在のステート情報。Animator未設定の場合は既定値です。</returns>
+    public AnimatorStateInfo GetAnimatorStateInfo()
+    {
+        return _animator != null ? _animator.GetCurrentAnimatorStateInfo(0) : default;
+    }
 }

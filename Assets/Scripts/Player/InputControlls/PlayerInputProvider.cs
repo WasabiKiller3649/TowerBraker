@@ -97,6 +97,34 @@ public sealed class PlayerInputProvider
     }
 
     /// <summary>
+    /// <para>バッファ内に攻撃入力があるかどうかを取得します。<see cref="ExistsAttackInput"/> と同じです。</para>
+    /// </summary>
+    /// <returns>攻撃入力が有効な場合は true。</returns>
+    public bool ExitsAttackInput()
+    {
+        return ExistsAttackInput();
+    }
+
+    /// <summary>
+    /// <para>バッファ内の移動入力を取得します。<see cref="ExistsMoveInput"/> と同じです。</para>
+    /// </summary>
+    /// <param name="moveInput">有効な移動入力。無い場合は零ベクトル。</param>
+    /// <returns>移動入力が有効な場合は true。</returns>
+    public bool ExitsMoveInput(out Vector2 moveInput)
+    {
+        return ExistsMoveInput(out moveInput);
+    }
+
+    /// <summary>
+    /// <para>バッファ内に回避入力があるかどうかを取得します。<see cref="ExistsDodgeInput"/> と同じです。</para>
+    /// </summary>
+    /// <returns>回避入力が有効な場合は true。</returns>
+    public bool ExitsDodgeInput()
+    {
+        return ExistsDodgeInput();
+    }
+
+    /// <summary>
     /// <para>現在の移動入力から回避方向を取得します。</para>
     /// </summary>
     /// <param name="direction">回避方向。入力が小さい場合は零ベクトルです。</param>

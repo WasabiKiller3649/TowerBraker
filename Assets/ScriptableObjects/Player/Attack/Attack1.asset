@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79d1ea3063ccfd84694c8ad00944eee8, type: 3}
+  m_Name: Attack1
+  m_EditorClassIdentifier: Assembly-CSharp::AttackStepData
+  _stateName: RightHand@Attack04
+  _activeStart: 0.25
+  _activeEnd: 0.45
+  _comboStart: 0.5
+  _comboEnd: 0.85
+  _cancelStart: 0.7
+  _comboTransitionTime: 0.4737395
+  _stateEndTime: 0.719
+  _attackType: 0
+  _attackCastRadius: 3
+  _attackCastDistance: 3
+  _attackDamage: 5
+  _next: {fileID: 11400000, guid: 9a87901dd04fb824bad3c49a68a8db0c, type: 2}

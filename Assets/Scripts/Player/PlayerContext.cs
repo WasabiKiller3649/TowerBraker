@@ -97,6 +97,15 @@ public sealed class PlayerContext
     }
 
     /// <summary>
+    /// <para>指定したコンボ段階で攻撃します。攻撃入力の消費は呼び出し側で行います。</para>
+    /// </summary>
+    /// <param name="attackType">発生させる攻撃のコンボ段階。</param>
+    public void Attack(PlayerAttack attackType)
+    {
+        _combat.Attack(attackType);
+    }
+
+    /// <summary>
     /// <para>攻撃コンボを次の段階に進めます。</para>
     /// </summary>
     public void SetNextAttack()

@@ -1,21 +1,21 @@
 using System;
-using R3;
 using UnityEngine;
 
 /// <summary>
 /// <para>プレイヤーの攻撃状態です。</para>
-/// <para>攻撃アニメーション側の通知で、攻撃判定、攻撃入力受付、移動入力受付、状態終了の順にフェーズを進めます。</para>
+/// <para>攻撃アニメーションの再生位置に合わせて、攻撃判定、コンボ入力受付、次段への遷移を行います。</para>
 /// </summary>
 public sealed class PlayerAttackState : BasePlayerState
 {
-    private readonly PlayerAttackDataFactory _attackDataFactory;
     private readonly InputBuffer _inputBuffer;
     private readonly PlayerAnimator _animator;
-    private readonly CompositeDisposable _disposables;
+    private readonly PlayerAttackDataFactory _attackDataFactory;
+    private readonly AttackStepData _firstAttack;
 
-    private IAttackPhaseNotifier _attackPhaseNotifier;
+    private PlayerAttack _currentAttack;
     private PlayerAttackPhase _attackPhase = PlayerAttackPhase.Recovery;
-    private float _stateStartTime;
+    private AttackStepData _stepData;
+    private bool _shouldNextCombo;
 
     /// <summary>
     /// <para>状態が参照する依存関係を指定して初期化します。</para>
@@ -23,118 +23,142 @@ public sealed class PlayerAttackState : BasePlayerState
     /// <param name="context">プレイヤー共通のデータと操作。</param>
     /// <param name="stateFactory">遷移先の状態の生成。</param>
     /// <param name="attackDataFactory">コンボ段階ごとの攻撃データの取得元。</param>
+    /// <param name="animator">攻撃アニメーションの制御と再生位置の取得。</param>
     /// <param name="inputBuffer">入力バッファ。</param>
-    /// <param name="animator">攻撃アニメーションとフェーズ通知の取得元。</param>
-    /// <exception cref="ArgumentNullException">引数が null の場合。</exception>
+    /// <param name="firstAttack">コンボの最初の攻撃ステップ。</param>
+    /// <exception cref="ArgumentNullException">引数が null の場合、または破棄済みオブジェクトの場合。</exception>
     public PlayerAttackState(PlayerContext context, PlayerStateFactory stateFactory,
-        PlayerAttackDataFactory attackDataFactory, InputBuffer inputBuffer,
-        PlayerAnimator animator)
+        PlayerAttackDataFactory attackDataFactory, PlayerAnimator animator,
+        InputBuffer inputBuffer, AttackStepData firstAttack)
         : base(context, stateFactory)
     {
         _attackDataFactory = attackDataFactory
             ?? throw new ArgumentNullException(nameof(attackDataFactory));
+
+        if (animator == null)
+        {
+            throw new ArgumentNullException(nameof(animator));
+        }
+
+        _animator = animator;
         _inputBuffer = inputBuffer ?? throw new ArgumentNullException(nameof(inputBuffer));
-        _animator = animator ?? throw new ArgumentNullException(nameof(animator));
-        _disposables = new CompositeDisposable();
+        _firstAttack = firstAttack;
     }
 
     /// <summary>
-    /// <para>現在のコンボ段階の攻撃アニメーションを開始し、フェーズ通知を購読します。</para>
+    /// <para>コンボの最初の攻撃を開始します。</para>
     /// </summary>
     public override void OnEnter()
     {
-        // コンボで再入した場合も硬直から始まるよう、フェーズを戻す。
-        _attackPhase = PlayerAttackPhase.Recovery;
-
-        PlayerAttack attackType = _context.CurrentAttack;
-        _attackPhaseNotifier = _animator.GetAttackAnimationState(attackType);
-        _animator.SetPlayerAttack(attackType);
-
-        _inputBuffer.ClearBuffer(PlayerInput.Attack);
-
-        if (_attackPhaseNotifier == null)
-        {
-            // 通知元が無いとフェーズが進まず固まるため、次回更新で待機へ戻す。
-            _attackPhase = PlayerAttackPhase.StateEnd;
-        }
-        else
-        {
-            SubscribeNotifier();
-        }
-
-        _stateStartTime = Time.time;
+        StartAttack(_firstAttack);
     }
 
     /// <summary>
-    /// <para>攻撃フェーズの通知を購読します。</para>
-    /// </summary>
-    private void SubscribeNotifier()
-    {
-        _attackPhaseNotifier.OnAttackCast
-            .Subscribe(_ => _context.Attack())
-            .AddTo(_disposables);
-
-        _attackPhaseNotifier.OnReceptionAttack
-            .Subscribe(_ => _attackPhase = PlayerAttackPhase.AttackInputReception)
-            .AddTo(_disposables);
-
-        _attackPhaseNotifier.OnReceptionMove
-            .Subscribe(_ => _attackPhase = PlayerAttackPhase.MoveInputReception)
-            .AddTo(_disposables);
-
-        _attackPhaseNotifier.OnStateEnd
-            .Subscribe(_ => _attackPhase = PlayerAttackPhase.StateEnd)
-            .AddTo(_disposables);
-    }
-
-    /// <summary>
-    /// <para>フェーズに応じて次の攻撃、移動、待機へ遷移します。</para>
+    /// <para>攻撃アニメーションの再生位置に応じて、判定、コンボ受付、遷移を行います。</para>
     /// </summary>
     /// <param name="deltaTime">前回の更新からの経過時間（秒）。</param>
     /// <returns>次に遷移する状態。遷移しない場合はこの状態自身を返します。</returns>
     protected override BasePlayerState OnStateUpdate(float deltaTime)
     {
-        switch (_attackPhase)
+        if (_stepData == null)
         {
-            case PlayerAttackPhase.Recovery:
-                break;
+            return _stateFactory.GetPlayerState(PlayerState.Idle);
+        }
 
-            case PlayerAttackPhase.AttackInputReception:
-                if (_context.ShouldAttack)
-                {
-                    return _stateFactory.GetPlayerState(PlayerState.Attack);
-                }
+        AnimatorStateInfo stateInfo = _animator.GetAnimatorStateInfo();
 
-                break;
+        // 遷移中や別のアニメーションステートでは判定しない。
+        if (_animator.IsInTransition() || stateInfo.shortNameHash != _stepData.StateHash)
+        {
+            return this;
+        }
 
-            case PlayerAttackPhase.MoveInputReception:
-                if (_context.ShouldAttack)
-                {
-                    return _stateFactory.GetPlayerState(PlayerState.Attack);
-                }
+        float normalizedTime = stateInfo.normalizedTime;
 
-                if (_context.ShouldMove)
-                {
-                    return _stateFactory.GetPlayerState(PlayerState.Move);
-                }
+        // コンボ入力の受付。
+        if (_stepData.CombEnd >= normalizedTime && normalizedTime >= _stepData.CombStart
+            && _context.ShouldAttack)
+        {
+            _shouldNextCombo = true;
+        }
 
-                break;
+        UpdateAttackPhase(normalizedTime);
 
-            case PlayerAttackPhase.StateEnd:
+        if (_stepData.ActiveEnd >= normalizedTime && normalizedTime >= _stepData.ActiveStart)
+        {
+            _context.Attack(_currentAttack);
+        }
+
+        // 回避キャンセルの確認。
+        if (normalizedTime >= _stepData.CancelStart && _context.ShouldDodge)
+        {
+            return _stateFactory.GetPlayerState(PlayerState.Dodge);
+        }
+
+        if (normalizedTime >= _stepData.ComboTransitionTime
+            && _shouldNextCombo && _stepData.ShouldNext(out AttackStepData nextStepData))
+        {
+            StartAttack(nextStepData);
+            return this;
+        }
+
+        // 再生終了時処理。
+        if (normalizedTime >= _stepData.StateEndTime)
+        {
+            if (_shouldNextCombo && _stepData.ShouldNext(out nextStepData))
+            {
+                StartAttack(nextStepData);
+            }
+            else
+            {
                 return _stateFactory.GetPlayerState(PlayerState.Idle);
+            }
         }
 
         return this;
     }
 
     /// <summary>
-    /// <para>フェーズ通知の購読を解除し、コンボ段階を次へ進めます。</para>
+    /// <para>攻撃状態から出るときに呼ばれます。</para>
     /// </summary>
     public override void OnExit()
     {
-        _disposables.Dispose();
         _context.SetNextAttack();
-        _attackPhaseNotifier?.Dispose();
-        _attackPhaseNotifier = null;
+    }
+
+    /// <summary>
+    /// <para>指定した攻撃ステップのアニメーションを再生し、攻撃データを差し替えます。</para>
+    /// </summary>
+    /// <param name="attackStepData">開始する攻撃ステップ。nullの場合は何もしません。</param>
+    private void StartAttack(AttackStepData attackStepData)
+    {
+        if (attackStepData == null)
+        {
+            _stepData = null;
+            return;
+        }
+
+        _stepData = attackStepData;
+        _currentAttack = attackStepData.AttackType;
+        _animator.SetPlayerAttack(_currentAttack);
+        _inputBuffer.ClearBuffer(PlayerInput.Attack);
+    }
+
+    /// <summary>
+    /// <para>再生位置に応じて攻撃フェーズを更新します。</para>
+    /// </summary>
+    /// <param name="normalizedTime">攻撃アニメーションの再生位置（0から1）。</param>
+    private void UpdateAttackPhase(float normalizedTime)
+    {
+        PlayerAttackPhase nextPhase = normalizedTime < _stepData.CancelStart
+            ? PlayerAttackPhase.MoveInputReception
+            : _attackPhase;
+
+        if (nextPhase == _attackPhase)
+        {
+            return;
+        }
+
+        _attackPhase = nextPhase;
     }
 }

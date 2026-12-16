@@ -17,15 +17,17 @@ public sealed class PlayerController : MonoBehaviour
     /// <para>VContainer用の初期化メソッドです。</para>
     /// </summary>
     /// <param name="stateMachine">プレイヤーの状態遷移。</param>
-    /// <param name="combat">攻撃処理。攻撃発生をアニメーションへ通知するために使います。</param>
+    /// <param name="combat">攻撃処理。アニメーションイベントの攻撃判定で使います。</param>
     /// <param name="animator">アニメーションの制御。</param>
     /// <param name="movement">移動量と回転の算出。</param>
+    /// <param name="animationEventReceiver">アニメーションイベントの受信。</param>
     /// <param name="velocityProvider">現在の速度の取得。</param>
     /// <returns>初期化した自身。</returns>
     /// <exception cref="ArgumentNullException">引数が null の場合、または破棄済みオブジェクトの場合。</exception>
     [Inject]
     public PlayerController Construct(PlayerStateMachine stateMachine, PlayerCombat combat,
         PlayerAnimator animator, PlayerMovement movement,
+        PlayerAnimationEventReceiver animationEventReceiver,
         IVelocityProvider velocityProvider)
     {
         _stateMachine = stateMachine ?? throw new ArgumentNullException(nameof(stateMachine));
@@ -40,13 +42,19 @@ public sealed class PlayerController : MonoBehaviour
             throw new ArgumentNullException(nameof(animator));
         }
 
+        if (animationEventReceiver == null)
+        {
+            throw new ArgumentNullException(nameof(animationEventReceiver));
+        }
+
         _animator = animator;
         _movement = movement ?? throw new ArgumentNullException(nameof(movement));
         _velocityProvider = velocityProvider
             ?? throw new ArgumentNullException(nameof(velocityProvider));
 
-        // 攻撃アニメーションは攻撃発生イベントで切り替える。購読はこのオブジェクトの破棄時に解除される。
-        combat.OnAttacked.Subscribe(value => animator.SetPlayerAttack(value))
+        // アニメーションイベントで攻撃判定を発生させる。購読はこのオブジェクトの破棄時に解除される。
+        animationEventReceiver.OnAttackCast
+            .Subscribe(attackType => combat.Attack(attackType))
             .AddTo(this);
 
         return this;
@@ -57,7 +65,8 @@ public sealed class PlayerController : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        if (_stateMachine == null)
+        if (_stateMachine == null || _movement == null
+            || _velocityProvider == null || _animator == null)
         {
             return;
         }
