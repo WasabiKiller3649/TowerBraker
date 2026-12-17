@@ -20,7 +20,7 @@ public class EnemyContext {
     public void ApplyMove() {
         Vector3 value = _moveContext.ConsumeMoveValue();
         Vector3 nockbackTarget = _moveContext.ConsumeNockbackValue();
-        Vector3 nockback = Vector3.Lerp(Vector3.zero, nockbackTarget, _moveApplySetting.MovePolate);
+        Vector3 nockback = Vector3.Lerp(Vector3.zero, nockbackTarget, _moveApplySetting.MovePolate) * Time.deltaTime;
 
         _moveContext.AddNockbackValue(nockbackTarget - nockback);
         value += nockback;

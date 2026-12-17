@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using LitMotion;
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -13,7 +14,11 @@ public class EnemyLifeTimeScope : LifetimeScope {
     [SerializeField] private EnemyParams _params = default;
     [SerializeField] private Transform _playerTransform = default;
 
+    [Header("View")]
+    [SerializeField] private SerializableMotionSettings<Vector3, NoOptions> _shakeSettings = default;
+
     [Header("UI")]
+    [SerializeField] private Transform _viewTransform = default;
     [SerializeField] private HealthView _healthView = default;
 
     protected override void Configure(IContainerBuilder builder) {
@@ -26,6 +31,8 @@ public class EnemyLifeTimeScope : LifetimeScope {
             .Keyed("EnemyTransform");
         builder.RegisterComponent(_playerTransform)
             .Keyed("PlayerTransform");
+        builder.RegisterComponent(_viewTransform)
+            .Keyed("ViewTransform");
 
         // ScriptableObject
         builder.RegisterInstance(_params)
@@ -43,7 +50,8 @@ public class EnemyLifeTimeScope : LifetimeScope {
         builder.Register<MoveContext>(Lifetime.Scoped);
         builder.RegisterInstance(healthContainer)
             .As<IHealthModel>();
-
+        builder.RegisterInstance(_shakeSettings);
+        builder.Register<ViewTransformShaker>(Lifetime.Scoped);
         builder.Register<EnemyMoveState>(Lifetime.Scoped)
             .As<BaseEnemyState>();
     }
