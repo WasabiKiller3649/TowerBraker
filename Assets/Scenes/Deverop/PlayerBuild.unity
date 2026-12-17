@@ -175,9 +175,9 @@ MonoBehaviour:
   _params: {fileID: 11400000, guid: 9e40afab17b72624db8d39de5d5795ed, type: 2}
   _playerTransform: {fileID: 501356221}
   _shakeSettings:
-    startValue: {x: 2, y: 0, z: 2}
-    endValue: {x: 0, y: 0, z: 0}
-    duration: 0.8
+    startValue: {x: 0, y: 0, z: 0}
+    endValue: {x: 2, y: 0, z: 2}
+    duration: 2
     ease: 0
     customEaseCurve:
       serializedVersion: 2
