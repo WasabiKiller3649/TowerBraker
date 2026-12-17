@@ -22,10 +22,13 @@ public class ViewTransformShaker {
         Vector3 endValue = _settings.EndValue;
         float duration = _settings.Duration;
         Ease ease = _settings.Ease;
+
+        Vector3 originPosition = _transform.localPosition;
         LMotion.Shake.Create(startValues, endValue, duration)
             .WithEase(ease)
+            .WithOnComplete(() => _transform.localPosition = originPosition)
             .Bind(value => {
-                _transform.position += value;
+                _transform.localPosition = originPosition + value;
             })
             .AddTo(_motionHandles);
     }
