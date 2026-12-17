@@ -50,7 +50,7 @@ public class PlayerMovement {
     }
 
     /// <summary>
-    /// 回避方向を取得する
+    /// 移動方向・回避方向を取得する
     /// </summary>
     /// <returns></returns>
     public Vector3 GetMoveDirection() {

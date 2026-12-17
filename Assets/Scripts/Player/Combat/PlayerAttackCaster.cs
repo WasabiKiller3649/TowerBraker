@@ -24,7 +24,7 @@ public class PlayerAttackCaster : MonoBehaviour {
         PlayerAttackCastShape shape = GetShape(attackType);
         castOrigin = transform.position;
 
-        CastResult result = this.SphereCast(transform.position, transform.forward, shape.Radius, shape.Range, _targetLayer);
+        CastResult result = this.SphereCast(true, transform.position, transform.forward, shape.Radius, shape.Range, _targetLayer);
 
         return result;
     }

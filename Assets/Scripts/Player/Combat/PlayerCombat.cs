@@ -14,10 +14,13 @@ public class PlayerCombat
     private readonly PlayerAttackDataFactory _attackDataFactory = default;
     private readonly CompositeDisposable _disposables = default;
     private readonly Subject<PlayerAttack> _onAttacked = default;
+    private readonly HashSet<IDamageable> _overHitGuards = default; 
 
     public PlayerCombat(PlayerAttackCaster caster, PlayerAttackDataFactory attackDataFactory) {
         _caster = caster;
         _attackDataFactory = attackDataFactory;
+
+        _overHitGuards = new HashSet<IDamageable>();
 
         _disposables = new CompositeDisposable();
 
@@ -54,14 +57,27 @@ public class PlayerCombat
             }
         }
 
-        foreach (IDamageable target in targets)
-        {
-            target.TakeDamage(attackData.AttackDamage, castOrigin);
+        foreach (IDamageable target in targets) {
+            AttackHitResult hitResult = target.TakeDamage(attackData.AttackDamage, castOrigin);
+
+            // HitResultに
+            switch(hitResult) {
+                case AttackHitResult.Hit:
+                    _overHitGuards.Add(target);
+                    break;
+            }
         }
 
         _onAttacked.OnNext(attackType);
 
         return AttackHitResult.None;
+    }
+
+    /// <summary>
+    /// 重複ヒット防止を解除
+    /// </summary>
+    public void ClearOverHitGuard() {
+
     }
 
     /// <summary>

@@ -166,9 +166,14 @@ MonoBehaviour:
   parentReference:
     TypeName: 
   autoRun: 1
-  autoInjectGameObjects: []
+  autoInjectGameObjects:
+  - {fileID: 1403384823}
   _maxHealth: 50
   _hitbox: {fileID: 1403384829}
+  _characterController: {fileID: 1403384830}
+  _enemyTransform: {fileID: 1403384827}
+  _params: {fileID: 11400000, guid: 9e40afab17b72624db8d39de5d5795ed, type: 2}
+  _playerTransform: {fileID: 501356221}
   _healthView: {fileID: 1116025743}
 --- !u!1 &330585543
 GameObject:
@@ -1131,11 +1136,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 964daf60196599b4fa07fa3434e560c5, type: 3}
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 4
+  m_FillMethod: 0
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
@@ -1312,9 +1317,10 @@ GameObject:
   - component: {fileID: 1403384826}
   - component: {fileID: 1403384825}
   - component: {fileID: 1403384824}
-  - component: {fileID: 1403384828}
+  - component: {fileID: 1403384831}
   - component: {fileID: 1403384829}
-  m_Layer: 0
+  - component: {fileID: 1403384830}
+  m_Layer: 6
   m_Name: Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1416,24 +1422,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1403384828
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1403384823}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ddc345d59210c224ea89271a3646c975, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestEnemy
-  _health: 100
-  _isAttackTest: 0
-  _damage: 50
-  _attackInterval: 1
-  _attackRadius: 10
-  _attackDebug: ':::::::::::::'
 --- !u!114 &1403384829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1446,6 +1434,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88c30546446b8da499adf23ebfe4f27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
+--- !u!143 &1403384830
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403384823}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1403384831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403384823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04d510814730bb74fb1648725af0b63f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
 --- !u!1 &1534325858
 GameObject:
   m_ObjectHideFlags: 0
