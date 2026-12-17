@@ -204,7 +204,7 @@ public sealed class PlayerAttackState : BasePlayerState
             _stepData = null;
             return;
         }
-
+        _context.ClearOverHitGuard();
         _stepData = attackStepData;
         _currentAttack = attackStepData.AttackType;
         _animator.SetPlayerAttack(_currentAttack);

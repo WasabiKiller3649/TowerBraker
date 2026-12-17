@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerParams
   _moveSpeed: 10
   _rotateDamp: 0.04
+  _movePolate: 0.914
   _dodgeTime: 0.1
   _dodgeEase: 11
   _dodgeMoveDistance: 20.73
+  _initialHealth: 0

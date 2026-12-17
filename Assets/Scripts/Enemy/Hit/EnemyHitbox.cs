@@ -28,8 +28,9 @@ public class EnemyHitbox : MonoBehaviour, IDamageable {
         if(_healthContainer.TryTakeDamage(damage)) {
             // ノックバック処理
             Vector3 nockbackForce = (transform.position - hitOrigin) * _params.NockBackDistance;
+            nockbackForce.y = 0.0f;
             _moveContext.AddMoveValue(nockbackForce);
-
+            Debug.Log("Nock");
             return AttackHitResult.Hit;
         }
         else {

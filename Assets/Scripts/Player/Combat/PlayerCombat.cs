@@ -58,13 +58,11 @@ public class PlayerCombat
         }
 
         foreach (IDamageable target in targets) {
-            AttackHitResult hitResult = target.TakeDamage(attackData.AttackDamage, castOrigin);
-
-            // HitResultに
-            switch(hitResult) {
-                case AttackHitResult.Hit:
-                    _overHitGuards.Add(target);
-                    break;
+            AttackHitResult hitResult = default;
+            // 一度あてた相手には二度あてない
+            if (!_overHitGuards.Contains(target)) {
+                hitResult = target.TakeDamage(attackData.AttackDamage, castOrigin);
+                _overHitGuards.Add(target);
             }
         }
 
@@ -77,7 +75,7 @@ public class PlayerCombat
     /// 重複ヒット防止を解除
     /// </summary>
     public void ClearOverHitGuard() {
-
+        _overHitGuards.Clear();
     }
 
     /// <summary>

@@ -62,8 +62,8 @@ public class PlayerContext {
         Quaternion rotation = _rotateContext.ConsumeRotation();
         Vector3 moveValue = _moveContext.ConsumeMoveValue();
 
-        _rotateApply.ApplyRotation(rotation);
         _moveApply.Move(moveValue);
+        _rotateApply.ApplyRotation(rotation);
     }
 
     public Vector3 GetDodgeDirection() {
@@ -72,5 +72,9 @@ public class PlayerContext {
         }
 
         return dodgeDirection;
+    }
+
+    public void ClearOverHitGuard() {
+        _combat.ClearOverHitGuard();
     }
 }
