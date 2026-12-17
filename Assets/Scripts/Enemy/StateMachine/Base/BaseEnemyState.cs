@@ -3,9 +3,11 @@
 /// </summary>
 public abstract class BaseEnemyState {
     protected readonly EnemyContext _context = default;
+    protected readonly EnemyStateFactory _stateFactory = default;  
 
-    public BaseEnemyState(EnemyContext context) {
+    public BaseEnemyState(EnemyContext context, EnemyStateFactory stateFactory) {
         _context = context;
+        _stateFactory = stateFactory;
     }
 
     public virtual void OnEnter() { }

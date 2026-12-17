@@ -47,7 +47,7 @@ public sealed class PlayerAttackCaster : MonoBehaviour
             return new CastResult();
         }
 
-        if (!TryGetShape(attackType, out PlayerAttackCastShape shape))
+        if (!TryGetShape(attackType, out AttackCastShape shape))
         {
             return new CastResult();
         }
@@ -61,7 +61,7 @@ public sealed class PlayerAttackCaster : MonoBehaviour
     /// <param name="attackType">コンボ段階。</param>
     /// <param name="shape">判定の形。攻撃データが無い場合は既定値です。</param>
     /// <returns>取得できた場合は true。</returns>
-    private bool TryGetShape(PlayerAttack attackType, out PlayerAttackCastShape shape)
+    private bool TryGetShape(PlayerAttack attackType, out AttackCastShape shape)
     {
         PlayerAttackData attackData = _attackDataFactory.GetAttackData(attackType);
 
@@ -71,7 +71,7 @@ public sealed class PlayerAttackCaster : MonoBehaviour
             return false;
         }
 
-        shape = new PlayerAttackCastShape
+        shape = new AttackCastShape
         {
             Radius = attackData.AttackCastRadius,
             Range = attackData.AttackCastDistance,

@@ -1,4 +1,5 @@
 ﻿using LitMotion;
+using LitMotion.Extensions;
 using UnityEngine;
 using VContainer;
 
@@ -24,12 +25,13 @@ public class ViewTransformShaker {
         Ease ease = _settings.Ease;
 
         Vector3 originPosition = _transform.localPosition;
-        LMotion.Shake.Create(startValues, endValue, duration)
+        LMotion.Punch.Create(startValues, endValue, duration)
             .WithEase(ease)
             .WithOnComplete(() => _transform.localPosition = originPosition)
-            .Bind(value => {
-                _transform.localPosition = originPosition + value;
-            })
+            .BindToLocalPosition(_transform)
+            //.Bind(value => {
+            //    _transform.localPosition = originPosition + value;
+            //})
             .AddTo(_motionHandles);
     }
 }
