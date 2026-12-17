@@ -13,6 +13,11 @@ public class EnemyController : MonoBehaviour {
     }
 
     private void Update() {
+        if(_stateMachine == null) {
+            Debug.LogError("EnemySM None");
+            return;
+        }
+
         float deltaTime = Time.deltaTime;
 
         _stateMachine.OnUpdate(deltaTime);
