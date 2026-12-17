@@ -54,5 +54,7 @@ public class EnemyLifeTimeScope : LifetimeScope {
         builder.Register<ViewTransformShaker>(Lifetime.Scoped);
         builder.Register<EnemyMoveState>(Lifetime.Scoped)
             .As<BaseEnemyState>();
+        builder.Register<EnemyStateFactory>(Lifetime.Scoped);
+        builder.Register<TargetFinder>(Lifetime.Scoped);
     }
 }

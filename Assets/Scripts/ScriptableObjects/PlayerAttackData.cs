@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerAttackData", menuName = "ScriptableObjects/PlayerAttackData", order = 1)]
-public class PlayerAttackData : ScriptableObject {
+public class PlayerAttackData : ScriptableObject{
     [SerializeField] private PlayerAttack _attackType = PlayerAttack.Attack1;
 
     [Header("Shape")]

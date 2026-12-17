@@ -77,22 +77,4 @@ public class PlayerCombat
     public void ClearOverHitGuard() {
         _overHitGuards.Clear();
     }
-
-    /// <summary>
-    /// currentAttackの次のコンボを返す
-    /// </summary>
-    /// <param name="currentAttack"></param>
-    /// <returns></returns>
-    public PlayerAttack GetNextAttack(PlayerAttack currentAttack) {
-        switch (currentAttack) {
-            case PlayerAttack.Attack1:
-                return PlayerAttack.Attack2;
-            case PlayerAttack.Attack2:
-                return PlayerAttack.Attack3;
-            case PlayerAttack.Attack3:
-                return PlayerAttack.Attack1;
-            default:
-                return PlayerAttack.Attack1;
-        }
-    }
 }

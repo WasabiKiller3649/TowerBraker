@@ -176,8 +176,8 @@ MonoBehaviour:
   _playerTransform: {fileID: 501356221}
   _shakeSettings:
     startValue: {x: 0, y: 0, z: 0}
-    endValue: {x: 2, y: 0, z: 2}
-    duration: 2
+    endValue: {x: 1, y: 0, z: 1}
+    duration: 1
     ease: 0
     customEaseCurve:
       serializedVersion: 2
