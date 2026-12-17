@@ -137,8 +137,8 @@ public sealed class PlayerContext
         Quaternion rotation = _rotateContext.ConsumeRotation();
         Vector3 moveValue = _moveContext.ConsumeMoveValue();
 
-        _rotateApply.ApplyRotation(rotation);
         _moveApply.Move(moveValue);
+        _rotateApply.ApplyRotation(rotation);
     }
 
     /// <summary>
@@ -153,5 +153,13 @@ public sealed class PlayerContext
         }
 
         return dodgeDirection;
+    }
+
+    /// <summary>
+    /// <para>攻撃の重複ヒット防止を解除します。</para>
+    /// </summary>
+    public void ClearOverHitGuard()
+    {
+        _combat.ClearOverHitGuard();
     }
 }

@@ -42,7 +42,8 @@ public class PlayerLifeTimeScope : LifetimeScope {
             .As<Component>();
 
         // ScriptableObject
-        builder.RegisterInstance(_playerParams);
+        builder.RegisterInstance(_playerParams)
+            .As<IMoveApplySetting>();
         builder.RegisterInstance(_inputBufferDatas);
         builder.RegisterInstance(_playerAttacks);
         builder.RegisterInstance(_layerMasksSettings);

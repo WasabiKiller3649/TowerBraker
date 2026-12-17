@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: New Enemy Params
   m_EditorClassIdentifier: Assembly-CSharp::EnemyParams
   _moveSpeed: 4
-  _nockBackDistance: 0
+  _moveApplyPolate: 0.1
+  _nockBackDistance: 4

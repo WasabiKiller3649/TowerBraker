@@ -28,7 +28,8 @@ public class EnemyLifeTimeScope : LifetimeScope {
             .Keyed("PlayerTransform");
 
         // ScriptableObject
-        builder.RegisterInstance(_params);
+        builder.RegisterInstance(_params)
+            .As<IMoveApplySetting>();
 
         HealthContainer healthContainer = new HealthContainer(_maxHealth);
 

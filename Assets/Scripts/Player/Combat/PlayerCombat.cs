@@ -74,10 +74,10 @@ public sealed class PlayerCombat
 
         foreach (IDamageable target in _targets)
         {
-            AttackHitResult hitResult = target.TakeDamage(attackData.AttackDamage, castOrigin);
-
-            if (hitResult == AttackHitResult.Hit)
+            // 一度当てた相手には二度当てない。
+            if (!_overHitGuards.Contains(target))
             {
+                target.TakeDamage(attackData.AttackDamage, castOrigin);
                 _overHitGuards.Add(target);
             }
         }

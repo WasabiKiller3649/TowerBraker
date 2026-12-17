@@ -5,7 +5,7 @@ using UnityEngine;
 /// <para>シーンに依存しないプレイヤーのパラメーターを保持します。</para>
 /// </summary>
 [CreateAssetMenu(fileName = "PlayerParams", menuName = "Game/PlayerParams")]
-public sealed class PlayerParams : ScriptableObject
+public sealed class PlayerParams : ScriptableObject, IMoveApplySetting
 {
     [Header("Movement")]
     [SerializeField]
@@ -17,6 +17,11 @@ public sealed class PlayerParams : ScriptableObject
     [Range(0.0f, 1.0f)]
     [Tooltip("回転の補間係数")]
     private float _rotateDamp = 0.0f;
+
+    [SerializeField]
+    [Range(0.0f, 1.0f)]
+    [Tooltip("移動量の補間係数")]
+    private float _movePolate = 0.0f;
 
     [Header("Dodge")]
     [SerializeField]
@@ -68,6 +73,11 @@ public sealed class PlayerParams : ScriptableObject
     /// <para>初期体力を取得します。負の値、NaN、無限大の場合は0として扱います。</para>
     /// </summary>
     public float InitialHealth => SanitizeNonNegative(_initialHealth);
+
+    /// <summary>
+    /// <para>移動量の補間係数を取得します。0から1の範囲に補正します。</para>
+    /// </summary>
+    public float MovePolate => Mathf.Clamp01(SanitizeNonNegative(_movePolate));
 
     /// <summary>
     /// <para>負の値、NaN、無限大を0に補正します。</para>
