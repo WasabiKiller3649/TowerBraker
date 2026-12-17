@@ -14,6 +14,9 @@ public sealed class PlayerCombat
     private readonly Subject<PlayerAttack> _onAttacked = new Subject<PlayerAttack>();
     private readonly HashSet<IDamageable> _targets = new HashSet<IDamageable>();
 
+    // 重複ヒット防止の対象。ClearOverHitGuard() で解除します。
+    private readonly HashSet<IDamageable> _overHitGuards = new HashSet<IDamageable>();
+
     /// <summary>
     /// <para>攻撃判定のCastと、攻撃データの取得元を指定して初期化します。</para>
     /// </summary>
@@ -71,12 +74,25 @@ public sealed class PlayerCombat
 
         foreach (IDamageable target in _targets)
         {
-            target.TakeDamage(attackData.AttackDamage, castOrigin);
+            AttackHitResult hitResult = target.TakeDamage(attackData.AttackDamage, castOrigin);
+
+            if (hitResult == AttackHitResult.Hit)
+            {
+                _overHitGuards.Add(target);
+            }
         }
 
         _onAttacked.OnNext(attackType);
 
         return _targets.Count > 0 ? AttackHitResult.Hit : AttackHitResult.None;
+    }
+
+    /// <summary>
+    /// <para>重複ヒット防止を解除します。</para>
+    /// </summary>
+    public void ClearOverHitGuard()
+    {
+        _overHitGuards.Clear();
     }
 
     /// <summary>

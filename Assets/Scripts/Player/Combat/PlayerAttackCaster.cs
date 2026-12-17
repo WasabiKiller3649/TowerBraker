@@ -52,7 +52,7 @@ public sealed class PlayerAttackCaster : MonoBehaviour
             return new CastResult();
         }
 
-        return this.SphereCast(transform.position, transform.forward, shape.Radius, shape.Range, _targetLayer);
+        return this.SphereCast(true, transform.position, transform.forward, shape.Radius, shape.Range, _targetLayer);
     }
 
     /// <summary>

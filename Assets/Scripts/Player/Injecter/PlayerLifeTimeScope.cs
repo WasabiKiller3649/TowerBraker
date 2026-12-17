@@ -15,6 +15,7 @@ public class PlayerLifeTimeScope : LifetimeScope {
     [SerializeField] private Transform _playerTransform = default;
     [SerializeField] private PlayerAttackCaster _attackCaster = default;
     [SerializeField] private PlayerAnimationEventReceiver _animationEventReceiver = default;
+    [SerializeField] private PlayerHitbox _hitbox = default;
 
     [Header("Reference")]
     [SerializeField] private PlayerParams _playerParams = default;
@@ -32,6 +33,7 @@ public class PlayerLifeTimeScope : LifetimeScope {
         builder.RegisterComponent(_playerAnimator);
         builder.RegisterComponent(_attackCaster);
         builder.RegisterComponent(_animationEventReceiver);
+        builder.RegisterComponent(_hitbox);
         builder.RegisterComponent(_playerTransform)
             .Keyed(PlayerKey.PlayerTransform);
         builder.RegisterComponent(_cameraTransform)
@@ -47,6 +49,7 @@ public class PlayerLifeTimeScope : LifetimeScope {
         builder.RegisterInstance(_attackStepDatas);
         builder.RegisterInstance(_firstAttackComboData);
 
+        // PureC#
         builder.Register<PlayerMovement>(Lifetime.Scoped);
         builder.Register<PlayerContext>(Lifetime.Scoped);
         builder.Register<CameraReleationalDirection>(Lifetime.Scoped);
@@ -54,6 +57,8 @@ public class PlayerLifeTimeScope : LifetimeScope {
         builder.Register<InputBuffer>(Lifetime.Singleton);
         builder.Register<PlayerCombat>(Lifetime.Scoped);
         builder.Register<PlayerAttackDataFactory>(Lifetime.Scoped);
+
+        builder.RegisterInstance(new HealthContainer(_playerParams.InitialHealth));
 
         // Context
         builder.Register<MoveContext>(Lifetime.Scoped);

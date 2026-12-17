@@ -36,12 +36,12 @@ public class PlayerDodgeState : BasePlayerState {
 
         if(isEnd) {
             if (_context.ShouldMove) {
-                return _stateFactory.GetPlaeyrState(PlayerState.Move);
+                return _stateFactory.GetPlayerState(PlayerState.Move);
             }
             if (_context.ShouldAttack) {
-                return _stateFactory.GetPlaeyrState(PlayerState.Attack);
+                return _stateFactory.GetPlayerState(PlayerState.Attack);
             }
-            return _stateFactory.GetPlaeyrState(PlayerState.Idle);
+            return _stateFactory.GetPlayerState(PlayerState.Idle);
         }
 
         return this;
