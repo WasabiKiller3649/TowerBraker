@@ -32,4 +32,11 @@ public class EnemyMovement {
         Vector3 value = direction * moveSpeed * deltaTime;
         return value;
     }
+
+    public Vector2 GetVelocityRatio(Vector3 velocity, in Transform transform) {
+        Vector3 local = transform.InverseTransformDirection(velocity / _params.MoveSpeed);
+        Vector2 ratio = new Vector2(local.x, local.z);
+
+        return ratio;
+    }
 }

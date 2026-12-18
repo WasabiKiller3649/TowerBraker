@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "AnimatorParams", menuName = "Game/AnimatorParams")]
-public class AnimatorParams : ScriptableObject {
+public class PlayerAnimatorParams : ScriptableObject {
     [SerializeField] private string _forwardSpeedName = default;
     [SerializeField] private string _horizontalSpeedZName = default;
     [SerializeField, Range(0.0f, 1.0f)] private float _damping = 0.0f;

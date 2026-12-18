@@ -1,12 +1,11 @@
 ﻿using UnityEngine;
 
 public class EnemyAnimator : MonoBehaviour {
-    [SerializeField] private AnimatorParams _animatorParams;
+    [SerializeField] private EnemyAnimatorParams _animatorParams;
     [SerializeField]  private Animator _animator = default;
-    private int _horizontalXHash = 0;
-    private int _animatorAttackTypeHash = 0;
-    private int _attackTriggerHash = 0;
+
     private float _horizontalSpeed = 0.0f;
+    private EnemyAttackType _currentAttack = default;
 
     /// <summary>
     /// <para>Animatorパラメーターの有無を初期化時に確認します。</para>
@@ -16,12 +15,6 @@ public class EnemyAnimator : MonoBehaviour {
             Debug.LogError("AnimatorまたはAnimatorParamsが設定されていません。", this);
             return;
         }
-
-        // 未設定、またはAnimator Controllerに存在しないパラメーターは、
-        // 毎フレーム警告を出さないよう初期化時に一度だけ報告して無効化する。
-        _horizontalXHash = Animator.StringToHash(_animatorParams.HorizontalXName);
-        _attackTriggerHash = Animator.StringToHash(_animatorParams.AttackTriggerName);
-        _animatorAttackTypeHash = Animator.StringToHash(_animatorParams.AnimatorAttackTypeName);
     }
 
     /// <summary>
@@ -35,7 +28,7 @@ public class EnemyAnimator : MonoBehaviour {
     /// <para>攻撃アニメーションの種別を設定し、攻撃トリガーを発火します。</para>
     /// </summary>
     /// <param name="attackData">発生した攻撃のコンボ段階。</param>
-    public void SetPlayerAttack(PlayerAttack attackData) {
+    public void SetAttackType(EnemyAttackData attackData) {
 
         // 攻撃イベントの購読側で例外を出すと攻撃処理自体が中断するため、未設定の場合は何もしない。
         if (_animator == null || _animatorParams == null) {
@@ -43,9 +36,7 @@ public class EnemyAnimator : MonoBehaviour {
         }
 
         // トリガーが消費される前に攻撃種別が反映されるよう、種別とトリガーを同時に設定する。
-        ApplyAttackType();
-
-        _animator.SetTrigger(_attackTriggerHash);
+        _currentAttack = attackData.AttackType;
     }
 
     /// <summary>
@@ -66,16 +57,6 @@ public class EnemyAnimator : MonoBehaviour {
     }
 
     /// <summary>
-    /// <para>現在のコンボ段階に対応する攻撃種別パラメーターを設定します。</para>
-    /// <para>対応が未設定のコンボ段階では例外を出さず、設定を省略します。</para>
-    /// </summary>
-    private void ApplyAttackType() {
-        if (_animatorParams.TryGetAnimatorAttackType(_currentAttackType, out int animatorAttackType)) {
-            _animator.SetInteger(_animatorAttackTypeHash, animatorAttackType);
-        }
-    }
-
-    /// <summary>
     /// <para>速度割合と攻撃種別をAnimatorへ反映します。Animator自体は進めません。</para>
     /// </summary>
     /// <param name="deltaTime">前フレームからの経過時間（秒）。</param>
@@ -85,9 +66,12 @@ public class EnemyAnimator : MonoBehaviour {
             return;
         }
 
-        _animator.SetFloat(_horizontalXHash, _horizontalSpeed, _animatorParams.Damping, deltaTime);
+        float damping = _animatorParams.Damping;
 
-        ApplyAttackType();
+        _animator.SetFloat(_animatorParams.SpeedHash, _horizontalSpeed, damping, deltaTime);
+
+        _animator.SetInteger(_animatorParams.AttackTypeHash, (int)_currentAttack);
+        _animator.SetTrigger(_animatorParams.AttackTriggerHash);
     }
 
     /// <summary>

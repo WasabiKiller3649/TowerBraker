@@ -25,6 +25,8 @@ public class EnemyContext {
         _moveApply = moveApply;
         _moveApplySetting = moveApplySetting;
         _attackDatas = attackDatas;
+        _enemyTransform = enemyTransform;
+        _playerTransform = playerTransform;
     }
 
     public void AddMoveValue(Vector3 value) {

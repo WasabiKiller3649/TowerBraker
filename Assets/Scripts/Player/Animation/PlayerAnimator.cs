@@ -8,7 +8,7 @@ using UnityEngine;
 public sealed class PlayerAnimator : MonoBehaviour
 {
     [SerializeField] private Animator _animator;
-    [SerializeField] private AnimatorParams _animatorParams;
+    [SerializeField] private PlayerAnimatorParams _animatorParams;
 
     private int _horizontalXHash;
     private bool _hasHorizontalX;

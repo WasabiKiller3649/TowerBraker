@@ -84,7 +84,7 @@ public class EnemyAttackState : BaseEnemyState {
         float normalizedTime = stateInfo.normalizedTime;
 
         if (_stepData.ActiveEnd >= normalizedTime && normalizedTime >= _stepData.ActiveStart) {
-            _context.Attack(_currentAttack);
+            //_context.Attack(_currentAttack);
         }
 
         // 再生終了時処理。
