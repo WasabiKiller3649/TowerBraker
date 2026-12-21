@@ -10,13 +10,17 @@ public class EnemyAnimator : MonoBehaviour {
     [Header("ParameterSetting")]
     [SerializeField] private string _horizontalSpeedName = default;
     [SerializeField, Range(0.0f, 1.0f)] private float _damping = 0.0f;
+    [SerializeField] private string _attackAnimationStateName = default;
 
     private int _horizontalSpeedHash = 0;
+    private int _attackAnimationStateHash = 0;
 
     private float _horizontalSpeed = 0.0f;
 
+
     private void Awake() {
         _horizontalSpeedHash = Animator.StringToHash(_horizontalSpeedName);
+        _attackAnimationStateHash = Animator.StringToHash(_attackAnimationStateName);
     }
 
     private void LateUpdate() {
@@ -37,5 +41,12 @@ public class EnemyAnimator : MonoBehaviour {
     /// <param name="speedRatio"></param>
     public void SetHorizontalSpeed(float speedRatio) {
         _horizontalSpeed = speedRatio;
+    }
+
+    /// <summary>
+    /// 攻撃のアニメーションを再生する
+    /// </summary>
+    public void PlayAttackAnimation() {
+        _animator.Play(_attackAnimationStateHash);
     }
 }
