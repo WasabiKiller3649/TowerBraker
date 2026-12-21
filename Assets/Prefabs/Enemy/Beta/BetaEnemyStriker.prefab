@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 2551946562391158997}
   - component: {fileID: 650375233264289139}
   - component: {fileID: 2810147152563984322}
-  - component: {fileID: -272875509968590207}
   m_Layer: 6
   m_Name: BetaEnemyStriker
   m_TagString: Untagged
@@ -95,21 +94,6 @@ MonoBehaviour:
   _horizontalSpeedName: Speed
   _damping: 0.04
   _attackAnimationStateName: Attack
---- !u!114 &-272875509968590207
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2984672079342263131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87f7c15e8b0205f4bbaf7d506e139c34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestEnemyAnimatorPresenter
-  _characterController: {fileID: 2551946562391158997}
-  _animator: {fileID: 2810147152563984322}
-  _params: {fileID: 11400000, guid: 4b6433e79c206814f8545dead580b150, type: 2}
 --- !u!1001 &3110108042754868813
 PrefabInstance:
   m_ObjectHideFlags: 0
