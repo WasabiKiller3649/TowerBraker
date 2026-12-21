@@ -193,41 +193,38 @@ namespace TowerBraker.BetaEnemies
             _hitTimer = EnemyConstants.HIT_STUN_DURATION;
             _currentState = EnemyState.Hit;
             OnHit();
+
+            // NOTE:リファクタ対象
+            _animator.PlayHitAnimation();
             return AttackHitResult.Hit;
         }
 
         /// <summary>
         /// <para>敵を死亡させます。</para>
         /// </summary>
-        public void Die()
-        {
-            if (_currentState == EnemyState.Dead)
-            {
+        public void Die() {
+            if (_currentState == EnemyState.Dead) {
                 return;
             }
 
             _currentState = EnemyState.Dead;
             _currentHp = 0.0f;
 
-            if (_healthBar != null)
-            {
+            if (_healthBar != null) {
                 _healthBar.SetHealth(0.0f, _parameters.MaxHp);
                 _healthBar.gameObject.SetActive(false);
             }
 
-            if (_characterController != null)
-            {
+            if (_characterController != null) {
                 _characterController.enabled = false;
             }
 
             Collider[] colliders = GetComponentsInChildren<Collider>();
-            for (int i = 0; i < colliders.Length; i++)
-            {
+            for (int i = 0; i < colliders.Length; i++) {
                 colliders[i].enabled = false;
             }
 
-            if (!_hasDeathEventInvoked)
-            {
+            if (!_hasDeathEventInvoked) {
                 _hasDeathEventInvoked = true;
                 Died?.Invoke(new BetaEnemyDeathInfo(_parameters.Experience,
                     _parameters.EquipmentDropRate, _parameters.PotionDropRate, transform.position));
@@ -235,6 +232,9 @@ namespace TowerBraker.BetaEnemies
 
             OnDeath();
             _destroyTimer = EnemyConstants.DEATH_DESTROY_DELAY;
+
+            // NOTE:リファクタ対象
+            _animator.PlayDeadAnimation();
         }
 
         /// <summary>

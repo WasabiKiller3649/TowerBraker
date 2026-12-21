@@ -94,6 +94,9 @@ MonoBehaviour:
   _horizontalSpeedName: Speed
   _damping: 0.04
   _attackAnimationStateName: Attack
+  _hitAnimationStateName: Hit
+  _deadTriggerName: Dead
+  _deadNumName: DeathNum
 --- !u!1001 &3110108042754868813
 PrefabInstance:
   m_ObjectHideFlags: 0
