@@ -16,6 +16,7 @@ MonoBehaviour:
   _maxHp: 30
   _attackPower: 8
   _moveSpeed: 3.2
+  _rotateSmooth: 0.04
   _detectionDistance: 15
   _attackDistance: 1.8
   _preparationTime: 0.5
@@ -23,3 +24,5 @@ MonoBehaviour:
   _experience: 10
   _equipmentDropRate: 0.15
   _potionDropRate: 0.2
+  _minKeepDistance: 0
+  _maxKeepDistance: 0

@@ -73,6 +73,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cddbe4e285aeafc6becbef675219462, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerBraker.BetaEnemies.BetaStrikerEnemy
+  _animator: {fileID: 2810147152563984322}
+  _characterController: {fileID: 2551946562391158997}
   _parameters: {fileID: 0}
   _target: {fileID: 0}
   _healthBar: {fileID: 0}
@@ -90,8 +92,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimator
   _animator: {fileID: 3061825281397755055}
-  _horizontalSpeedName: ForwardSpeed
+  _horizontalSpeedName: Speed
   _damping: 0.04
+  _attackAnimationStateName: Attack
 --- !u!114 &-272875509968590207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3526,7 +3529,7 @@ PrefabInstance:
     - target: {fileID: 95872012676451042, guid: c360e03d37d6f6c449ea70983e7e8b0b, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: a521bedceaef89242b364f2f0c66eb5b, type: 2}
+      objectReference: {fileID: 22100000, guid: ba4e6451520df4046b27fee66b90f38b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
