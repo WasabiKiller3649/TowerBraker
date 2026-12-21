@@ -119,7 +119,7 @@ namespace TowerBraker.BetaEnemies
         /// <param name="wave">現在のウェーブ。</param>
         /// <param name="target">攻撃対象。null の場合は Player タグを検索します。</param>
         /// <exception cref="ArgumentNullException"><paramref name="parameters"/> が null の場合。</exception>
-        public void Initialize(BetaEnemyParams parameters, int wave, Transform target)
+        public BetaBaseEnemyController Initialize(BetaEnemyParams parameters, int wave, Transform target)
         {
             if (parameters == null)
             {
@@ -151,6 +151,8 @@ namespace TowerBraker.BetaEnemies
             _healthBar.SetHealth(_currentHp, _parameters.MaxHp);
             _isInitialized = true;
             OnInitialized();
+
+            return this;
         }
 
         /// <summary>
@@ -348,6 +350,14 @@ namespace TowerBraker.BetaEnemies
             ApplyGravity();
             Vector3 movement = direction * speed + _verticalVelocity;
             _characterController.Move(movement * Time.deltaTime);
+
+            float velocityRatio = CalcurateVelocityRatio();
+
+            _animator.SetHorizontalSpeed(velocityRatio);
+        }
+
+        private float CalcurateVelocityRatio() {
+            return _characterController.velocity.magnitude / _parameters.MoveSpeed;
         }
 
         /// <summary>
