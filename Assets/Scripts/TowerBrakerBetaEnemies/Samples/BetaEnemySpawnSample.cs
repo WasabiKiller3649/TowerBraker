@@ -28,7 +28,7 @@ namespace TowerBraker.BetaEnemies.Samples
             enemy.Died += OnEnemyDied;
         }
 
-        private void OnEnemyDied(BetaBaseEnemyController.BetaEnemyDeathInfo deathInfo)
+        private void OnEnemyDied(BetaEnemyDeathInfo deathInfo)
         {
             Debug.Log($"経験値: {deathInfo.Experience} / 装備率: {deathInfo.EquipmentDropRate} / "
                 + $"ポーション率: {deathInfo.PotionDropRate} / 位置: {deathInfo.Position}");

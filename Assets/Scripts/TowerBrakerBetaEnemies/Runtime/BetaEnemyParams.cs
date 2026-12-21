@@ -97,22 +97,15 @@ namespace TowerBraker.BetaEnemies
         public float PotionDropRate => _potionDropRate;
 
         /// <summary>
-        /// <para>ウェーブに応じたHPと攻撃力の補正を適用します。二重適用はしません。</para>
+        /// Waveごとのパラメーターに掛ける係数を取得
         /// </summary>
-        /// <param name="wave">現在のウェーブ番号。1未満の場合は1として扱います。</param>
-        public void Initialize(int wave)
-        {
-            if (_isWaveScaleApplied)
-            {
-                return;
-            }
-
-            _isWaveScaleApplied = true;
-
+        /// <param name="wave"></param>
+        /// <returns></returns>
+        public float GetWaveScale(int wave) {
             int validWave = Mathf.Max(MIN_WAVE, wave);
             float scale = 1.0f + WAVE_SCALE_RATE * (validWave - 1);
-            _maxHp *= scale;
-            _attackPower *= scale;
+
+            return scale;
         }
 
         /// <summary>
