@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: Shooter
   m_EditorClassIdentifier: Assembly-CSharp::TowerBraker.BetaEnemies.BetaEnemyParams
   _enemyType: 1
-  _maxHp: 30
-  _attackPower: 8
-  _moveSpeed: 3.2
+  _maxHp: 20
+  _attackPower: 6
+  _moveSpeed: 2.6
   _rotateSmooth: 0.04
-  _detectionDistance: 15
-  _attackDistance: 1.8
-  _preparationTime: 0.5
-  _attackCooldown: 1.2
-  _experience: 10
-  _equipmentDropRate: 0.15
-  _potionDropRate: 0.2
-  _minKeepDistance: 0
-  _maxKeepDistance: 0
+  _detectionDistance: 18
+  _attackDistance: 12
+  _preparationTime: 0.7
+  _attackCooldown: 2
+  _experience: 14
+  _equipmentDropRate: 0.2
+  _potionDropRate: 0.15
+  _minKeepDistance: 8
+  _maxKeepDistance: 12
