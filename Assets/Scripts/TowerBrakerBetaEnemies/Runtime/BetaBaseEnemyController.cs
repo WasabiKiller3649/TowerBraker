@@ -19,46 +19,6 @@ namespace TowerBraker.BetaEnemies
             Dead,
         }
 
-        /// <summary>
-        /// <para>敵の死亡情報を表します。</para>
-        /// </summary>
-        public struct BetaEnemyDeathInfo
-        {
-            /// <summary>
-            /// <para>獲得経験値。</para>
-            /// </summary>
-            public int Experience { get; }
-
-            /// <summary>
-            /// <para>装備ドロップ率。</para>
-            /// </summary>
-            public float EquipmentDropRate { get; }
-
-            /// <summary>
-            /// <para>ポーションドロップ率。</para>
-            /// </summary>
-            public float PotionDropRate { get; }
-
-            /// <summary>
-            /// <para>死亡位置。</para>
-            /// </summary>
-            public Vector3 Position { get; }
-
-            /// <summary>
-            /// <para>死亡情報を初期化します。</para>
-            /// </summary>
-            /// <param name="experience">獲得経験値。</param>
-            /// <param name="equipmentDropRate">装備ドロップ率。</param>
-            /// <param name="potionDropRate">ポーションドロップ率。</param>
-            /// <param name="position">死亡位置。</param>
-            public BetaEnemyDeathInfo(int experience, float equipmentDropRate, float potionDropRate, Vector3 position)
-            {
-                Experience = experience;
-                EquipmentDropRate = equipmentDropRate;
-                PotionDropRate = potionDropRate;
-                Position = position;
-            }
-        }
         [Header("Component")]
         [SerializeField] protected EnemyAnimator _animator = default;
         [SerializeField] private CharacterController _characterController = default;
@@ -81,6 +41,7 @@ namespace TowerBraker.BetaEnemies
         private Vector3 _verticalVelocity;
         private bool _isInitialized;
         private bool _hasDeathEventInvoked;
+        private int _wave = 1;
 
         /// <summary>
         /// <para>死亡時に死亡情報を通知します。</para>
@@ -128,14 +89,15 @@ namespace TowerBraker.BetaEnemies
 
             _parameters = parameters;
             _target = target;
-            _parameters.Initialize(wave);
+            _wave = wave;
 
             if(_characterController == null) {
                 Debug.LogError("EnemyCharacterController Noset");
                 _characterController = GetComponent<CharacterController>();
             }
 
-            _currentHp = _parameters.MaxHp;
+            float waveScale = _parameters.GetWaveScale(wave);
+            _currentHp = _parameters.MaxHp * waveScale;
             _currentState = EnemyState.Idle;
             _verticalVelocity = Vector3.zero;
 
@@ -357,7 +319,9 @@ namespace TowerBraker.BetaEnemies
         }
 
         private float CalcurateVelocityRatio() {
-            return _characterController.velocity.magnitude / _parameters.MoveSpeed;
+            Vector3 velocity = _characterController.velocity;
+            velocity.y = 0.0f;
+            return velocity.magnitude / _parameters.MoveSpeed;
         }
 
         /// <summary>
@@ -396,7 +360,7 @@ namespace TowerBraker.BetaEnemies
                 damageable = _target.GetComponentInChildren<IDamageable>();
             }
 
-            damageable?.TakeDamage(damage, transform.position);
+            damageable?.TakeDamage(damage * _wave, transform.position);
         }
 
         /// <summary>
