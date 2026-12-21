@@ -1,0 +1,17 @@
+{
+  "author": {
+    "name": "Local"
+  },
+  "dependencies": {},
+  "description": "クラス図エディタとC#／Unity向けコード生成ツール。外部HTML版とJSONを共有できます。",
+  "displayName": "Class Diagram Editor",
+  "keywords": [
+    "class-diagram",
+    "uml",
+    "code-generation",
+    "editor"
+  ],
+  "name": "com.local.class-diagram-editor",
+  "unity": "6000.3",
+  "version": "1.1.0"
+}

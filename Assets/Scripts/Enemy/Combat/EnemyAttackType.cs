@@ -1,3 +1,3 @@
-﻿public enum EnemyAttackType {
-
+﻿public enum EnemyAttackType : int {
+    Attack1 = 0,
 }

@@ -9,10 +9,14 @@ public class EnemyLifeTimeScope : LifetimeScope {
     [SerializeField] private EnemyHitbox _hitbox = default;
     [SerializeField] private CharacterController _characterController = default;
     [SerializeField] private Transform _enemyTransform = default;
+    [SerializeField] private EnemyAttackCaster _attackCaster = default;
+    [SerializeField] private EnemyAnimator _animator = default;
 
     [Header("Reference")]
     [SerializeField] private EnemyParams _params = default;
     [SerializeField] private Transform _playerTransform = default;
+    [SerializeField] private LayerMasksSettings _layerMasksSettings = default;
+    [SerializeField] private EnemyAttackData[] _attackDatas = default;
 
     [Header("View")]
     [SerializeField] private SerializableMotionSettings<Vector3, NoOptions> _shakeSettings = default;
@@ -25,6 +29,8 @@ public class EnemyLifeTimeScope : LifetimeScope {
         // Component
         builder.RegisterComponent(_hitbox);
         builder.RegisterComponent(_characterController);
+        builder.RegisterComponent(_attackCaster);
+        builder.RegisterComponent(_animator);
         builder.RegisterComponent(_healthView)
             .As<IHealthView>();
         builder.RegisterComponent(_enemyTransform)
@@ -37,6 +43,8 @@ public class EnemyLifeTimeScope : LifetimeScope {
         // ScriptableObject
         builder.RegisterInstance(_params)
             .As<IMoveApplySetting>();
+        builder.RegisterInstance(_layerMasksSettings);
+        builder.RegisterInstance(_attackDatas);
 
         HealthContainer healthContainer = new HealthContainer(_maxHealth);
 
@@ -46,7 +54,7 @@ public class EnemyLifeTimeScope : LifetimeScope {
         builder.Register<EnemyStateMachine>(Lifetime.Scoped);
         builder.Register<EnemyMovement>(Lifetime.Scoped);
         builder.Register<CharacterControllerMover>(Lifetime.Scoped)
-            .As<IMoveApply>();
+            .As<IMoveApply, IVelocityProvider>();
         builder.Register<MoveContext>(Lifetime.Scoped);
         builder.RegisterInstance(healthContainer)
             .As<IHealthModel>();
@@ -56,5 +64,6 @@ public class EnemyLifeTimeScope : LifetimeScope {
             .As<BaseEnemyState>();
         builder.Register<EnemyStateFactory>(Lifetime.Scoped);
         builder.Register<TargetFinder>(Lifetime.Scoped);
+        builder.Register<EnemyCombat>(Lifetime.Scoped);
     }
 }

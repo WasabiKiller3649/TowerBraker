@@ -5,8 +5,8 @@ using UnityEngine.Serialization;
 /// <summary>
 /// <para>シーンに依存しないアニメーションのパラメーターを保持します。</para>
 /// </summary>
-[CreateAssetMenu(fileName = "AnimatorParams", menuName = "Game/AnimatorParams")]
-public sealed class AnimatorParams : ScriptableObject
+[CreateAssetMenu(fileName = "AnimatorParams", menuName = "Game/PlayerAnimatorParams")]
+public sealed class PlayerAnimatorParams : ScriptableObject
 {
     [SerializeField] private string _forwardSpeedName = string.Empty;
     [SerializeField] private string _horizontalSpeedZName = string.Empty;

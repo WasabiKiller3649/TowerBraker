@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1538170936236454873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4830162496667723930}
+  - component: {fileID: 6715189497100271552}
+  m_Layer: 0
+  m_Name: PlayerLifeTimeScope
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4830162496667723930
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538170936236454873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6715189497100271552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538170936236454873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3241938e36d192046bc925e8ee02bfec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLifeTimeScope
+  parentReference:
+    TypeName: 
+  autoRun: 1
+  autoInjectGameObjects: []
+  _playerController: {fileID: 0}
+  _inputReceiver: {fileID: 0}
+  _characterController: {fileID: 0}
+  _playerAnimator: {fileID: 0}
+  _playerTransform: {fileID: 0}
+  _attackCaster: {fileID: 0}
+  _animationEventReceiver: {fileID: 0}
+  _hitbox: {fileID: 0}
+  _playerParams: {fileID: 11400000, guid: 8baee8bb8fbf66642b967738b93b607a, type: 2}
+  _firstAttackComboData: {fileID: 11400000, guid: 21eca5f59898e4f44b969685d9e049d4, type: 2}
+  _playerAttacks:
+  - {fileID: 11400000, guid: 3a8239e77d97ca5449c7c85ed30e365c, type: 2}
+  - {fileID: 11400000, guid: f3dbb269503a07d4aa18d22f39edc5b7, type: 2}
+  - {fileID: 11400000, guid: d6f3970dc63ac41429127b729a8b0516, type: 2}
+  _attackStepDatas:
+  - {fileID: 11400000, guid: 21eca5f59898e4f44b969685d9e049d4, type: 2}
+  - {fileID: 11400000, guid: 9a87901dd04fb824bad3c49a68a8db0c, type: 2}
+  - {fileID: 11400000, guid: 5bc43145fc0b20c4d8399d0c2ab85624, type: 2}
+  _inputBufferDatas:
+  - {fileID: 11400000, guid: abadbefd3a239ee4495485e6c3006fb6, type: 2}
+  - {fileID: 11400000, guid: b9670b6f356f65145b08a75efaa2d0a9, type: 2}
+  - {fileID: 11400000, guid: 20e05d612813a964580d20566e89de99, type: 2}
+  _cameraTransform: {fileID: 0}
+  _layerMasksSettings: {fileID: 11400000, guid: 2ad312f47850d9d428588827febc8903, type: 2}

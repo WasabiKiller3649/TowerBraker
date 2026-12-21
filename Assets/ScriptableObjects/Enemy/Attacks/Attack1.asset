@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15547c87e5bf8ec4e91f7fe0641929a0, type: 3}
+  m_Name: Attack1
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackData
+  _attackCastRadius: 0
+  _attackCastDistance: 0
+  _attackDamage: 0
+  _weight: 1
+  _maxDistance: 1
+  _attackType: 0

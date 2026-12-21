@@ -12,6 +12,9 @@ public class EnemyAttackData : ScriptableObject {
     [SerializeField] private float _weight = 0.0f;
     [SerializeField] private float _maxDistance = 0.0f;
 
+    [Header("Type")]
+    [SerializeField] private EnemyAttackType _attackType = default;
+
     /// <summary>
     /// 攻撃可能距離内にいるか
     /// </summary>
@@ -26,4 +29,5 @@ public class EnemyAttackData : ScriptableObject {
     public float AttackCastDistance => _attackCastDistance;
     public float Weight => _weight;
     public float MaxDistance => _maxDistance;
+    public EnemyAttackType AttackType => _attackType;
 }

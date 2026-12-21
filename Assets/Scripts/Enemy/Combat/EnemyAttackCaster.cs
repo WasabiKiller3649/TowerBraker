@@ -7,7 +7,7 @@ public class EnemyAttackCaster : MonoBehaviour {
 
     [Inject]
     public void Construct(LayerMasksSettings layerMasksSettings) {
-        _targetLayer = layerMasksSettings.PlayerAttackTargetLayer;
+        _targetLayer = layerMasksSettings.EnemyAttackTargetLayer;
     }
 
     /// <summary>
