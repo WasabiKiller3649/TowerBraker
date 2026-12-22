@@ -74,6 +74,7 @@ public class PlayerExperience : IDisposable
         }
 
         _currentExperience.Value += experience;
+        Debug.Log("ADDDDDDDDDD");
 
         while (_currentExperience.Value >= RequiredExperience)
         {

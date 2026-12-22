@@ -1,12 +1,21 @@
 ﻿using System;
+using R3;
 using TowerBraker.BetaEnemies;
 using UnityEngine;
+using VContainer;
 
 public class EnemySpawner : MonoBehaviour {
     [SerializeField] private BetaEnemyParams[] _enemyParams = default;
     [SerializeField] private BetaBaseEnemyController[] _enemyPrefabs = default;
     [SerializeField] private Transform _target = default;
     [SerializeField] private Transform _spawnPoint = default;
+
+    private PlayerExperience _playerExperience;
+
+    [Inject]
+    public void Construct(PlayerExperience playerExperience) {
+        _playerExperience = playerExperience;
+    }
 
     /// <summary>
     /// EnemyTypeに応じた敵を出現させます。
@@ -18,6 +27,7 @@ public class EnemySpawner : MonoBehaviour {
 
         BetaBaseEnemyController enemyInstance = Instantiate(enemyPrefab, _spawnPoint.position, Quaternion.identity, transform)
             .Initialize(enemyParams, wave, _target);
+        enemyInstance.OnDied.Subscribe(deathInfo => _playerExperience.AddExperience(deathInfo.Experience));
     }
 
     private BetaEnemyParams GetEnemyParams(BetaEnemyType type) {

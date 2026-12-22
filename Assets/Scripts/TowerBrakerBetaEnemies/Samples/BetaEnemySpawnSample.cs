@@ -1,3 +1,4 @@
+using R3;
 using UnityEngine;
 
 namespace TowerBraker.BetaEnemies.Samples
@@ -25,7 +26,8 @@ namespace TowerBraker.BetaEnemies.Samples
                 return;
             }
 
-            enemy.Died += OnEnemyDied;
+            enemy.OnDied.Subscribe(OnEnemyDied)
+                .AddTo(this);   
         }
 
         private void OnEnemyDied(BetaEnemyDeathInfo deathInfo)

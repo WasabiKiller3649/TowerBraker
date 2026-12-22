@@ -1,3 +1,4 @@
+using R3;
 using System;
 using UnityEngine;
 
@@ -7,8 +8,11 @@ namespace TowerBraker.BetaEnemies
     /// <para>ベータ版敵の共通動作を管理する基底クラスです。</para>
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
-    public abstract class BetaBaseEnemyController : MonoBehaviour, IDamageable
-    {
+    public abstract class BetaBaseEnemyController : MonoBehaviour, IDamageable {
+        /// <summary>
+        /// <para>死亡時に死亡情報を通知します。</para>
+        /// </summary>
+        public Observable<BetaEnemyDeathInfo> OnDied => _onDied;
 
         private enum EnemyState
         {
@@ -31,6 +35,7 @@ namespace TowerBraker.BetaEnemies
         [Header("HP Bar")]
         [SerializeField] private Vector3 _healthBarOffset = new Vector3(0.0f, 2.3f, 0.0f);
 
+        private Subject<BetaEnemyDeathInfo> _onDied = default;
         private EnemyState _currentState;
         private float _currentHp;
         private float _hitTimer;
@@ -42,11 +47,6 @@ namespace TowerBraker.BetaEnemies
         private bool _isInitialized;
         private bool _hasDeathEventInvoked;
         private int _wave = 1;
-
-        /// <summary>
-        /// <para>死亡時に死亡情報を通知します。</para>
-        /// </summary>
-        public event Action<BetaEnemyDeathInfo> Died;
 
         /// <summary>
         /// <para>現在HPを取得します。</para>
@@ -86,6 +86,8 @@ namespace TowerBraker.BetaEnemies
             {
                 throw new ArgumentNullException(nameof(parameters));
             }
+
+            _onDied = new Subject<BetaEnemyDeathInfo>().AddTo(this);
 
             _parameters = parameters;
             _target = target;
@@ -188,7 +190,7 @@ namespace TowerBraker.BetaEnemies
 
             if (!_hasDeathEventInvoked) {
                 _hasDeathEventInvoked = true;
-                Died?.Invoke(new BetaEnemyDeathInfo(_parameters.Experience,
+                _onDied.OnNext(new BetaEnemyDeathInfo(_parameters.Experience,
                     _parameters.EquipmentDropRate, _parameters.PotionDropRate, transform.position));
             }
 
