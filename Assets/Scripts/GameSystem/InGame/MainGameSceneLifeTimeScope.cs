@@ -14,5 +14,7 @@ public class MainGameSceneLifeTimeScope : LifetimeScope {
         }
 
         builder.Register<PlayerExperience>(Lifetime.Singleton);
+        builder.Register<LevelUpCountHoldQueue>(Lifetime.Singleton);
+        builder.Register<LevelUpController>(Lifetime.Singleton);
     }
 }
