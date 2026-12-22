@@ -324,7 +324,7 @@ namespace TowerBraker.BetaEnemies
 
             float velocityRatio = CalcurateVelocityRatio();
 
-            _animator.SetHorizontalSpeed(velocityRatio);
+            _animator.SetHorizontalSpeed(Mathf.Clamp01(velocityRatio));
         }
 
         private float CalcurateVelocityRatio() {
@@ -369,7 +369,7 @@ namespace TowerBraker.BetaEnemies
                 damageable = _target.GetComponentInChildren<IDamageable>();
             }
 
-            damageable?.TakeDamage(damage * _wave, transform.position);
+            damageable?.TakeDamage(damage, transform.position);
         }
 
         /// <summary>

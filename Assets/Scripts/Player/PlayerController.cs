@@ -65,8 +65,13 @@ public sealed class PlayerController : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        if (_stateMachine == null || _movement == null
-            || _velocityProvider == null || _animator == null)
+        if (_stateMachine == null)
+        {
+            Debugger.LogError("StateMachine None");
+            return;
+        }
+
+        if (_movement == null || _velocityProvider == null || _animator == null)
         {
             return;
         }

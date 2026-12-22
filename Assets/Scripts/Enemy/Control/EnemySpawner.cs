@@ -28,7 +28,9 @@ public class EnemySpawner : MonoBehaviour {
 
         BetaBaseEnemyController enemyInstance = Instantiate(enemyPrefab, _spawnPoint.position, Quaternion.identity, transform)
             .Initialize(enemyParams, wave, _target);
-        enemyInstance.OnDied.Subscribe(deathInfo => _playerExperience.AddExperience(deathInfo.Experience));
+        enemyInstance.OnDied
+            .Subscribe(deathInfo => _playerExperience.AddExperience(deathInfo.Experience))
+            .AddTo(this);
     }
 
     private BetaEnemyParams GetEnemyParams(BetaEnemyType type) {

@@ -31,6 +31,7 @@ public sealed class PlayerStateMachine
     public void OnUpdate(float deltaTime)
     {
         BasePlayerState nextState = _currentState.OnUpdate(deltaTime);
+        Debugger.Log("Current" + _currentState);
 
         // 未実装の状態など遷移先が無い場合は、現在の状態を維持する。
         if (nextState == null || nextState == _currentState)
