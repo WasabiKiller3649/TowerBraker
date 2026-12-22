@@ -1,5 +1,4 @@
-﻿using System;
-using R3;
+﻿using R3;
 using TowerBraker.BetaEnemies;
 using UnityEngine;
 using VContainer;
@@ -9,6 +8,8 @@ public class EnemySpawner : MonoBehaviour {
     [SerializeField] private BetaBaseEnemyController[] _enemyPrefabs = default;
     [SerializeField] private Transform _target = default;
     [SerializeField] private Transform _spawnPoint = default;
+
+    [SerializeField] private int _debugwave = default;
 
     private PlayerExperience _playerExperience;
 
@@ -46,7 +47,7 @@ public class EnemySpawner : MonoBehaviour {
     }
     public void Debubb(int type) {
         Debug.Log("Spawn" + (BetaEnemyType)type);
-        SpawnEnemy((BetaEnemyType)type, 1);
+        SpawnEnemy((BetaEnemyType)type, _debugwave);
     }
 
     private BetaBaseEnemyController GetEnemyPrefab(BetaEnemyType type) {
