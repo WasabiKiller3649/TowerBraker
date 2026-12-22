@@ -46,16 +46,20 @@ public class PlayerExperience : IDisposable
     /// </summary>
     private const int QUADRATIC_GROWTH_EXPERIENCE = 5;
 
-    private int _level = 1;
     private readonly Subject<int> _onLevelUp = default;
     private readonly ReactiveProperty<float> _currentExperience = default;
     private readonly CompositeDisposable _disposables = default;
+    private readonly PlayerExperiencePresenter _experiencePresenter = default;
+    private int _level = 1;
 
-    public PlayerExperience() {
+    public PlayerExperience(PlayerExperiencePresenter presenter) {
         _disposables = new CompositeDisposable();
 
         _onLevelUp = new Subject<int>().AddTo(_disposables);
         _currentExperience = new ReactiveProperty<float>().AddTo(_disposables);
+
+        _experiencePresenter = presenter;
+        _experiencePresenter?.OnLevelUp(_level, RequiredExperience);
     }
 
     public void Dispose() {
@@ -74,14 +78,16 @@ public class PlayerExperience : IDisposable
         }
 
         _currentExperience.Value += experience;
-        Debug.Log("ADDDDDDDDDD");
 
         while (_currentExperience.Value >= RequiredExperience)
         {
             _currentExperience.Value -= RequiredExperience;
             _level++;
             _onLevelUp.OnNext(_level);
+            _experiencePresenter?.OnLevelUp(_level, RequiredExperience);
         }
+
+        _experiencePresenter?.UpdateExperience(_currentExperience.Value);
     }
 
     /// <summary>

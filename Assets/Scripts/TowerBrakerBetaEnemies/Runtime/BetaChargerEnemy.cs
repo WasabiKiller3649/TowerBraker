@@ -198,7 +198,7 @@ namespace TowerBraker.BetaEnemies
             }
 
             _hasDamagedTarget = true;
-            DamageTarget(Parameters.AttackPower);
+            DamageTarget(_attackPower);
         }
 
         private void FinishCharge()

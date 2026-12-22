@@ -115,7 +115,7 @@ namespace TowerBraker.BetaEnemies
                 return;
             }
 
-            DamageTarget(Parameters.AttackPower);
+            DamageTarget(_attackPower);
         }
     }
 }

@@ -129,7 +129,7 @@ namespace TowerBraker.BetaEnemies
             // NOTE:プロジェクタイルの初期化、取得処理にまとめるので不要
             BetaEnemyProjectile projectile = projectileObject.AddComponent<BetaEnemyProjectile>();
             projectile.Initialize(_lockedDirection, PROJECTILE_SPEED, PROJECTILE_RADIUS,
-                PROJECTILE_LIFETIME, Parameters.AttackPower, Target);
+                PROJECTILE_LIFETIME, _attackPower, Target);
         }
     }
 }
