@@ -16,20 +16,24 @@ namespace TowerBraker.BetaEnemies
         private Texture2D _texture;
         private Sprite _sprite;
 
+        private float _maxValue = 0.0f;
+
         /// <summary>
         /// <para>HPバーを初期化します。</para>
         /// </summary>
         /// <param name="camera">向きを合わせるカメラ。null の場合は向きを変えません。</param>
-        public void Initialize(Camera camera)
+        public void Initialize(Camera camera, float maxValue)
         {
             _mainCamera = camera;
 
+            // NOTE:外部アセットと差し替え対象
             _texture = new Texture2D(1, 1);
             _texture.SetPixel(0, 0, Color.white);
             _texture.Apply();
             _sprite = Sprite.Create(_texture, new Rect(0.0f, 0.0f, 1.0f, 1.0f),
                 new Vector2(0.5f, 0.5f), 1.0f);
 
+            // NOTE:同じく差し替え対象、Prefabなどで対応
             GameObject background = new GameObject("Background");
             background.transform.SetParent(transform, false);
             SpriteRenderer backgroundRenderer = background.AddComponent<SpriteRenderer>();
@@ -38,6 +42,7 @@ namespace TowerBraker.BetaEnemies
             backgroundRenderer.sortingOrder = 10;
             background.transform.localScale = new Vector3(BAR_WIDTH, BAR_HEIGHT, 1.0f);
 
+            // NOTE:何これ
             GameObject foreground = new GameObject("Foreground");
             foreground.transform.SetParent(transform, false);
             SpriteRenderer foregroundRenderer = foreground.AddComponent<SpriteRenderer>();
@@ -45,7 +50,10 @@ namespace TowerBraker.BetaEnemies
             foregroundRenderer.color = Color.green;
             foregroundRenderer.sortingOrder = 11;
             _foregroundTransform = foreground.transform;
-            SetHealth(1.0f, 1.0f);
+
+            _maxValue = maxValue;
+
+            SetHealth(1.0f, maxValue);
         }
 
         /// <summary>

@@ -1,7 +1,7 @@
 ﻿using VContainer;
 using VContainer.Unity;
 
-public class MaingameSceneLifeTimeScope : LifetimeScope {
+public class MainGameSceneLifeTimeScope : LifetimeScope {
     protected override void Configure(IContainerBuilder builder) {
         builder.Register<PlayerExperience>(Lifetime.Singleton);
     }

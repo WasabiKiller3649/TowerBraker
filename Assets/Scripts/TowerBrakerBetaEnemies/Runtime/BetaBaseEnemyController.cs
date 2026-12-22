@@ -99,7 +99,8 @@ namespace TowerBraker.BetaEnemies
             }
 
             float waveScale = _parameters.GetWaveScale(wave);
-            _currentHp = _parameters.MaxHp * waveScale;
+            float maxHp = _parameters.MaxHp * waveScale;
+            _currentHp = maxHp;
             _currentState = EnemyState.Idle;
             _verticalVelocity = Vector3.zero;
 
@@ -111,7 +112,7 @@ namespace TowerBraker.BetaEnemies
                 _healthBar = healthBarObject.AddComponent<BetaEnemyHealthBar>();
             }
 
-            _healthBar.Initialize(Camera.main);
+            _healthBar.Initialize(Camera.main, maxHp);
             _healthBar.SetHealth(_currentHp, _parameters.MaxHp);
             _isInitialized = true;
             OnInitialized();
@@ -138,6 +139,8 @@ namespace TowerBraker.BetaEnemies
             }
 
             _currentHp = Mathf.Max(0.0f, _currentHp - damage);
+
+            // Refactor:プレゼンターなどから、ReactivePropertyに購読させる
             _healthBar.SetHealth(_currentHp, _parameters.MaxHp);
 
             if (_currentHp <= 0.0f)
