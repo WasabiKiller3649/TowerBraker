@@ -1,5 +1,6 @@
 ﻿using R3;
 using System;
+using UnityEngine;
 using VContainer.Unity;
 
 /// <summary>
@@ -26,6 +27,10 @@ public class LevelUpController : IDisposable, IStartable {
     public void Initialize(PlayerExperience experience) {
         if(_isInitialized) {
             return;
+        }
+
+        if(experience == null) {
+            Debugger.LogError("PlayerExperience No Set");
         }
 
         experience.OnLevelUp

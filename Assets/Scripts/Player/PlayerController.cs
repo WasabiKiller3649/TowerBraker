@@ -21,7 +21,6 @@ public class PlayerController : MonoBehaviour {
         _animator = animator;
         _movement = movement;
         _velocityProvider = velocityProvider;
-        Debug.Log("Inject");
 
         animationEventReceiver.OnAttackCast
             .Subscribe(value => combat.Attack(value))
@@ -32,7 +31,7 @@ public class PlayerController : MonoBehaviour {
 
     private void Update() {
         if(_stateMachine == null) {
-            Debug.LogError("StateMachine None");
+            Debugger.LogError("StateMachine None");
             return;
         }
 
