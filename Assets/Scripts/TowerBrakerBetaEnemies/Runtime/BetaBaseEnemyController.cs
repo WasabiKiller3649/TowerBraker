@@ -35,9 +35,12 @@ namespace TowerBraker.BetaEnemies
         [Header("HP Bar")]
         [SerializeField] private Vector3 _healthBarOffset = new Vector3(0.0f, 2.3f, 0.0f);
 
+        protected float _attackPower = 0.0f;
+
         private Subject<BetaEnemyDeathInfo> _onDied = default;
         private EnemyState _currentState;
         private float _currentHp;
+        private float _maxHp;
         private float _hitTimer;
         private float _targetSearchTimer;
         private float _destroyTimer;
@@ -99,10 +102,11 @@ namespace TowerBraker.BetaEnemies
             }
 
             float waveScale = _parameters.GetWaveScale(wave);
-            float maxHp = _parameters.MaxHp * waveScale;
-            _currentHp = maxHp;
+            _maxHp = _parameters.MaxHp * waveScale;
+            _currentHp = _maxHp;
             _currentState = EnemyState.Idle;
             _verticalVelocity = Vector3.zero;
+            _attackPower = _parameters.AttackPower * waveScale;
 
             if (_healthBar == null)
             {
@@ -112,8 +116,8 @@ namespace TowerBraker.BetaEnemies
                 _healthBar = healthBarObject.AddComponent<BetaEnemyHealthBar>();
             }
 
-            _healthBar.Initialize(Camera.main, maxHp);
-            _healthBar.SetHealth(_currentHp, _parameters.MaxHp);
+            _healthBar.Initialize(Camera.main, _maxHp);
+            _healthBar.SetHealth(_currentHp, _maxHp);
             _isInitialized = true;
             OnInitialized();
 
@@ -141,7 +145,7 @@ namespace TowerBraker.BetaEnemies
             _currentHp = Mathf.Max(0.0f, _currentHp - damage);
 
             // Refactor:プレゼンターなどから、ReactivePropertyに購読させる
-            _healthBar.SetHealth(_currentHp, _parameters.MaxHp);
+            _healthBar.SetHealth(_currentHp, _maxHp);
 
             if (_currentHp <= 0.0f)
             {
@@ -178,7 +182,7 @@ namespace TowerBraker.BetaEnemies
             _currentHp = 0.0f;
 
             if (_healthBar != null) {
-                _healthBar.SetHealth(0.0f, _parameters.MaxHp);
+                _healthBar.SetHealth(0.0f, _maxHp);
                 _healthBar.gameObject.SetActive(false);
             }
 
