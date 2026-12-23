@@ -12,6 +12,10 @@ public class LevelUpCountHoldQueue {
     }
 
     public void Decrement() {
+        if(_count <= 0 ) {
+            return;
+        }
+
         _count--;
     }
 
