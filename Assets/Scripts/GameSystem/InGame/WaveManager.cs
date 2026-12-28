@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using TowerBraker.BetaEnemies;
+using UnityEngine;
 
 /// <summary>
 /// Wave進行を管理する
@@ -43,7 +44,10 @@ public class WaveManager : MonoBehaviour {
     private void SpawnEnemy(int count) {
         while(_currentEnemyCount < 8 &&
             count < 1) {
-            _spawner.SpawnEnemy()
+            int random = Random.Range(0, 3);
+
+            _spawner.SpawnEnemy((BetaEnemyType)random, _currentWave);
+            _currentEnemyCount++;
         }
     }
 }
