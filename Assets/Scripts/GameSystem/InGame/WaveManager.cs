@@ -17,21 +17,40 @@ public class WaveManager : MonoBehaviour {
     private bool _isAllEnemyDown = false;
     private int _currentWave = 1;
     private int _currentEnemyCount = 0;
+    private WaveState _currentWaveState = default;
 
     private void Update() {
-        if(_isAllEnemyDown) {
-            ToNextWave();
+        switch(_currentWaveState) {
+            case WaveState.Waiting:
+                OnWaiting();
+                break;
+            case WaveState.InBattle:
+                OnInBattle();
+                break;
+            case WaveState.BetweenWave:
+                OnBetweenWave();
+                break;
         }
     }
 
     /// <summary>
-    /// Waveを一段階進める
+    /// Wave開始前の状態，報酬選択終了などの合図待ち
     /// </summary>
-    private void ToNextWave() {
-        int nextWave = _currentWave + 1;
+    private void OnWaiting() {
 
-        int appearanceEnemyCount = _baseTotalEnemyCount + nextWave * WAVE_PER_ENEMY;
+    }
 
+    /// <summary>
+    /// 戦闘中の状態，敵の残り数，敵の残りスポーン数等を監視する
+    /// </summary>
+    private void OnInBattle() {
+
+    }
+
+    /// <summary>
+    /// WaveとWaveの間，報酬三択の表示など
+    /// </summary>
+    private void OnBetweenWave() {
 
     }
 
