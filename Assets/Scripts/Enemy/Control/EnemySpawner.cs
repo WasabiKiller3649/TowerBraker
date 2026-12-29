@@ -8,6 +8,7 @@ public class EnemySpawner : MonoBehaviour {
     [SerializeField] private BetaBaseEnemyController[] _enemyPrefabs = default;
     [SerializeField] private Transform _target = default;
     [SerializeField] private Transform _spawnPoint = default;
+    [SerializeField] private float _spawnRadius = 0.0f;
 
     [SerializeField] private int _debugwave = default;
 
@@ -26,7 +27,8 @@ public class EnemySpawner : MonoBehaviour {
         BetaEnemyParams enemyParams = GetEnemyParams(type);
         BetaBaseEnemyController enemyPrefab = GetEnemyPrefab(type);
 
-        BetaBaseEnemyController enemyInstance = Instantiate(enemyPrefab, _spawnPoint.position, Quaternion.identity, transform)
+        Vector3 spawnPosition = GetRandomPositionInCircle(_spawnPoint.position, _spawnRadius, _spawnPoint.position.y);
+        BetaBaseEnemyController enemyInstance = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity, transform)
             .Initialize(enemyParams, wave, _target);
         enemyInstance.OnDied
             .Subscribe(deathInfo => _playerExperience.AddExperience(deathInfo.Experience))
@@ -79,5 +81,18 @@ public class EnemySpawner : MonoBehaviour {
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// 円形の範囲内からランダムな座標を取得する
+    /// </summary>
+    /// <param name="center"></param>
+    /// <param name="radius"></param>
+    /// <param name="y"></param>
+    /// <returns></returns>
+    private Vector3 GetRandomPositionInCircle(Vector3 center, float radius, float y) {
+        Vector2 offset = Random.insideUnitCircle * radius;
+
+        return new Vector3(center.x + offset.x, y, center.z + offset.y);
     }
 }
