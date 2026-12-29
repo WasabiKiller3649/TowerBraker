@@ -1,4 +1,5 @@
-﻿using TowerBraker.BetaEnemies;
+﻿using System.Collections.Generic;
+using TowerBraker.BetaEnemies;
 using UnityEngine;
 
 /// <summary>
@@ -7,32 +8,97 @@ using UnityEngine;
 public class WaveManager : MonoBehaviour {
     [SerializeField] private EnemySpawner _spawner = default;
     [SerializeField, Tooltip("出現させる敵の基本となる数")] private int _baseTotalEnemyCount = 8;
-    [SerializeField, Tooltip("ステージ上に同時に出現できる敵の出現数")] private float _maxEnemyCount = 8;
+    [SerializeField, Tooltip("ステージ上に同時に出現できる敵の出現数")] private int _maxEnemyCount = 8;
 
     /// <summary>
     /// Wave数ごとに出現する敵の数
     /// </summary>
     private const int WAVE_PER_ENEMY = 2;
 
-    private bool _isAllEnemyDown = false;
+    /// <summary>
+    /// ステージに出現させる残りの敵数
+    /// </summary>
+    private int _remainingEnemyQuantity = 0;
+
+    private List<BetaBaseEnemyController> _currentEnemies = default;
+
     private int _currentWave = 1;
-    private int _currentEnemyCount = 0;
+    private WaveState _currentWaveState = WaveState.Waiting;
+
+    private void Awake() {
+        _currentEnemies = new List<BetaBaseEnemyController>();
+    }
 
     private void Update() {
-        if(_isAllEnemyDown) {
-            ToNextWave();
+        switch(_currentWaveState) {
+            case WaveState.Waiting:
+                OnWaiting();
+                break;
+            case WaveState.InBattle:
+                OnInBattle();
+                break;
+            case WaveState.BetweenWave:
+                OnBetweenWave();
+                break;
+        }
+        Debugger.Log(_currentWaveState.ToString());
+    }
+
+    /// <summary>
+    /// Wave開始前の状態，報酬選択終了などの合図待ち
+    /// </summary>
+    private void OnWaiting() {
+        bool shouldSltart = true;
+
+        if(shouldSltart) {
+            _remainingEnemyQuantity = GetRemainingEnemyCount(_currentWave);
+            Debugger.Log("EnemyTotal" + _remainingEnemyQuantity);
+            _currentWaveState = WaveState.InBattle;
         }
     }
 
     /// <summary>
-    /// Waveを一段階進める
+    /// 戦闘中の状態，敵の残り数，敵の残りスポーン数等を監視する
     /// </summary>
-    private void ToNextWave() {
-        int nextWave = _currentWave + 1;
+    private void OnInBattle() {
+        int enemyCount = _currentEnemies.Count;
 
-        int appearanceEnemyCount = _baseTotalEnemyCount + nextWave * WAVE_PER_ENEMY;
+        // 敵リストを見て，死んでいる敵居て，残り出現敵数が1以上の場合，敵を追加で出現させる
+        foreach(BetaBaseEnemyController enemy in _currentEnemies) {
+            if(_remainingEnemyQuantity <= 0) {
+                break;
+            }
 
+            // NOTE:敵リストから死んだ敵を除外しているので，オブジェクトプール化などにしたらここの処理を変える必要あり
+            if(!enemy.IsAlive) {
+                _currentEnemies.Remove(enemy);
+            }
+        }
 
+        // 現在の敵数が最大敵数を下回っていた時，追加で敵をスポーンさせる
+        if (0 < _remainingEnemyQuantity &&
+            enemyCount < _maxEnemyCount) {
+            SpawnEnemy();
+        }
+        Debugger.Log("EnemyRemain" + (0 < _remainingEnemyQuantity) +
+            "EnemyCount" + (enemyCount < _maxEnemyCount));
+
+        // 残り敵数が０かつステージ上の敵数０のとき，Waveを終了させる
+        if(enemyCount <= 0 &&
+            _remainingEnemyQuantity <= 0) {
+
+        }
+    }
+
+    /// <summary>
+    /// WaveとWaveの間，報酬三択の表示など
+    /// </summary>
+    private void OnBetweenWave() {
+
+    }
+
+    private int GetRemainingEnemyCount(int wave) {
+        return _baseTotalEnemyCount + wave * WAVE_PER_ENEMY;
     }
 
     /// <summary>
@@ -41,13 +107,31 @@ public class WaveManager : MonoBehaviour {
     /// スポーンが止まる
     /// </summary>
     /// <param name="count"></param>
-    private void SpawnEnemy(int count) {
-        while(_currentEnemyCount < 8 &&
-            count < 1) {
+    private void SpawnEnemy() {
+        while(0 < _remainingEnemyQuantity &&
+            _currentEnemies.Count < _maxEnemyCount) {
             int random = Random.Range(0, 3);
 
-            _spawner.SpawnEnemy((BetaEnemyType)random, _currentWave);
-            _currentEnemyCount++;
+            Debugger.Log("EnemySpawn");
+            _currentEnemies.Add(
+                _spawner.SpawnEnemy((BetaEnemyType)random, _currentWave)
+                );            
+            DecreaseRemainingEnemy();
         }
+    }
+
+    private void DecreaseRemainingEnemy() {
+        if(_remainingEnemyQuantity <= 0) {
+            _remainingEnemyQuantity = 0;
+            return;
+        }
+        _remainingEnemyQuantity--;
+    }
+
+    /// <summary>
+    /// 現在のWaveを終了させる
+    /// </summary>
+    private void EndCurrentWave() {
+
     }
 }
