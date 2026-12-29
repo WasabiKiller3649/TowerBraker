@@ -407,7 +407,8 @@ namespace TowerBraker.BetaEnemies
                 _destroyTimer -= Time.deltaTime;
                 if (_destroyTimer <= 0.0f)
                 {
-                    Destroy(gameObject);
+                    // NOTE:死んだときの自己破壊処理なので，今後オブジェクトプール化などした場合はこの処理を変える必要あり
+                    //Destroy(gameObject);
                 }
 
                 return;

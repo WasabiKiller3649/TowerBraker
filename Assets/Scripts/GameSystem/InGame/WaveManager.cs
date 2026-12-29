@@ -1,4 +1,5 @@
-﻿using TowerBraker.BetaEnemies;
+﻿using System.Collections.Generic;
+using TowerBraker.BetaEnemies;
 using UnityEngine;
 
 /// <summary>
@@ -19,9 +20,14 @@ public class WaveManager : MonoBehaviour {
     /// </summary>
     private int _remainingEnemyQuantity = 0;
 
+    private List<BetaBaseEnemyController> _currentEnemies = default;
+
     private int _currentWave = 1;
-    private int _currentEnemyCount = 0;
     private WaveState _currentWaveState = WaveState.Waiting;
+
+    private void Awake() {
+        _currentEnemies = new List<BetaBaseEnemyController>();
+    }
 
     private void Update() {
         switch(_currentWaveState) {
@@ -46,6 +52,7 @@ public class WaveManager : MonoBehaviour {
 
         if(shouldSltart) {
             _remainingEnemyQuantity = GetRemainingEnemyCount(_currentWave);
+            Debugger.Log("EnemyTotal" + _remainingEnemyQuantity);
             _currentWaveState = WaveState.InBattle;
         }
     }
@@ -54,17 +61,30 @@ public class WaveManager : MonoBehaviour {
     /// 戦闘中の状態，敵の残り数，敵の残りスポーン数等を監視する
     /// </summary>
     private void OnInBattle() {
+        int enemyCount = _currentEnemies.Count;
+
+        // 敵リストを見て，死んでいる敵居て，残り出現敵数が1以上の場合，敵を追加で出現させる
+        foreach(BetaBaseEnemyController enemy in _currentEnemies) {
+            if(_remainingEnemyQuantity <= 0) {
+                break;
+            }
+
+            // NOTE:敵リストから死んだ敵を除外しているので，オブジェクトプール化などにしたらここの処理を変える必要あり
+            if(!enemy.IsAlive) {
+                _currentEnemies.Remove(enemy);
+            }
+        }
+
         // 現在の敵数が最大敵数を下回っていた時，追加で敵をスポーンさせる
         if (0 < _remainingEnemyQuantity &&
-            _currentEnemyCount < _maxEnemyCount) {
-            Debugger.Log("EnemySpawn");
+            enemyCount < _maxEnemyCount) {
             SpawnEnemy();
         }
         Debugger.Log("EnemyRemain" + (0 < _remainingEnemyQuantity) +
-            "EnemyCount" + (_currentEnemyCount < _maxEnemyCount));
+            "EnemyCount" + (enemyCount < _maxEnemyCount));
 
         // 残り敵数が０かつステージ上の敵数０のとき，Waveを終了させる
-        if(_currentEnemyCount <= 0 &&
+        if(enemyCount <= 0 &&
             _remainingEnemyQuantity <= 0) {
 
         }
@@ -89,22 +109,15 @@ public class WaveManager : MonoBehaviour {
     /// <param name="count"></param>
     private void SpawnEnemy() {
         while(0 < _remainingEnemyQuantity &&
-            _currentEnemyCount < _maxEnemyCount) {
+            _currentEnemies.Count < _maxEnemyCount) {
             int random = Random.Range(0, 3);
 
-            _spawner.SpawnEnemy((BetaEnemyType)random, _currentWave);
-            IncrementCurrentEnemy();
+            Debugger.Log("EnemySpawn");
+            _currentEnemies.Add(
+                _spawner.SpawnEnemy((BetaEnemyType)random, _currentWave)
+                );            
             DecreaseRemainingEnemy();
         }
-    }
-
-    private void IncrementCurrentEnemy() {
-        if(_maxEnemyCount <= _currentEnemyCount) {
-            _currentEnemyCount = _maxEnemyCount;
-            return;
-        }
-
-        _currentEnemyCount++; 
     }
 
     private void DecreaseRemainingEnemy() {

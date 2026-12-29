@@ -23,7 +23,7 @@ public class EnemySpawner : MonoBehaviour {
     /// EnemyTypeに応じた敵を出現させます。
     /// </summary>
     /// <param name="type"></param>
-    public void SpawnEnemy(BetaEnemyType type, int wave) {
+    public BetaBaseEnemyController SpawnEnemy(BetaEnemyType type, int wave) {
         BetaEnemyParams enemyParams = GetEnemyParams(type);
         BetaBaseEnemyController enemyPrefab = GetEnemyPrefab(type);
 
@@ -33,6 +33,8 @@ public class EnemySpawner : MonoBehaviour {
         enemyInstance.OnDied
             .Subscribe(deathInfo => _playerExperience.AddExperience(deathInfo.Experience))
             .AddTo(this);
+
+        return enemyInstance;
     }
 
     private BetaEnemyParams GetEnemyParams(BetaEnemyType type) {
