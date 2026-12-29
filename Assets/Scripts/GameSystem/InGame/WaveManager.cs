@@ -64,14 +64,14 @@ public class WaveManager : MonoBehaviour {
         int enemyCount = _currentEnemies.Count;
 
         // 敵リストを見て，死んでいる敵居て，残り出現敵数が1以上の場合，敵を追加で出現させる
-        foreach(BetaBaseEnemyController enemy in _currentEnemies) {
+        for(int i  = 0; i < enemyCount;  i++) {
             if(_remainingEnemyQuantity <= 0) {
                 break;
             }
 
             // NOTE:敵リストから死んだ敵を除外しているので，オブジェクトプール化などにしたらここの処理を変える必要あり
-            if(!enemy.IsAlive) {
-                _currentEnemies.Remove(enemy);
+            if (!_currentEnemies[i].IsAlive) {
+                _currentEnemies.Remove(_currentEnemies[i]);
             }
         }
 
