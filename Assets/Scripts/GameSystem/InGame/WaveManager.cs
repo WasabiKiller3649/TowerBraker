@@ -51,9 +51,7 @@ public class WaveManager : MonoBehaviour {
         bool shouldSltart = true;
 
         if(shouldSltart) {
-            _remainingEnemyQuantity = GetRemainingEnemyCount(_currentWave);
-            Debugger.Log("EnemyTotal" + _remainingEnemyQuantity);
-            _currentWaveState = WaveState.InBattle;
+            StartWave(_currentWave);
         }
     }
 
@@ -80,7 +78,7 @@ public class WaveManager : MonoBehaviour {
         // 残り敵数が０かつステージ上の敵数０のとき，Waveを終了させる
         if(enemyCount <= 0 &&
             _remainingEnemyQuantity <= 0) {
-
+            EndCurrentWave();
         }
     }
 
@@ -93,6 +91,16 @@ public class WaveManager : MonoBehaviour {
 
     private int GetRemainingEnemyCount(int wave) {
         return _baseTotalEnemyCount + wave * WAVE_PER_ENEMY;
+    }
+
+    /// <summary>
+    /// Wave数に応じたWaveの開始処理をする
+    /// </summary>
+    /// <param name="waveCount"></param>
+    private void StartWave(int waveCount) {
+        _remainingEnemyQuantity = GetRemainingEnemyCount(waveCount);
+        Debugger.Log("EnemyTotal" + _remainingEnemyQuantity);
+        _currentWaveState = WaveState.InBattle;
     }
 
     /// <summary>
@@ -126,6 +134,7 @@ public class WaveManager : MonoBehaviour {
     /// 現在のWaveを終了させる
     /// </summary>
     private void EndCurrentWave() {
-
+        _currentWave++;
+        StartWave(_currentWave);
     }
 }
