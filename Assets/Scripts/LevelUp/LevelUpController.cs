@@ -31,6 +31,7 @@ public class LevelUpController : IDisposable, IStartable {
 
         if(experience == null) {
             Debugger.LogError("PlayerExperience No Set");
+            return;
         }
 
         experience.OnLevelUp

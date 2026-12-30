@@ -41,7 +41,7 @@ public class WaveManager : MonoBehaviour {
                 OnBetweenWave();
                 break;
         }
-        Debugger.Log(_currentWaveState.ToString());
+        Debugger.Log(_currentWaveState.ToString(), e_debuggerTag.tag_2);
     }
 
     /// <summary>
@@ -51,9 +51,7 @@ public class WaveManager : MonoBehaviour {
         bool shouldSltart = true;
 
         if(shouldSltart) {
-            _remainingEnemyQuantity = GetRemainingEnemyCount(_currentWave);
-            Debugger.Log("EnemyTotal" + _remainingEnemyQuantity);
-            _currentWaveState = WaveState.InBattle;
+            StartWave(_currentWave);
         }
     }
 
@@ -63,12 +61,8 @@ public class WaveManager : MonoBehaviour {
     private void OnInBattle() {
         int enemyCount = _currentEnemies.Count;
 
-        // 敵リストを見て，死んでいる敵居て，残り出現敵数が1以上の場合，敵を追加で出現させる
-        for(int i  = 0; i < enemyCount;  i++) {
-            if(_remainingEnemyQuantity <= 0) {
-                break;
-            }
-
+        // 敵リストを見て，死んでいる敵がいたら、敵リストから除外する
+        for(int i  = enemyCount - 1; 0 <= i;  i--) {
             // NOTE:敵リストから死んだ敵を除外しているので，オブジェクトプール化などにしたらここの処理を変える必要あり
             if (!_currentEnemies[i].IsAlive) {
                 _currentEnemies.Remove(_currentEnemies[i]);
@@ -80,13 +74,11 @@ public class WaveManager : MonoBehaviour {
             enemyCount < _maxEnemyCount) {
             SpawnEnemy();
         }
-        Debugger.Log("EnemyRemain" + (0 < _remainingEnemyQuantity) +
-            "EnemyCount" + (enemyCount < _maxEnemyCount));
 
         // 残り敵数が０かつステージ上の敵数０のとき，Waveを終了させる
         if(enemyCount <= 0 &&
             _remainingEnemyQuantity <= 0) {
-
+            EndCurrentWave();
         }
     }
 
@@ -99,6 +91,16 @@ public class WaveManager : MonoBehaviour {
 
     private int GetRemainingEnemyCount(int wave) {
         return _baseTotalEnemyCount + wave * WAVE_PER_ENEMY;
+    }
+
+    /// <summary>
+    /// Wave数に応じたWaveの開始処理をする
+    /// </summary>
+    /// <param name="waveCount"></param>
+    private void StartWave(int waveCount) {
+        _remainingEnemyQuantity = GetRemainingEnemyCount(waveCount);
+        Debugger.Log("EnemyTotal" + _remainingEnemyQuantity);
+        _currentWaveState = WaveState.InBattle;
     }
 
     /// <summary>
@@ -132,6 +134,7 @@ public class WaveManager : MonoBehaviour {
     /// 現在のWaveを終了させる
     /// </summary>
     private void EndCurrentWave() {
-
+        _currentWave++;
+        StartWave(_currentWave);
     }
 }
