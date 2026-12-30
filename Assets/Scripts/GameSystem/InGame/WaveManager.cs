@@ -64,7 +64,7 @@ public class WaveManager : MonoBehaviour {
         int enemyCount = _currentEnemies.Count;
 
         // 敵リストを見て，死んでいる敵居て，残り出現敵数が1以上の場合，敵を追加で出現させる
-        for(int i  = 0; i < enemyCount;  i++) {
+        for(int i  = enemyCount - 1; 0 <= i;  i--) {
             if(_remainingEnemyQuantity <= 0) {
                 break;
             }
