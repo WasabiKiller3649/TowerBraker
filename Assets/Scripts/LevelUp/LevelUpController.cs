@@ -44,4 +44,19 @@ public class LevelUpController : IDisposable, IStartable {
     public void Start() {
 
     }
+
+    /// <summary>
+    /// CountHolderの数が残っている限りは報酬を出す
+    /// 数が無くなった段階でFalseを返し、処理を終える
+    /// </summary>
+    /// <returns></returns>
+    public bool ServeReward() {
+        if(_countHolder.ShouldLevelUp()) {
+            _countHolder.Decrement();
+            // NOTE:報酬表示処理
+            return true;
+        }
+
+        return false;
+    }
 }

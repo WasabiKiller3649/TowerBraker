@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Collections;
 using TowerBraker.BetaEnemies;
 using UnityEngine;
 
@@ -10,6 +11,8 @@ public class WaveManager : MonoBehaviour {
     [SerializeField, Tooltip("出現させる敵の基本となる数")] private int _baseTotalEnemyCount = 8;
     [SerializeField, Tooltip("ステージ上に同時に出現できる敵の出現数")] private int _maxEnemyCount = 8;
 
+    [SerializeField, Tooltip("Wave終了から、レベルアップの報酬が提示されるまでの時間")] private float _levelUpTime = 0.0f;
+
     /// <summary>
     /// Wave数ごとに出現する敵の数
     /// </summary>
@@ -20,17 +23,28 @@ public class WaveManager : MonoBehaviour {
     /// </summary>
     private int _remainingEnemyQuantity = 0;
 
+    /// <summary>
+    /// Wave終了後の報酬を出し終わっているか
+    /// </summary>
+    private bool _isRewardServed = false;
+
     private List<BetaBaseEnemyController> _currentEnemies = default;
 
     private int _currentWave = 1;
+    private float _elapsedTime = 0.0f;
     private WaveState _currentWaveState = WaveState.Waiting;
+    private LevelUpController _levelUpController = default;
+    private Coroutine _rewartCoroutine = default;
 
     private void Awake() {
         _currentEnemies = new List<BetaBaseEnemyController>();
     }
 
     private void Update() {
-        switch(_currentWaveState) {
+        float deltaTime = Time.deltaTime;
+        _elapsedTime += deltaTime;
+
+        switch (_currentWaveState) {
             case WaveState.Waiting:
                 OnWaiting();
                 break;
@@ -42,6 +56,11 @@ public class WaveManager : MonoBehaviour {
                 break;
         }
         Debugger.Log(_currentWaveState.ToString(), e_debuggerTag.tag_2);
+    }
+
+    private void ChangeState(WaveState next) {
+        _currentWaveState = next;
+        _elapsedTime = 0.0f;
     }
 
     /// <summary>
@@ -78,7 +97,7 @@ public class WaveManager : MonoBehaviour {
         // 残り敵数が０かつステージ上の敵数０のとき，Waveを終了させる
         if(enemyCount <= 0 &&
             _remainingEnemyQuantity <= 0) {
-            EndCurrentWave();
+            ChangeState(WaveState.BetweenWave);
         }
     }
 
@@ -86,7 +105,26 @@ public class WaveManager : MonoBehaviour {
     /// WaveとWaveの間，報酬三択の表示など
     /// </summary>
     private void OnBetweenWave() {
+        /*/
+         * 報酬フェーズ
+         * ドア開放
+         * 次の階に到達したらInBattleへ遷移
+        */
 
+        if(!_isRewardServed) {
+            if (_levelUpTime <= _elapsedTime) {
+                // 報酬提示処理
+                // NOTE:報酬の表示は、LevelUpController内のLevelUpCountHolderの数だけ行う
+                // NOTE:報酬を表示し、Playerの選択待ちの状態では追加の報酬提示処理は行わない
+                // NOTE:全ての報酬を出し切ったら、_isRewardServedをTrueにし、次の処理を実行する
+            }
+            return;
+        }
+
+        // NOTE:報酬の表示を全部出しきったら階の出入り口ドアを開放する
+        // NOTE:bool型でドアが開いているかを判断し、開いていなければドアを開ける
+
+        // NOTE:出入口ドアを通過したらWaitingStateへ遷移する
     }
 
     private int GetRemainingEnemyCount(int wave) {
@@ -100,7 +138,7 @@ public class WaveManager : MonoBehaviour {
     private void StartWave(int waveCount) {
         _remainingEnemyQuantity = GetRemainingEnemyCount(waveCount);
         Debugger.Log("EnemyTotal" + _remainingEnemyQuantity);
-        _currentWaveState = WaveState.InBattle;
+        ChangeState(WaveState.InBattle);
     }
 
     /// <summary>
@@ -128,13 +166,5 @@ public class WaveManager : MonoBehaviour {
             return;
         }
         _remainingEnemyQuantity--;
-    }
-
-    /// <summary>
-    /// 現在のWaveを終了させる
-    /// </summary>
-    private void EndCurrentWave() {
-        _currentWave++;
-        StartWave(_currentWave);
     }
 }
