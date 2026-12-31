@@ -2,6 +2,7 @@
 using System.Collections;
 using TowerBraker.BetaEnemies;
 using UnityEngine;
+using Unity.VisualScripting;
 
 /// <summary>
 /// Wave進行を管理する
@@ -28,13 +29,18 @@ public class WaveManager : MonoBehaviour {
     /// </summary>
     private bool _isRewardServed = false;
 
+    /// <summary>
+    /// 報酬を表示し、Playerの選択町の状態に使う
+    /// </summary>
+    private bool _isRewardDisplaying = false;
+
     private List<BetaBaseEnemyController> _currentEnemies = default;
 
     private int _currentWave = 1;
     private float _elapsedTime = 0.0f;
     private WaveState _currentWaveState = WaveState.Waiting;
     private LevelUpController _levelUpController = default;
-    private Coroutine _rewartCoroutine = default;
+    private StairGate _gate = default;
 
     private void Awake() {
         _currentEnemies = new List<BetaBaseEnemyController>();
@@ -111,20 +117,35 @@ public class WaveManager : MonoBehaviour {
          * 次の階に到達したらInBattleへ遷移
         */
 
+        if(_isRewardDisplaying) {
+            return;
+        }
+
         if(!_isRewardServed) {
             if (_levelUpTime <= _elapsedTime) {
-                // 報酬提示処理
-                // NOTE:報酬の表示は、LevelUpController内のLevelUpCountHolderの数だけ行う
-                // NOTE:報酬を表示し、Playerの選択待ちの状態では追加の報酬提示処理は行わない
-                // NOTE:全ての報酬を出し切ったら、_isRewardServedをTrueにし、次の処理を実行する
+                /*/処理の流れ
+                 * 1.報酬を出す
+                 * 2.Playerが選択するまで待つ
+                 * 3.選択町が終わったら、次の報酬を出すか、次の処理へ進むか判断する
+                 * 4.報酬を出す場合は、1.に戻る。次へ進む場合は、_isRewardServedをTrueにする
+                */
+
+                if(_levelUpController.ServeReward()) {
+                    _isRewardDisplaying = true;
+                }
+                else {
+                    _isRewardServed = true;
+                }
             }
             return;
         }
 
         // NOTE:報酬の表示を全部出しきったら階の出入り口ドアを開放する
-        // NOTE:bool型でドアが開いているかを判断し、開いていなければドアを開ける
+        if(!_gate.IsClosed) {
+            _gate.Open();
+        }
 
-        // NOTE:出入口ドアを通過したらWaitingStateへ遷移する
+        // NOTE:出入口ドアを通過したらInBattleへ遷移する
     }
 
     private int GetRemainingEnemyCount(int wave) {
@@ -166,5 +187,12 @@ public class WaveManager : MonoBehaviour {
             return;
         }
         _remainingEnemyQuantity--;
+    }
+
+    /// <summary>
+    /// Playerが報酬を選択したときに呼ぶ
+    /// </summary>
+    public void OnSelectReward() {
+        _isRewardDisplaying = false;
     }
 }
