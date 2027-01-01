@@ -146,7 +146,7 @@ public class WaveManager : MonoBehaviour {
         }
 
         // NOTE:報酬の表示を全部出しきったら階の出入り口ドアを開放する
-        if(!_gate.IsClosed) {
+        if(_gate.IsClosed) {
             _gate.Open();
         }
 
@@ -154,6 +154,7 @@ public class WaveManager : MonoBehaviour {
         // 条件：報酬がすべて出ているかつ、Playerが上階へ到達した
         if(_isPlayerReachedNextFloor && _isRewardServed) {
             _currentWave++;
+            StartWave(_currentWave);
             ChangeState(WaveState.InBattle);
         }
     }
@@ -169,6 +170,8 @@ public class WaveManager : MonoBehaviour {
     private void StartWave(int waveCount) {
         _remainingEnemyQuantity = GetRemainingEnemyCount(waveCount);
         Debugger.Log("EnemyTotal" + _remainingEnemyQuantity);
+        _isPlayerReachedNextFloor = false;
+        _isRewardServed = false;
         ChangeState(WaveState.InBattle);
     }
 
@@ -204,5 +207,13 @@ public class WaveManager : MonoBehaviour {
     /// </summary>
     public void OnSelectReward() {
         _isRewardDisplaying = false;
+    }
+
+    /// <summary>
+    /// Playerが居る会の出入り口ドアをセットする
+    /// </summary>
+    /// <param name="gate"></param>
+    public void SetGate(StairGate gate) {
+        _gate = gate;
     }
 }
