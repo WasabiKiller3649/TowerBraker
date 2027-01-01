@@ -39,15 +39,24 @@ public static class MapArenaGenerator
     private const float STAIR_ANGLE = 135f;
     private const int STAIR_SEGMENT_BEFORE = 10;
     private const int STAIR_SEGMENT_AFTER = 11;
-    private const float STAIR_OPENING_WIDTH = 3f;
-    private const float STAIR_DOOR_HEIGHT = 3.5f;
-    private const float TOWER_WIDTH = 6f;
-    private const float TOWER_DEPTH = 12f;
+    private const float STAIR_OPENING_WIDTH = 5f;
+    private const float STAIR_DOOR_HEIGHT = 4.2f;
+    private const float TOWER_WIDTH = 9.4f;
+    private const float TOWER_DEPTH = 19.2f;
     private const float TOWER_GAP_FROM_RING = 0.6f;
     private const float TOWER_WALL_THICKNESS = 0.3f;
     private const float STAIR_TARGET_RISER = 0.18f;
-    private const float STAIR_TREAD = 0.28f;
-    private const float STAIR_SPINE_WIDTH = 0.3f;
+    private const float STAIR_TREAD = 0.32f;
+    private const float STAIR_SPINE_WIDTH = 0.4f;
+
+    // 1Fで階段の下の低い場所へ入り込まないための仕切り。
+    private const float UNDER_STAIR_WALL_OFFSET = 7f;
+    private const float UNDER_STAIR_WALL_HEIGHT = 3.7f;
+    private const float TOP_BARRIER_HEIGHT = 2f;
+    // 1F〜9Fの舗装上面を段壇から浮かせる量と、重なる石のちらつきを防ぐ段差。
+    private const float PAVING_TOP_CLEARANCE = 0.03f;
+    private const float PAVING_LAYER_STEP = 0.003f;
+    private const int DAIS_SIDES = 48;
 
     // 実機確認で調整する当たり判定の値。
     private const float STAIR_RAMP_THICKNESS = 0.3f;
@@ -58,13 +67,14 @@ public static class MapArenaGenerator
 
     // 階段塔の外装。すべて歩行範囲の外側に置き、判定は付けない。
     private const float CLADDING_ROW_HEIGHT = 5.5f;
+    private const float CLADDING_COLUMN_WIDTH = 6.5f;
     private const float CLADDING_GAP = 0.03f;
     private const float TURRET_DIAMETER = 1.6f;
-    private const float ROOF_HEIGHT = 4f;
+    private const float ROOF_HEIGHT = 6f;
     private const float ROOF_OVERHANG = 0.3f;
-    private const float CAP_HEIGHT = 3f;
-    private const float GATE_RETRACT_BOTTOM = 3.6f;
-    private const float GATE_RETRACT_SCALE = 0.35f;
+    private const float CAP_HEIGHT = 6f;
+    private const float GATE_RETRACT_BOTTOM = 4.3f;
+    private const float GATE_RETRACT_SCALE = 0.14f;
 
     private static readonly string[] directionNames = { "N", "E", "S", "W", };
     private static readonly int[] standaloneFloors = { 1, 5, 7, 10, };
@@ -619,6 +629,7 @@ public static class MapArenaGenerator
         var mesh = existing != null ? existing : new Mesh();
         mesh.Clear();
         mesh.name = fileName;
+        mesh.indexFormat = vertices.Count > ushort.MaxValue ? IndexFormat.UInt32 : IndexFormat.UInt16;
         mesh.SetVertices(vertices);
         if (uvs != null)
         {
@@ -1094,7 +1105,7 @@ public static class MapArenaGenerator
             {
                 BuildGate(scope, index / SEGMENTS_PER_GATE, angle);
             }
-            else if (index % 2 == (scope.Variation > 0 ? scope.Floor % 2 : 0))
+            else if (!IsStairSegment(index) && index % 2 == (scope.Variation > 0 ? scope.Floor % 2 : 0))
             {
                 BuildBanner(scope, angle);
             }
@@ -1257,33 +1268,32 @@ public static class MapArenaGenerator
     /// <summary>歩いて上れる緩い斜面の中央段壇を作る。</summary>
     private static void BuildDais(FloorScope scope, Material material, float topRadius, float bottomRadius, float height)
     {
-        const int SIDES = 48;
         var vertices = new List<Vector3>();
         var uvs = new List<Vector2>();
         var triangles = new List<int>();
-        for (int i = 0; i < SIDES; i++)
+        for (int i = 0; i < DAIS_SIDES; i++)
         {
-            float radian = i * Mathf.PI * 2f / SIDES;
+            float radian = i * Mathf.PI * 2f / DAIS_SIDES;
             vertices.Add(new Vector3(Mathf.Sin(radian) * bottomRadius, 0f, Mathf.Cos(radian) * bottomRadius));
-            uvs.Add(new Vector2(i / (float)SIDES * 8f, 0f));
+            uvs.Add(new Vector2(i / (float)DAIS_SIDES * 8f, 0f));
         }
 
-        for (int i = 0; i < SIDES; i++)
+        for (int i = 0; i < DAIS_SIDES; i++)
         {
-            float radian = i * Mathf.PI * 2f / SIDES;
+            float radian = i * Mathf.PI * 2f / DAIS_SIDES;
             vertices.Add(new Vector3(Mathf.Sin(radian) * topRadius, height, Mathf.Cos(radian) * topRadius));
-            uvs.Add(new Vector2(i / (float)SIDES * 8f, 1f));
+            uvs.Add(new Vector2(i / (float)DAIS_SIDES * 8f, 1f));
         }
 
         int center = vertices.Count;
         vertices.Add(new Vector3(0f, height, 0f));
         uvs.Add(new Vector2(0.5f, 0.5f));
-        for (int i = 0; i < SIDES; i++)
+        for (int i = 0; i < DAIS_SIDES; i++)
         {
-            int next = (i + 1) % SIDES;
-            triangles.AddRange(new[] { i, next, SIDES + i, });
-            triangles.AddRange(new[] { next, SIDES + next, SIDES + i, });
-            triangles.AddRange(new[] { SIDES + i, SIDES + next, center, });
+            int next = (i + 1) % DAIS_SIDES;
+            triangles.AddRange(new[] { i, next, DAIS_SIDES + i, });
+            triangles.AddRange(new[] { next, DAIS_SIDES + next, DAIS_SIDES + i, });
+            triangles.AddRange(new[] { DAIS_SIDES + i, DAIS_SIDES + next, center, });
         }
 
         var mesh = SaveMesh($"F{scope.Floor:D2}_DaisMesh", vertices, triangles, uvs);
@@ -1300,6 +1310,12 @@ public static class MapArenaGenerator
             var daisBase = MakeMat($"F{scope.Floor:D2}", "DaisBase", new Color(0.24f, 0.17f, 0.17f), null, true);
             BuildDais(scope, daisBase, 5f, 8f, 0.6f);
             PaveBossDais(scope, 5f, 8f, 0.6f);
+        }
+        else if (_profile.IsRevised)
+        {
+            var daisBase = MakeMat($"F{scope.Floor:D2}", "DaisBase", new Color(0.24f, 0.17f, 0.17f), null, true);
+            BuildDais(scope, daisBase, 5f, 8f, 0.6f);
+            PaveConformingDais(scope, 5f, 8f, 0.6f);
         }
         else
         {
@@ -1370,6 +1386,141 @@ public static class MapArenaGenerator
                 ApplyColliderPolicy(tile, ColliderPolicy.Decoration);
             }
         }
+    }
+
+    /// <summary>
+    /// 10Fと同じ石と並びで、頂点を段壇の面に沿わせた舗装メッシュを作る。
+    /// <para>像や噴水の下に隠れる輪は省く。当たり判定は付けない。</para>
+    /// </summary>
+    private static void PaveConformingDais(FloorScope scope, float topRadius, float bottomRadius, float height)
+    {
+        const string BRICK = "Props/Paths/SM_Prop_Path_Brick_Group_01";
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PREFAB_ROOT + BRICK + ".prefab");
+        if (prefab == null)
+        {
+            Debug.LogWarning($"MAPARENA missing prefab {BRICK}");
+            return;
+        }
+
+        bool isCore = scope.Kind == FloorKind.CoreDefense;
+        var centerSize = isCore
+            ? MeasurePrefab("Environments/SM_Env_Fountain_01")
+            : MeasurePrefab("Props/SM_Prop_Statue_Plinth_01") * 1.2f;
+        float hiddenRadius = Mathf.Min(centerSize.x, centerSize.z) * 0.5f;
+
+        var sample = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+        sample.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+        var bounds = CalcBounds(sample);
+        float width = Mathf.Max(bounds.size.x, 1f);
+        float depth = Mathf.Max(bounds.size.z, 1f);
+        var pivot = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
+        string baseName = isCore ? "DaisPavingCore" : "DaisPavingShrine";
+        var renderers = GetDetailedRenderers(sample);
+        int partIndex = 0;
+        foreach (var renderer in renderers)
+        {
+            var filter = renderer.GetComponent<MeshFilter>();
+            if (filter == null || filter.sharedMesh == null)
+            {
+                continue;
+            }
+
+            var source = filter.sharedMesh;
+            for (int subMesh = 0; subMesh < source.subMeshCount; subMesh++)
+            {
+                var vertices = new List<Vector3>();
+                var uvs = new List<Vector2>();
+                var triangles = new List<int>();
+                int ring = 0;
+                for (float radius = depth * 0.5f; radius < bottomRadius; radius += depth)
+                {
+                    ring++;
+                    if (radius + depth * 0.5f <= hiddenRadius)
+                    {
+                        continue;
+                    }
+
+                    int count = Mathf.Max(1, Mathf.CeilToInt(2f * Mathf.PI * radius / width));
+                    // 隣り合う石が必ず違う高さになるよう偶数にする。
+                    count += count % 2;
+                    for (int i = 0; i < count; i++)
+                    {
+                        float angle = i * (360f / count);
+                        int layer = ring % 2 * 2 + i % 2;
+                        var placement = Matrix4x4.TRS(Polar(angle, radius), Quaternion.Euler(0f, angle, 0f), Vector3.one)
+                            * Matrix4x4.Translate(-pivot) * filter.transform.localToWorldMatrix;
+                        AppendConformed(source, subMesh, placement,
+                            PAVING_TOP_CLEARANCE + layer * PAVING_LAYER_STEP,
+                            new Vector3(topRadius, bottomRadius, height), vertices, uvs, triangles);
+                    }
+                }
+
+                var materials = renderer.sharedMaterials;
+                var material = materials[Mathf.Min(subMesh, materials.Length - 1)];
+                var mesh = SaveMesh($"{baseName}_{partIndex}", vertices, triangles,
+                    uvs.Count == vertices.Count ? uvs : null);
+                var paving = CreateMeshObject("DaisPaving", mesh, material, scope.Environment);
+                paving.transform.position = new Vector3(0f, _baseY, 0f);
+                partIndex++;
+            }
+        }
+
+        Object.DestroyImmediate(sample);
+    }
+
+    /// <summary>LODがある場合は最も詳細な段だけを返し、形状の重複を避ける。</summary>
+    private static Renderer[] GetDetailedRenderers(GameObject target)
+    {
+        var lodGroup = target.GetComponentInChildren<LODGroup>();
+        if (lodGroup != null && lodGroup.lodCount > 0)
+        {
+            return lodGroup.GetLODs()[0].renderers;
+        }
+
+        return target.GetComponentsInChildren<Renderer>();
+    }
+
+    /// <summary>石1個分を追加し、各頂点の高さを段壇の面へ合わせる。</summary>
+    /// <param name="daisShape">xが上面半径、yが下端半径、zが高さ。</param>
+    private static void AppendConformed(Mesh source, int subMesh, Matrix4x4 placement, float lift, Vector3 daisShape,
+        List<Vector3> vertices, List<Vector2> uvs, List<int> triangles)
+    {
+        var sourceVertices = source.vertices;
+        var sourceUvs = source.uv;
+        var indexMap = new Dictionary<int, int>();
+        foreach (int index in source.GetTriangles(subMesh))
+        {
+            if (!indexMap.TryGetValue(index, out int mapped))
+            {
+                mapped = vertices.Count;
+                indexMap.Add(index, mapped);
+                var point = placement.MultiplyPoint3x4(sourceVertices[index]);
+                // point.yは石の上面を0とした深さ。
+                point.y += DaisSurfaceHeight(point.x, point.z, daisShape) + lift;
+                vertices.Add(point);
+                if (index < sourceUvs.Length)
+                {
+                    uvs.Add(sourceUvs[index]);
+                }
+            }
+
+            triangles.Add(mapped);
+        }
+    }
+
+    /// <summary>多角形の段壇面の高さを返す。床より低い裾では床の高さを返す。</summary>
+    private static float DaisSurfaceHeight(float x, float z, Vector3 daisShape)
+    {
+        float sideAngle = 360f / DAIS_SIDES;
+        float angle = Mathf.Atan2(x, z) * Mathf.Rad2Deg;
+        float offset = Mathf.Repeat(angle, sideAngle) - sideAngle * 0.5f;
+        // 面の法線方向の距離で測ると、多角形の辺の上でも面と一致する。
+        float distance = Mathf.Sqrt(x * x + z * z) * Mathf.Cos(offset * Mathf.Deg2Rad);
+        float apothemScale = Mathf.Cos(sideAngle * 0.5f * Mathf.Deg2Rad);
+        float top = daisShape.x * apothemScale;
+        float bottom = daisShape.y * apothemScale;
+        float surface = daisShape.z * Mathf.Clamp01((bottom - distance) / (bottom - top));
+        return Mathf.Max(surface, FLOOR_SURFACE_Y);
     }
 
     /// <summary>中間域の柱8本と篝火を置く。</summary>
@@ -1511,7 +1662,7 @@ public static class MapArenaGenerator
     /// <summary>V2で景観が階段塔と重なる位置かどうか。</summary>
     private static bool IsInStairArea(float angle, float radius)
     {
-        return _profile.IsRevised && radius < 40f && Mathf.Abs(Mathf.DeltaAngle(angle, STAIR_ANGLE)) < 14f;
+        return _profile.IsRevised && radius < 50f && Mathf.Abs(Mathf.DeltaAngle(angle, STAIR_ANGLE)) < 18f;
     }
 
     /// <summary>単体シーンの外周景観を置く。</summary>
@@ -1636,7 +1787,7 @@ public static class MapArenaGenerator
         // 入口の位置が分かるよう、開口部の両脇に旗を立てる。
         foreach (float sign in new[] { -1f, 1f, })
         {
-            Place("Props/Banners/SM_Prop_Battle_Banner_03", TowerPoint(sign * 2.3f, 0f, -1.5f), STAIR_ANGLE + 180f,
+            Place("Props/Banners/SM_Prop_Battle_Banner_03", TowerPoint(sign * (STAIR_OPENING_WIDTH * 0.5f + 0.8f), 0f, -1.5f), STAIR_ANGLE + 180f,
                 scope.Props, ColliderPolicy.Decoration, 1.3f);
         }
     }
@@ -1777,7 +1928,7 @@ public static class MapArenaGenerator
     {
         float depth = StairLandingDepth();
         CreateTowerBox("TopBarrier", parent, new Vector3(STAIR_SPINE_WIDTH * 0.5f, surfaceY, depth),
-            new Vector3(TOWER_WIDTH * 0.5f, surfaceY + 1.4f, depth + 0.2f), material);
+            new Vector3(TOWER_WIDTH * 0.5f, surfaceY + TOP_BARRIER_HEIGHT, depth + 0.2f), material);
     }
 
     /// <summary>1階分の階段塔を作る。上り階段がない場合は踊り場を柵で閉じる。</summary>
@@ -1830,6 +1981,12 @@ public static class MapArenaGenerator
             new Vector3(half, surface + rise, TOWER_DEPTH), material);
         BuildFlight(section, material, "FlightLower", flightX, surface, depth, 1f);
         BuildFlight(section, material, "FlightUpper", -flightX, surface + rise, TOWER_DEPTH - depth, -1f);
+        if (Mathf.Approximately(baseY, 0f))
+        {
+            float wallZ = depth + UNDER_STAIR_WALL_OFFSET;
+            CreateTowerBox("UnderStairWall", section, new Vector3(spineHalf, surface, wallZ),
+                new Vector3(half, surface + UNDER_STAIR_WALL_HEIGHT, wallZ + 0.2f), material);
+        }
     }
 
     /// <summary>単体シーン用の閉じた最上部を作る。</summary>
@@ -1855,23 +2012,20 @@ public static class MapArenaGenerator
         var exterior = CreateNode("Exterior", tower);
         float sideX = TOWER_WIDTH * 0.5f + TOWER_WALL_THICKNESS;
         float farZ = TOWER_DEPTH + TOWER_WALL_THICKNESS;
-        float columnDepth = farZ * 0.5f;
         float cladDepth = CladdingDepth();
         foreach (float sign in new[] { -1f, 1f, })
         {
-            for (int column = 0; column < 2; column++)
-            {
-                CladFace(exterior, new Vector3(sign * sideX, bottom, columnDepth * (column + 0.5f)),
-                    sign * 90f, columnDepth, height);
-            }
+            CladWall(exterior, new Vector3(sign * sideX, bottom, 0f), new Vector3(sign * sideX, bottom, farZ),
+                sign * 90f, height);
         }
 
-        CladFace(exterior, new Vector3(0f, bottom, farZ), 0f, sideX * 2f, height);
+        CladWall(exterior, new Vector3(-sideX, bottom, farZ), new Vector3(sideX, bottom, farZ), 0f, height);
         // 塔シーンでは上段城壁が手前面を隠すため、単体シーンだけ張る。
         if (hasFrontFace)
         {
-            CladFace(exterior, new Vector3(0f, bottom + WALL_TIER_HEIGHT, -TOWER_WALL_THICKNESS), 180f,
-                sideX * 2f, height - WALL_TIER_HEIGHT);
+            float frontY = bottom + WALL_TIER_HEIGHT;
+            CladWall(exterior, new Vector3(-sideX, frontY, -TOWER_WALL_THICKNESS),
+                new Vector3(sideX, frontY, -TOWER_WALL_THICKNESS), 180f, height - WALL_TIER_HEIGHT);
         }
 
         // 内側へはみ出さないよう、丸柱の中心は半径以上外へ置く。
@@ -1900,6 +2054,17 @@ public static class MapArenaGenerator
 
         Place("Props/Banners/SM_Prop_Banner_01", TowerPoint(0f, 0f, farZ + cladDepth + 0.3f), STAIR_ANGLE, exterior,
             ColliderPolicy.Decoration, 2f, bottom + height * 0.5f + 0.6f);
+    }
+
+    /// <summary>面の長さから列数を決め、壁Prefabの引き伸ばしを抑えて覆う。</summary>
+    private static void CladWall(Transform parent, Vector3 from, Vector3 to, float localYaw, float height)
+    {
+        float length = Vector3.Distance(from, to);
+        int columns = Mathf.Max(1, Mathf.RoundToInt(length / CLADDING_COLUMN_WIDTH));
+        for (int column = 0; column < columns; column++)
+        {
+            CladFace(parent, Vector3.Lerp(from, to, (column + 0.5f) / columns), localYaw, length / columns, height);
+        }
     }
 
     /// <summary>1面を段に分けて壁Prefabで覆う。上の段は矢狭間と灯りのある窓にする。</summary>
