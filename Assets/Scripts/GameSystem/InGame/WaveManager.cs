@@ -34,6 +34,11 @@ public class WaveManager : MonoBehaviour {
     /// </summary>
     private bool _isRewardDisplaying = false;
 
+    /// <summary>
+    /// Playerが次の階に到達したかどうか
+    /// </summary>
+    private bool _isPlayerReachedNextFloor = false;
+
     private List<BetaBaseEnemyController> _currentEnemies = default;
 
     private int _currentWave = 1;
@@ -146,6 +151,11 @@ public class WaveManager : MonoBehaviour {
         }
 
         // NOTE:出入口ドアを通過したらInBattleへ遷移する
+        // 条件：報酬がすべて出ているかつ、Playerが上階へ到達した
+        if(_isPlayerReachedNextFloor && _isRewardServed) {
+            _currentWave++;
+            ChangeState(WaveState.InBattle);
+        }
     }
 
     private int GetRemainingEnemyCount(int wave) {

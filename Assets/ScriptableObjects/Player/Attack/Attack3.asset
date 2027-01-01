@@ -9,19 +9,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79d1ea3063ccfd84694c8ad00944eee8, type: 3}
+  m_Script: {fileID: 11500000, guid: 7c068455f1e31794fa43964cc965aad4, type: 3}
   m_Name: Attack3
   m_EditorClassIdentifier: Assembly-CSharp::AttackStepData
-  _stateName: RightHand@Attack01
+  _stateName: 
   _activeStart: 0.25
   _activeEnd: 0.45
   _comboStart: 0.5
   _comboEnd: 0.85
   _cancelStart: 0.7
-  _comboTransitionTime: 0.4265678
-  _stateEndTime: 0.755
-  _attackType: 2
-  _attackCastRadius: 3
+  _comboTransitionTime: 0
+  _stateEndTime: 0
+  _attackType: 0
+  _attackCastRadius: 0
   _attackCastDistance: 0
   _attackDamage: 0
-  _next: {fileID: 11400000, guid: 21eca5f59898e4f44b969685d9e049d4, type: 2}
+  _next: {fileID: 0}
