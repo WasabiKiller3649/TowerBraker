@@ -1,13 +1,11 @@
 ﻿using System.Collections.Generic;
-using System.Collections;
 using TowerBraker.BetaEnemies;
 using UnityEngine;
-using Unity.VisualScripting;
 
 /// <summary>
 /// Wave進行を管理する
 /// </summary>
-public class WaveManager : MonoBehaviour {
+public class OldWaveManager : MonoBehaviour {
     [SerializeField] private EnemySpawner _spawner = default;
     [SerializeField, Tooltip("出現させる敵の基本となる数")] private int _baseTotalEnemyCount = 8;
     [SerializeField, Tooltip("ステージ上に同時に出現できる敵の出現数")] private int _maxEnemyCount = 8;
